@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Phase 2: DOM & UI | 学習記事</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600;700&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body class="article-page">
+  <header class="article-header">
+    <a class="back-link" href="../index.html#tracks">← 学習トラックへ戻る</a>
+    <h1>Phase 2: DOM & UI</h1>
+    <p>画面操作の基本を、初心者向けにわかりやすく整理しました。</p>
+  </header>
+
+  <main class="article-main">
+    <nav class="card article-nav">
+      <h2>目次</h2>
+      <ul>
+        <li><a href="#dom-tree">DOMツリーの理解</a></li>
+        <li><a href="#selectors-manipulation">セレクタと操作</a></li>
+        <li><a href="#events-bubbling">イベントとバブリング</a></li>
+        <li><a href="#form-validation">フォームバリデーション</a></li>
+        <li><a href="#animation-control">アニメーション制御</a></li>
+        <li><a href="#accessibility-basics">アクセシビリティ基礎</a></li>
+        <li><a href="#storage-api">Storage APIの活用</a></li>
+        <li><a href="#modularization">モジュール化と分割</a></li>
+      </ul>
+    </nav>
+
+    <section id="dom-tree" class="card article-section">
+      <h2>DOMツリーの理解</h2>
+      <p>HTMLはツリー構造で管理されています。親・子の関係を意識すると操作が簡単です。</p>
+      <ul>
+        <li>学習ポイント: 親要素と子要素の関係が分かる</li>
+        <li>ミニ課題: 親要素から子要素を取得する</li>
+      </ul>
+    </section>
+
+    <section id="selectors-manipulation" class="card article-section">
+      <h2>セレクタと操作</h2>
+      <p><code>querySelector</code>で要素を選び、文字やスタイルを変更します。</p>
+      <ul>
+        <li>学習ポイント: id/classで要素を取得できる</li>
+        <li>ミニ課題: ボタンを押すと文字が変わるUI</li>
+      </ul>
+    </section>
+
+    <section id="events-bubbling" class="card article-section">
+      <h2>イベントとバブリング</h2>
+      <p>クリックなどのイベントは親要素に伝わります。イベント委譲を知ると効率的です。</p>
+      <ul>
+        <li>学習ポイント: addEventListenerの基本を理解する</li>
+        <li>ミニ課題: リスト全体でクリックを処理</li>
+      </ul>
+    </section>
+
+    <section id="form-validation" class="card article-section">
+      <h2>フォームバリデーション</h2>
+      <p>入力チェックを入れることで、ユーザーのミスを防げます。</p>
+      <ul>
+        <li>学習ポイント: 空入力を検知する</li>
+        <li>ミニ課題: 必須項目に警告を表示</li>
+      </ul>
+    </section>
+
+    <section id="animation-control" class="card article-section">
+      <h2>アニメーション制御</h2>
+      <p>クラスの付け替えでCSSアニメーションを動かします。</p>
+      <ul>
+        <li>学習ポイント: classListで状態を切り替える</li>
+        <li>ミニ課題: ボタンでカードを表示/非表示</li>
+      </ul>
+    </section>
+
+    <section id="accessibility-basics" class="card article-section">
+      <h2>アクセシビリティ基礎</h2>
+      <p>読みやすい色とフォーカスの見え方を意識すると使いやすいUIになります。</p>
+      <ul>
+        <li>学習ポイント: aria属性の意味を知る</li>
+        <li>ミニ課題: ボタンにaria-labelを付ける</li>
+      </ul>
+    </section>
+
+    <section id="storage-api" class="card article-section">
+      <h2>Storage APIの活用</h2>
+      <p>ローカルストレージに保存すると、リロードしてもデータが残ります。</p>
+      <ul>
+        <li>学習ポイント: setItem/getItemが使える</li>
+        <li>ミニ課題: メモを保存して再表示</li>
+      </ul>
+    </section>
+
+    <section id="modularization" class="card article-section">
+      <h2>モジュール化と分割</h2>
+      <p>コードを分割すると読みやすくなります。関数やファイル単位で整理しましょう。</p>
+      <ul>
+        <li>学習ポイント: 役割ごとに関数を分ける</li>
+        <li>ミニ課題: UI操作とデータ処理を分離</li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>

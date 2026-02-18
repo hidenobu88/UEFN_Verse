@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>管理者ノート管理 | JavaScript Learning Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600;700&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="purchase-page admin-page">
+  <div class="glow" aria-hidden="true"></div>
+  <header class="site-header section-frame">
+    <nav class="nav">
+      <div class="logo">
+        <img class="logo-image" src="../Downloads/TORANOBU_Icon_X.jpg" alt="UEFN & Verse Studio ロゴ" />
+        <span class="logo-text">TORANOBU_GAME</span>
+      </div>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="navLinks">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <div id="navLinks" class="nav-links">
+        <a href="index.html">ホーム（TOP）</a>
+        <a href="profile.html">プロフィール</a>
+        <a href="temp-3.html">お知らせ</a>
+        <a href="temp-4.html">インストール手順</a>
+        <a href="temp-6.html">SNS</a>
+        <a href="temp-5.html">お問い合わせ</a>
+      </div>
+      <details class="platform-accordion" open>
+        <summary class="cta">フォートナイト対応機種</summary>
+        <div class="platform-list">
+          <a href="platform-ps5.html">PS5</a>
+          <a href="platform-ps4.html">PS4</a>
+          <a href="platform-xbox-one.html">Xbox One</a>
+          <a href="platform-android.html">Android</a>
+          <a href="platform-ios.html">iOS</a>
+          <a href="platform-pc.html">PC</a>
+          <a href="platform-switch.html">Nintendo Switch</a>
+</div>
+      </details>
+    </nav>
+  </header>
+
+  <header class="purchase-header admin-header">
+    <h1 class="admin-title">【管理者専用】編集ページ</h1>
+    <section id="adminLoginSection" class="card">
+      <div id="adminPanel" class="card admin-panel">
+        <form id="adminLoginForm">
+          <label class="field">
+            <span>管理者パスワード</span>
+            <input id="adminPassword" type="password" autocomplete="current-password" placeholder="パスワードを入力" />
+          </label>
+          <button class="cta" type="submit">ログイン</button>
+          <p class="note">パスワードを入力してください。</p>
+        </form>
+      </div>
+      
+      
+      
+      
+    </section>
+    <div class="admin-header-top admin-header-inline">
+      <div class="admin-platforms admin-platforms-header">
+        <div class="admin-platforms-grid">
+          <div class="platform-item">
+            <img src="assets/platforms/pc.svg" alt="PC" />
+            <span>PC</span>
+          </div>
+          <div class="platform-item">
+            <img src="assets/platforms/ps5.svg" alt="PS5" />
+            <span>PS5</span>
+          </div>
+          <div class="platform-item">
+            <img src="assets/platforms/ps4.svg" alt="PS4" />
+            <span>PS4</span>
+          </div>
+          <div class="platform-item">
+            <img src="assets/platforms/xbox.svg" alt="Xbox" />
+            <span>Xbox</span>
+          </div>
+          <div class="platform-item">
+            <img src="assets/platforms/switch.svg" alt="Nintendo Switch" />
+            <span>Nintendo Switch</span>
+          </div>
+          <div class="platform-item">
+            <img src="assets/platforms/android.svg" alt="Android" />
+            <span>Android</span>
+          </div>
+          <div class="platform-item">
+            <img src="assets/platforms/ios.svg" alt="iOS / iPadOS" />
+            <span>iOS / iPadOS</span>
+          </div>
+        </div>
+      </div>
+      <button id="adminLogout" class="ghost is-hidden" type="button">ログアウト</button>
+    </div>
+
+  </header>
+
+  <main class="purchase-main">
+    <div class="admin-space" aria-hidden="true">
+      <span class="space-orb orb-1"></span>
+      <span class="space-orb orb-2"></span>
+      <span class="space-orb orb-3"></span>
+      <span class="space-orb orb-4"></span>
+      <span class="space-orb orb-5"></span>
+      <span class="space-orb orb-6"></span>
+      <span class="space-orb orb-7"></span>
+      <span class="space-orb orb-8"></span>
+      <span class="space-orb orb-9"></span>
+      <span class="space-orb orb-10"></span>
+    </div>
+    <section class="card admin-short-feature">
+      <div class="notes-toolbar admin-short-toolbar">
+        <div class="notes-info">
+          <h2 class="admin-short-title">最新作ショート動画</h2>
+        </div>
+        <div class="notes-actions admin-short-actions">
+          <div class="admin-short-left">
+            <button id="newShortButton" class="cta is-hidden" type="button">最新動画を挿入</button>
+          </div>
+          <div class="admin-short-right">
+            <button id="deleteShortButton" class="ghost is-hidden" type="button">削除する</button>
+          </div>
+        </div>
+      </div>
+      <div id="shortEditor" class="card editor is-hidden">
+        <form id="shortForm">
+          <input id="shortId" type="hidden" />
+          <div class="field-group">
+            <label class="field">
+              <span>タイトル</span>
+              <textarea id="shortTitle" rows="2" maxlength="120" placeholder="例: あなた VS 悪者（クラブ編）&#10;サブタイトル" required></textarea>
+            </label>
+            <label class="field">
+              <span>島コード（12桁）</span>
+              <input id="shortIsland" type="text" inputmode="numeric" maxlength="14" placeholder="例: 1234-5678-9012" />
+            </label>
+          </div>
+          <div class="field-group">
+            <label class="field">
+              <span>『タイトル』の文字サイズ（1〜100px）</span>
+              <input id="shortTitleSize" type="number" min="1" max="100" step="1" placeholder="例: 68" />
+            </label>
+            <label class="field">
+              <span>『説明文』の文字サイズ（1〜100px）</span>
+              <input id="shortSummarySize" type="number" min="1" max="100" step="1" placeholder="例: 20" />
+            </label>
+          </div>
+          <label class="field">
+            <span>説明文</span>
+            <textarea id="shortSummary" rows="5" maxlength="400" placeholder="ゲームの特徴や見どころを入力" required></textarea>
+          </label>
+          <div class="corner-thumbs">
+            <div class="video-block">
+              <label class="field">
+                <span>動画URL</span>
+                <input id="shortVideo" type="text" inputmode="url" placeholder="YouTube / mp4 URL" required />
+              </label>
+              <div class="thumb-actions">
+                <button class="ghost small-ghost" type="button" data-clear="shortVideo">クリア</button>
+              </div>
+              <div class="thumb-drop" data-input="shortVideo" data-accept="video/">動画をドラッグ&ドロップ（クリックでもOK）</div>
+              <video id="shortVideoPreview" class="thumb-preview video-preview" controls></video>
+            </div>
+            <div class="video-block">
+              <label class="field">
+                <span>メインサムネイルURL</span>
+                <input id="shortMainThumb" type="text" inputmode="url" placeholder="画像URLを入力" />
+              </label>
+              <div class="thumb-actions">
+                <button class="ghost small-ghost" type="button" data-clear="shortMainThumb">クリア</button>
+              </div>
+              <div class="thumb-drop" data-input="shortMainThumb" data-accept="image/">ここに画像をドラッグ&ドロップ（メイン）</div>
+              <img id="shortMainThumbPreview" class="thumb-preview main-thumb-preview" alt="メインサムネイルプレビュー" />
+            </div>
+            <div class="corner-thumb">
+              <label class="field">
+                <span>サムネイルURL（左端）</span>
+                <input id="shortThumbTL" type="text" inputmode="url" placeholder="画像URLを入力" />
+              </label>
+              <div class="thumb-actions">
+                <button class="ghost small-ghost" type="button" data-clear="shortThumbTL">クリア</button>
+              </div>
+              <div class="thumb-drop" data-input="shortThumbTL" data-accept="image/">ここに画像をドラッグ&ドロップ（左端）</div>
+              <img id="shortThumbTLPreview" class="thumb-preview" alt="左上サムネイルプレビュー" />
+            </div>
+            <div class="corner-thumb">
+              <label class="field">
+                <span>サムネイルURL（右端）</span>
+                <input id="shortThumbTR" type="text" inputmode="url" placeholder="画像URLを入力" />
+              </label>
+              <div class="thumb-actions">
+                <button class="ghost small-ghost" type="button" data-clear="shortThumbTR">クリア</button>
+              </div>
+              <div class="thumb-drop" data-input="shortThumbTR" data-accept="image/">ここに画像をドラッグ&ドロップ（右端）</div>
+              <img id="shortThumbTRPreview" class="thumb-preview" alt="左中サムネイルプレビュー" />
+            </div>
+            <div class="corner-thumb">
+              <label class="field">
+                <span>サムネイルURL（左中）</span>
+                <input id="shortThumbBR" type="text" inputmode="url" placeholder="画像URLを入力" />
+              </label>
+              <div class="thumb-actions">
+                <button class="ghost small-ghost" type="button" data-clear="shortThumbBR">クリア</button>
+              </div>
+              <div class="thumb-drop" data-input="shortThumbBR" data-accept="image/">ここに画像をドラッグ&ドロップ（左中）</div>
+              <img id="shortThumbBRPreview" class="thumb-preview" alt="右中サムネイルプレビュー" />
+            </div>
+            <div class="corner-thumb">
+              <label class="field">
+                <span>サムネイルURL（右中）</span>
+                <input id="shortThumbBL" type="text" inputmode="url" placeholder="画像URLを入力" />
+              </label>
+              <div class="thumb-actions">
+                <button class="ghost small-ghost" type="button" data-clear="shortThumbBL">クリア</button>
+              </div>
+              <div class="thumb-drop" data-input="shortThumbBL" data-accept="image/">ここに画像をドラッグ&ドロップ（右中）</div>
+              <img id="shortThumbBLPreview" class="thumb-preview" alt="右端サムネイルプレビュー" />
+            </div>
+          </div>
+          <div class="status-center">
+            <label class="field">
+              <span>状態</span>
+              <select id="shortStatus" class="status-select">
+                <option value="published">公開</option>
+                <option value="draft">下書き</option>
+              </select>
+            </label>
+          </div>
+          <div class="editor-actions editor-actions-center">
+            <button class="cta" type="submit">保存</button>
+            <button id="cancelShortEdit" class="ghost" type="button">キャンセル</button>
+          </div>
+        </form>
+      </div>
+      <div id="shortsAdminCurrent" class="shorts-list"></div>
+      <p id="shortsAdminEmpty" class="note notes-empty">ショート動画はまだありません。</p>
+    </section>
+    
+
+    <section class="card">
+      <div class="notes-toolbar admin-short-toolbar">
+        <div class="notes-info">
+          <h2 class="admin-short-title">過去に制作したゲーム一覧</h2>
+        </div>
+        <div class="notes-actions admin-short-actions admin-archive-actions">
+          <button id="newShortArchiveButton" class="cta archive-save archive-save-new is-hidden" type="button">新規追加</button>
+        </div>
+      </div>
+      <div id="shortArchiveEditor" class="card editor is-hidden">
+        <form id="shortArchiveForm">
+          <input id="shortArchiveId" type="hidden" />
+          <div class="field-group">
+            <label class="field">
+              <span>タイトル</span>
+              <input id="shortArchiveTitle" type="text" maxlength="80" placeholder="例: 島PvPハイライト" required />
+            </label>
+            <label class="field">
+              <span>島コード（12桁）</span>
+              <input id="shortArchiveIsland" type="text" inputmode="numeric" maxlength="14" placeholder="例: 1234-5678-9012" />
+            </label>
+          </div>
+          <div class="field-group">
+            <label class="field">
+              <span>『タイトル』の文字サイズ（1〜100px）</span>
+              <input id="shortArchiveTitleSize" type="number" min="1" max="100" step="1" placeholder="例: 68" />
+            </label>
+            <label class="field">
+              <span>『説明文』の文字サイズ（1〜100px）</span>
+              <input id="shortArchiveSummarySize" type="number" min="1" max="100" step="1" placeholder="例: 20" />
+            </label>
+          </div>
+          <label class="field">
+            <span>説明文</span>
+            <textarea id="shortArchiveSummary" rows="5" maxlength="400" placeholder="ゲームの特徴や見どころを入力" required></textarea>
+          </label>
+          <div class="video-block">
+            <label class="field">
+              <span>メインサムネイルURL</span>
+              <input id="shortArchiveMainThumb" type="text" inputmode="url" placeholder="画像URLを入力" />
+            </label>
+            <div class="thumb-actions">
+              <button class="ghost small-ghost" type="button" data-clear="shortArchiveMainThumb">クリア</button>
+            </div>
+            <div class="thumb-drop" data-input="shortArchiveMainThumb" data-accept="image/">ここに画像をドラッグ&ドロップ（メイン）</div>
+            <img id="shortArchiveMainThumbPreview" class="thumb-preview main-thumb-preview" alt="メインサムネイルプレビュー" />
+          </div>
+          <div class="status-center">
+            <label class="field">
+              <span>状態</span>
+              <select id="shortArchiveStatus">
+                <option value="published">公開</option>
+                <option value="draft">下書き</option>
+              </select>
+            </label>
+          </div>
+          <div class="editor-actions editor-actions-center">
+            <button id="shortArchiveSaveNew" class="cta archive-save archive-save-new is-hidden" type="submit">保存</button>
+            <button id="shortArchiveSaveEdit" class="cta archive-save archive-save-edit is-hidden" type="submit">保存（編集）</button>
+            <button id="cancelShortArchiveEdit" class="ghost archive-cancel is-hidden" type="button">キャンセル</button>
+          </div>
+          <div id="shortArchiveDetailSection" class="editor-detail-section is-hidden">
+          <div class="detail-header">クリック先の編集ページ</div>
+          <div class="video-block">
+            <label class="field detail-same-size">
+              <span>動画URL</span>
+              <input id="shortArchiveVideo" type="text" inputmode="url" placeholder="YouTube / mp4 URL" />
+            </label>
+            <div class="thumb-actions">
+              <button class="ghost small-ghost" type="button" data-clear="shortArchiveVideo">クリア</button>
+            </div>
+            <div class="thumb-drop" data-input="shortArchiveVideo" data-accept="video/">動画をドラッグ&ドロップ（クリックでもOK）</div>
+            <video id="shortArchiveVideoPreview" class="thumb-preview video-preview" controls></video>
+          </div>
+          <!-- クリック先編集のサムネ4枚は削除 -->
+          <label class="field wide-field">
+            <span>島コード（12桁）</span>
+            <input id="shortArchiveDetailIsland" type="text" inputmode="numeric" maxlength="14" placeholder="例: 1234-5678-9012" />
+          </label>
+          <div class="field-group heading-detail-wide">
+            <label class="field wide-field heading-detail-field detail-same-size">
+              <span>見出し</span>
+              <input id="shortArchiveHeading" type="text" maxlength="120" placeholder="例: ストーリー概要" />
+            </label>
+          </div>
+          <label class="field center-field body-size-below">
+            <span>『見出し』の文字サイズ</span>
+            <input id="shortArchiveHeadingSize" type="number" min="1" max="100" step="1" placeholder="例: 1〜100px" />
+          </label>
+          <label class="field wide-field detail-same-size">
+            <span>説明文</span>
+            <div class="body-size-field">
+              <textarea id="shortArchiveBody" class="detail-same-size" rows="5" maxlength="6000" placeholder="記事の詳細を入力"></textarea>
+            </div>
+            <label class="field center-field body-size-below">
+              <span>『説明文』の文字サイズ</span>
+              <input id="shortArchiveBodySize" type="number" min="1" max="100" step="1" placeholder="例: 1〜100px" />
+            </label>
+          </label>
+          <div class="image-grid">
+            <div class="image-field">
+              <label class="field detail-same-size">
+                <span>画像URL（左）</span>
+                <input id="shortArchiveImage1" type="text" inputmode="url" placeholder="画像URLを入力" />
+              </label>
+              <div class="thumb-actions">
+                <button class="ghost small-ghost" type="button" data-clear="shortArchiveImage1">クリア</button>
+              </div>
+              <div class="thumb-drop" data-input="shortArchiveImage1" data-accept="image/">ここに画像をドラッグ&ドロップ（画像1）</div>
+              <img id="shortArchiveImage1Preview" class="thumb-preview" alt="詳細画像1プレビュー" />
+            </div>
+            <div class="image-field">
+              <label class="field detail-same-size">
+                <span>画像URL（右）</span>
+                <input id="shortArchiveImage2" type="text" inputmode="url" placeholder="画像URLを入力" />
+              </label>
+              <div class="thumb-actions">
+                <button class="ghost small-ghost" type="button" data-clear="shortArchiveImage2">クリア</button>
+              </div>
+              <div class="thumb-drop" data-input="shortArchiveImage2" data-accept="image/">ここに画像をドラッグ&ドロップ（画像2）</div>
+              <img id="shortArchiveImage2Preview" class="thumb-preview" alt="詳細画像2プレビュー" />
+            </div>
+          </div>
+          <div class="detail-actions-spacer"></div>
+          <div class="editor-actions editor-actions-center detail-actions">
+            <button id="shortArchiveDetailSave" class="cta detail-save glow-save" type="button">保存</button>
+            <button id="shortArchiveDetailCancel" class="ghost detail-cancel" type="button">キャンセル</button>
+          </div>
+          <div id="shortArchiveDetailStatus" class="detail-save-status">保存しました ✓</div>
+        </div>
+        </form>
+      </div>
+      <div id="shortsArchiveAdminList" class="shorts-list shorts-archive-admin-grid"></div>
+      <p id="shortsArchiveAdminEmpty" class="note notes-empty">ショート動画はまだありません。</p>
+      <div id="shortsArchiveAdminPager" class="pager"></div>
+    </section>
+
+    <section class="card">
+      <h2 class="center-title">UEFN記事（有料ページ用）</h2>
+      <div class="notes-toolbar notes-toolbar-center">
+        <div class="notes-actions">
+          <button id="newPostButton" class="cta rainbow-cta is-hidden big-cta" type="button">記事を作る</button>
+        </div>
+      </div>
+      <div class="section-divider"></div>
+      <div class="saved-articles-badge">保存されている記事一覧</div>
+      <div class="admin-notes-area">
+        <div id="uefnNewList" class="grid notes-grid"></div>
+        <p id="uefnNewEmpty" class="note notes-empty">有料ページはまだありません。</p>
+        <div id="uefnNewPager" class="pager"></div>
+      </div>
+      <div class="section-divider"></div>
+      <div class="admin-image-grid" aria-hidden="true">
+        <div class="hero-art">
+          <svg viewBox="0 0 360 240" role="img" aria-label="ネオンのジオメトリ">
+            <defs>
+              <linearGradient id="adminGridGlow" x1="0" x2="1">
+                <stop offset="0%" stop-color="#7b6cff" />
+                <stop offset="100%" stop-color="#2cf3ff" />
+              </linearGradient>
+            </defs>
+            <rect x="12" y="12" width="336" height="216" rx="20" fill="rgba(11,15,29,0.85)" stroke="url(#adminGridGlow)" stroke-width="2" />
+            <circle cx="86" cy="86" r="36" fill="none" stroke="#ffb84d" stroke-width="4" />
+            <circle cx="250" cy="88" r="50" fill="none" stroke="#2cf3ff" stroke-width="4" />
+            <path d="M60 170h240" stroke="#7b6cff" stroke-width="3" stroke-linecap="round" />
+            <path d="M120 190h180" stroke="#ffb84d" stroke-width="3" stroke-linecap="round" />
+            <rect x="78" y="110" width="70" height="44" rx="12" fill="url(#adminGridGlow)" opacity="0.35" />
+          </svg>
+        </div>
+        <div class="hero-art">
+          <svg viewBox="0 0 360 240" role="img" aria-label="未来都市のパネル">
+            <defs>
+              <linearGradient id="adminGridCity" x1="0" x2="0" y1="0" y2="1">
+                <stop offset="0%" stop-color="#1b2b5a" />
+                <stop offset="100%" stop-color="#0b0f1d" />
+              </linearGradient>
+            </defs>
+            <rect x="10" y="10" width="340" height="220" rx="20" fill="url(#adminGridCity)" stroke="#ff6fd8" stroke-width="2" />
+            <rect x="36" y="120" width="46" height="70" fill="#2cf3ff" opacity="0.35" />
+            <rect x="90" y="90" width="56" height="100" fill="#7b6cff" opacity="0.4" />
+            <rect x="156" y="70" width="52" height="120" fill="#ffb84d" opacity="0.35" />
+            <rect x="216" y="110" width="38" height="80" fill="#2cf3ff" opacity="0.35" />
+            <rect x="260" y="96" width="60" height="94" fill="#7b6cff" opacity="0.35" />
+            <path d="M30 200h300" stroke="#ffffff" stroke-opacity="0.35" stroke-width="3" stroke-linecap="round" />
+            <circle cx="300" cy="54" r="16" fill="#ff6fd8" opacity="0.6" />
+          </svg>
+        </div>
+        <div class="hero-art">
+          <svg viewBox="0 0 360 240" role="img" aria-label="星屑フィールド">
+            <defs>
+              <radialGradient id="adminGridStar" cx="50%" cy="50%" r="60%">
+                <stop offset="0%" stop-color="#ffe7a6" />
+                <stop offset="70%" stop-color="#1a1f2b" />
+                <stop offset="100%" stop-color="#0b0f18" />
+              </radialGradient>
+            </defs>
+            <rect x="10" y="10" width="340" height="220" rx="22" fill="url(#adminGridStar)" stroke="#2f8bff" stroke-width="2" />
+            <circle cx="70" cy="70" r="8" fill="#fff4d6" opacity="0.9" />
+            <circle cx="118" cy="50" r="3" fill="#ffffff" opacity="0.8" />
+            <circle cx="200" cy="60" r="5" fill="#ffd166" opacity="0.8" />
+            <circle cx="280" cy="90" r="7" fill="#7df9ff" opacity="0.9" />
+            <circle cx="240" cy="160" r="4" fill="#ffffff" opacity="0.7" />
+            <circle cx="96" cy="150" r="6" fill="#ff9ef3" opacity="0.85" />
+            <circle cx="170" cy="120" r="14" fill="#ffe7a6" opacity="0.6" />
+            <circle cx="250" cy="130" r="10" fill="#7b6cff" opacity="0.5" />
+            <path d="M40 200h280" stroke="#ffffff" stroke-opacity="0.2" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        </div>
+        <div class="hero-art">
+          <svg viewBox="0 0 360 240" role="img" aria-label="星屑フィールド 2">
+            <defs>
+              <radialGradient id="adminGridStar2" cx="50%" cy="45%" r="65%">
+                <stop offset="0%" stop-color="#d9f4ff" />
+                <stop offset="65%" stop-color="#1a2130" />
+                <stop offset="100%" stop-color="#0b0f18" />
+              </radialGradient>
+            </defs>
+            <rect x="10" y="10" width="340" height="220" rx="22" fill="url(#adminGridStar2)" stroke="#7b6cff" stroke-width="2" />
+            <circle cx="60" cy="70" r="6" fill="#ffffff" opacity="0.9" />
+            <circle cx="140" cy="52" r="4" fill="#ffd166" opacity="0.85" />
+            <circle cx="220" cy="86" r="7" fill="#7df9ff" opacity="0.85" />
+            <circle cx="300" cy="120" r="9" fill="#ff9ef3" opacity="0.75" />
+            <circle cx="90" cy="160" r="8" fill="#ffe7a6" opacity="0.7" />
+            <path d="M40 200h280" stroke="#ffffff" stroke-opacity="0.2" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        </div>
+      </div>
+      <div class="saved-articles-badge is-reverse">保存されている有料記事一覧</div>
+      <div class="admin-notes-area">
+        <div id="uefnPaidList" class="grid notes-grid"></div>
+        <p id="uefnPaidEmpty" class="note notes-empty">有料記事はまだありません。</p>
+        <div id="uefnPaidPager" class="pager"></div>
+      </div>
+    </section>
+
+    <div id="paidPostEditor" class="card editor is-hidden">
+      <h3 class="editor-title editor-title-large">
+        有料記事の編集
+        <span id="paidEditorBadge" class="note-index-badge note-index-badge-inline">①</span>
+      </h3>
+      <form id="paidPostForm">
+        <input id="paidPostId" type="hidden" />
+        <div class="editor-section is-centered">
+          <div class="admin-block admin-block-center">
+            <label class="field wide-field">
+              <span>有料ページのタイトル</span>
+              <input id="paidDetailTitle" class="wide-input" type="text" maxlength="120" placeholder="例: 有料ページのタイトル" />
+            </label>
+          </div>
+          <div class="admin-block admin-block-center">
+            <label class="field wide-field">
+              <span>小見出し</span>
+              <input id="paidSubheading" class="wide-input heading-left" type="text" maxlength="120" placeholder="例: このページで学べること" />
+            </label>
+            <label class="field wide-field">
+              <span>箇条書き（1行=1項目）</span>
+              <textarea id="paidBullets" rows="5" maxlength="800" placeholder="例: 1つ目のポイント"></textarea>
+            </label>
+          </div>
+          <div class="admin-block admin-block-center">
+            <label class="field wide-field">
+              <span>本文</span>
+              <textarea id="paidDetailBody" rows="7" maxlength="4000" placeholder="有料ページの本文を入力"></textarea>
+            </label>
+          </div>
+          <div class="field-group">
+            <label class="field wide-field">
+              <span>リンク 1</span>
+              <input id="paidDetailLink1" type="url" placeholder="https://example.com" />
+            </label>
+            <label class="field wide-field">
+              <span>リンク 2</span>
+              <input id="paidDetailLink2" type="url" placeholder="https://example.com" />
+            </label>
+            <label class="field wide-field">
+              <span>リンク 3</span>
+              <input id="paidDetailLink3" type="url" placeholder="https://example.com" />
+            </label>
+            <label class="field wide-field">
+              <span>リンク 4</span>
+              <input id="paidDetailLink4" type="url" placeholder="https://example.com" />
+            </label>
+          </div>
+          <div class="editor-actions editor-actions-center editor-actions-spacious editor-actions-stack">
+            <div class="editor-actions editor-actions-center editor-actions-inline">
+              <button id="paidDetailSave" class="cta" type="button">有料記事を保存</button>
+              <button id="paidDetailCancel" class="ghost" type="button">キャンセル</button>
+            </div>
+          </div>
+          <div id="paidDetailStatus" class="save-status" aria-live="polite"></div>
+        </div>
+        <div class="editor-actions editor-actions-center">
+          <button id="paidDetailClose" class="ghost" type="button">閉じる</button>
+        </div>
+      </form>
+    </div>
+<div id="postCreateEditor" class="card editor is-hidden">
+        <h3 class="editor-title">有料ページ作成</h3>
+        <div id="postCreateSlot"></div>
+      </div>
+<div id="postEditEditor" class="card editor is-hidden">
+        <h3 class="editor-title editor-title-large">編集（タイトル・見出し・動画・購入ボタン）など</h3>
+        <div id="postEditSlot"></div>
+      </div>
+<div id="postEditorFormWrapper" class="is-hidden">
+        <form id="postForm">
+          <input id="postId" type="hidden" />
+          <div class="editor-section is-centered">
+            <div class="editor-section-title"></div>
+            <div class="admin-block">
+              <label class="field wide-field field-center">
+                <span>タイトル</span>
+                <input id="postListTitle" class="wide-input" type="text" maxlength="80" placeholder="例: 学習ログのまとめ" required />
+              </label>
+            </div>
+            <div class="admin-block admin-block-center">
+              <label class="field wide-field">
+                <span>タイトル（2）</span>
+                <input id="postListTitle2" class="wide-input heading-left" type="text" maxlength="80" placeholder="例: サブタイトル" />
+              </label>
+              <label class="field">
+                <span>タイトル（2）サイズ（1〜100px）</span>
+                <input id="postListTitle2Size" type="number" min="1" max="100" step="1" placeholder="例: 16" />
+              </label>
+            </div>
+            <div class="admin-block admin-block-center">
+              <label class="field wide-field">
+                <span>見出し</span>
+                <input id="postListVideoHeading" class="wide-input heading-left" type="text" maxlength="80" placeholder="例: Demo Video" />
+              </label>
+            </div>
+            <div class="admin-block admin-block-center">
+              <label class="field wide-field">
+                <span>カード動画URL</span>
+                <button class="ghost small-ghost field-clear" type="button" data-clear="postListVideo">クリア</button>
+                <input id="postListVideo" type="text" inputmode="url" placeholder="動画を挿入するとURLが表示されます" readonly />
+              </label>
+              <div class="thumb-drop" data-input="postListVideo" data-accept="video/">ここに動画をドラッグ&ドロップ（動画）</div>
+              <video id="postListVideoPreview" class="thumb-preview video-preview" controls></video>
+              <label class="field price-field">
+                <span>料金</span>
+                <input id="postListPrice" class="price-input" type="number" min="0" step="100" placeholder="例: 900" />
+              </label>
+              <label class="field wide-field">
+                <span>ボタンの文字</span>
+                <input id="postListPurchaseLabel" type="text" maxlength="40" placeholder="例: 購入する" value="購入する" />
+              </label>
+            </div>
+          <div class="editor-actions editor-actions-center editor-actions-spacious editor-actions-stack">
+            <div class="editor-actions editor-actions-center editor-actions-inline">
+              <button id="postListSave" class="cta" type="button">保存</button>
+              <button id="postListCancel" class="ghost" type="button">キャンセル</button>
+            </div>
+          </div>
+          <div id="postListStatus" class="save-status" aria-live="polite"></div>
+          </div>
+          <div class="editor-actions editor-actions-center">
+            <button id="cancelEdit" class="ghost" type="button">閉じる</button>
+          </div>
+        </form>
+      </div>
+<div id="versePostEditor" class="card editor is-hidden">
+        <form id="versePostForm">
+          <input id="versePostId" type="hidden" />
+          <div class="field-group">
+            <label class="field wide-field">
+              <span>タイトル</span>
+              <input id="versePostTitle" class="wide-input" type="text" maxlength="80" placeholder="例: Verseの基本構文" required />
+            </label>
+            <label class="field wide-field">
+              <span>デモ動画URL</span>
+              <input id="versePostDemoVideo" type="text" inputmode="url" placeholder="動画URLを入力" />
+            </label>
+            <label class="field">
+              <span>料金（円）</span>
+              <input id="versePostPrice" type="number" min="0" step="1" placeholder="例: 980" />
+            </label>
+            <div class="image-grid">
+              <div class="image-field">
+                <label class="field">
+                  <span>記事画像URL（左側）</span>
+                  <input id="versePostImage1" type="text" inputmode="url" placeholder="画像URLを入力" />
+                </label>
+                <div class="thumb-drop" data-input="versePostImage1" data-accept="image/">ここに画像をドラッグ&ドロップ（画像1）</div>
+                <img id="versePostImage1Preview" class="thumb-preview" alt="記事画像1プレビュー" />
+              </div>
+              <div class="image-field">
+                <label class="field">
+                  <span>記事画像URL（右側）</span>
+                  <input id="versePostImage2" type="text" inputmode="url" placeholder="画像URLを入力" />
+                </label>
+                <div class="thumb-drop" data-input="versePostImage2" data-accept="image/">ここに画像をドラッグ&ドロップ（画像2）</div>
+                <img id="versePostImage2Preview" class="thumb-preview" alt="記事画像2プレビュー" />
+              </div>
+            </div>
+            <div class="link-grid">
+              <label class="field">
+                <span>仮の決済ページのリンクを貼る場所 1</span>
+                <input id="versePostLink1" type="url" placeholder="https://example.com/stripe" />
+              </label>
+              <label class="field">
+                <span>仮の決済ページのリンクを貼る場所 2</span>
+                <input id="versePostLink2" type="url" placeholder="https://example.com/square" />
+              </label>
+              <label class="field">
+                <span>仮の決済ページのリンクを貼る場所 3</span>
+                <input id="versePostLink3" type="url" placeholder="https://example.com/checkout" />
+              </label>
+              <label class="field">
+                <span>仮の決済ページのリンクを貼る場所 4</span>
+                <input id="versePostLink4" type="url" placeholder="https://example.com/checkout" />
+              </label>
+            </div>
+          </div>
+          <label class="field">
+            <span>概要</span>
+            <textarea id="versePostSummary" rows="5" maxlength="400" placeholder="記事の概要を入力" required></textarea>
+          </label>
+          <div class="status-center">
+            <label class="field">
+              <span>状態</span>
+              <select id="versePostStatus" class="status-select">
+                <option value="published">公開</option>
+                <option value="draft">下書き</option>
+              </select>
+            </label>
+          </div>
+          <div class="editor-actions editor-actions-center">
+            <button class="cta" type="submit">保存</button>
+            <button id="cancelVersePostEdit" class="ghost" type="button">キャンセル</button>
+          </div>
+        </form>
+      </div>
+
+
+    
+
+    <!-- 最新作ショート動画 タイトル/説明 セクション削除 -->
+
+    <section class="card">
+      <h2 class="center-title">Verse一覧</h2>
+      <div class="notes-toolbar notes-toolbar-center">
+        <div class="notes-actions">
+          <button id="newVersePostButton" class="cta is-hidden big-cta" type="button">新規作成</button>
+        </div>
+      </div>
+      <div class="notes-toolbar notes-toolbar-center">
+        <div id="verseNotesPager" class="pager"></div>
+      </div>
+      <div id="verseNotesList" class="grid notes-grid"></div>
+      <p id="verseNotesEmpty" class="note notes-empty">Verse記事はまだありません。</p>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

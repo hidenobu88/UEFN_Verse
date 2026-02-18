@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>プロフィール編集 | UEFN & Verse Studio</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="profile-admin-page">
+  <header class="profile-simple-header">
+    <nav class="nav nav-center">
+      <div class="nav-brand"><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="navLinks">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+      <div id="navLinks" class="nav-links">
+        <div class="nav-group nav-group-top">
+          <a href="index.html">ホーム（TOP）</a>
+          <a href="profile.html">プロフィール</a>
+          <a href="temp-3.html">お知らせ</a>
+        </div>
+        <div class="nav-group nav-group-bottom">
+          <a href="temp-4.html">インストール手順</a>
+          <a href="temp-6.html">SNS</a>
+          <a href="temp-5.html">お問い合わせ</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="profile-admin-main">
+    <section class="profile-admin-hero">
+      <div>
+        <p class="profile-simple-kicker">Profile Editor</p>
+        <h1>プロフィール編集</h1>
+        <p>プロフィールページのテキストやリンクを編集します。</p>
+      </div>
+    </section>
+
+    <section class="profile-admin-grid">
+      <article class="profile-admin-card">
+        <h2>簡単な自己紹介</h2>
+        <label>
+          <span>本文（改行OK）</span>
+          <textarea id="profileIntroInput" rows="6">はじめまして、虎信（とらのぶ）と申します。
+UEFNで島を制作しながら、技術を言語化して公開しています。
+体験した内容をできるだけ分かりやすく説明できるのが強みです。
+フォートナイトをインストールすれば、誰でも無料で遊べるので良かったらオリジナルゲームを体験してみてください♪</textarea>
+        </label>
+        <div class="profile-admin-actions">
+          <button class="cta profile-save" type="button">保存</button>
+          <button class="ghost profile-cancel" type="button">キャンセル</button>
+        </div>
+      </article>
+
+      <article class="profile-admin-card">
+        <h2>島クリエイター歴</h2>
+        <label>
+          <span>年表（1行1つ）</span>
+          <textarea id="profileHistoryInput" rows="7">2024年（12月）：UEFN / Verse を触り始める
+2025年（2月）：本格的にUEFNとVerseを学習&実践
+2025年（8月）：1作目公開
+2026年（4月）：「島クリエイターのための専門サイト」公開
+2026年（4月）：4作目公開
+2026年（5月〜）：＊オリジナルゲームを随時制作中</textarea>
+        </label>
+        <div class="profile-admin-actions">
+          <button class="cta profile-save" type="button">保存</button>
+          <button class="ghost profile-cancel" type="button">キャンセル</button>
+        </div>
+      </article>
+
+      <article class="profile-admin-card">
+        <h2>記事内容</h2>
+        <label>
+          <span>本文（改行OK）</span>
+          <textarea id="profileContentInput" rows="6">実際に動作確認をした内容のみを公開しています。
+＊フォートナイトの急なアップデートにより内容が少し変わることがありますので、ご了承ください。
+＊定期的に記事はチェックしますが、アセットの詳細の項目位置やテキストの書き方などもサイレントで変わっていることがあるので。</textarea>
+        </label>
+        <div class="profile-admin-actions">
+          <button class="cta profile-save" type="button">保存</button>
+          <button class="ghost profile-cancel" type="button">キャンセル</button>
+        </div>
+      </article>
+
+      <article class="profile-admin-card">
+        <h2>公開中記事ラベル</h2>
+        <label>
+          <span>タイトル（左）</span>
+          <input id="uefnLabelInput" type="text" value="UEFN（公開中記事）" />
+        </label>
+        <label>
+          <span>タイトル（右）</span>
+          <input id="verseLabelInput" type="text" value="Verse（公開中記事）" />
+        </label>
+        <div class="profile-admin-actions">
+          <button class="cta profile-save" type="button">保存</button>
+          <button class="ghost profile-cancel" type="button">キャンセル</button>
+        </div>
+      </article>
+
+      <article class="profile-admin-card">
+        <h2>制作実績</h2>
+        <label>
+          <span>実績（1行1つ）</span>
+          <textarea id="profileWorksInput" rows="6">あなた vs 悪者〜♣️クラブ♣️編〜&lt;br&gt;島コード→【4509-6953-4457】
+Color Adventure〜カラーアドベンチャー〜&lt;br&gt;島コード→【8770-4671-1141】
+Cute Galaxy〜キュートギャラクシー〜&lt;br&gt;島コード→【3326-5177-6191】</textarea>
+        </label>
+        <div class="profile-admin-actions">
+          <button class="cta profile-save" type="button">保存</button>
+          <button class="ghost profile-cancel" type="button">キャンセル</button>
+        </div>
+      </article>
+
+      <article class="profile-admin-card">
+        <h2>得意分野</h2>
+        <label>
+          <span>項目（1行1つ）</span>
+          <textarea id="profileSkillsInput" rows="7">UEFNのアセットバインディング（連携）
+Verseプログラミングでの動作実装
+オリジナルゲームの企画力と全体設計
+HTML / CSSなどのマークアップ言語のコーディング
+基本的なGitコマンド操作
+WordPress開発</textarea>
+        </label>
+        <div class="profile-admin-actions">
+          <button class="cta profile-save" type="button">保存</button>
+          <button class="ghost profile-cancel" type="button">キャンセル</button>
+        </div>
+      </article>
+
+      <article class="profile-admin-card">
+        <h2>趣味</h2>
+        <label>
+          <span>項目（1行1つ）</span>
+          <textarea id="profileHobbiesInput" rows="6">パソコン内で新しいものを作ること
+ドン・キホーテに行くこと
+コメダに行くこと
+ガストに行くこと
+格闘技観戦</textarea>
+        </label>
+        <div class="profile-admin-actions">
+          <button class="cta profile-save" type="button">保存</button>
+          <button class="ghost profile-cancel" type="button">キャンセル</button>
+        </div>
+      </article>
+
+      <article class="profile-admin-card">
+        <h2>公開中のSNS（4枠）</h2>
+        <div class="profile-sns-admin">
+          <div>
+            <h3>1. note</h3>
+            <input id="snsTitle0" type="text" placeholder="タイトル" value="note" />
+            <input id="snsLink0_1" type="text" placeholder="リンク1" />
+            <input id="snsLink0_2" type="text" placeholder="リンク2" />
+            <input id="snsImage0" type="text" placeholder="画像URL（任意）" />
+          </div>
+          <div>
+            <h3>2. X /Twitter</h3>
+            <input id="snsTitle1" type="text" placeholder="タイトル" value="X /Twitter" />
+            <input id="snsLink1_1" type="text" placeholder="リンク1" />
+            <input id="snsLink1_2" type="text" placeholder="リンク2" />
+            <input id="snsImage1" type="text" placeholder="画像URL（任意）" />
+          </div>
+          <div>
+            <h3>3. Instagram</h3>
+            <input id="snsTitle2" type="text" placeholder="タイトル" value="Instagram" />
+            <input id="snsLink2_1" type="text" placeholder="リンク1" />
+            <input id="snsLink2_2" type="text" placeholder="リンク2" />
+            <input id="snsImage2" type="text" placeholder="画像URL（任意）" />
+          </div>
+          <div>
+            <h3>4. 個人制作サイト</h3>
+            <input id="snsTitle3" type="text" placeholder="タイトル" value="個人制作サイト" />
+            <input id="snsLink3_1" type="text" placeholder="リンク1" />
+            <input id="snsLink3_2" type="text" placeholder="リンク2" />
+            <input id="snsImage3" type="text" placeholder="画像URL（任意）" />
+          </div>
+        </div>
+        <div class="profile-admin-actions">
+          <button class="cta profile-save" type="button">保存</button>
+          <button class="ghost profile-cancel" type="button">キャンセル</button>
+        </div>
+      </article>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

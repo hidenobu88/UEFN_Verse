@@ -1,0 +1,10 @@
+{
+  "host": "hidenobu0846.sakura.ne.jp",
+  "port": 587,
+  "secure": false,
+  "user": "info-test@hidenobu0846.sakura.ne.jp",
+  "pass": "ここにメールパスワード",
+  "from": "UEFN_Verse <info-test@hidenobu0846.sakura.ne.jp>",
+  "defaultTo": "hidenobu0846@gmail.com",
+  "subject": "ご購入ありがとうございます"
+}

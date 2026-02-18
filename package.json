@@ -1,0 +1,12 @@
+{
+  "name": "uefn-verse-local",
+  "version": "0.1.0",
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "nodemailer": "^6.9.13"
+  }
+}

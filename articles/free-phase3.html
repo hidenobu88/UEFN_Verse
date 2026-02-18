@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Phase 3: 非同期 & API | 学習記事</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600;700&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body class="article-page">
+  <header class="article-header">
+    <a class="back-link" href="../index.html#tracks">← 学習トラックへ戻る</a>
+    <h1>Phase 3: 非同期 & API</h1>
+    <p>通信処理やデータ取得を、安心して実装できるように整理しました。</p>
+  </header>
+
+  <main class="article-main">
+    <nav class="card article-nav">
+      <h2>目次</h2>
+      <ul>
+        <li><a href="#callbacks-promises">コールバックとPromise</a></li>
+        <li><a href="#async-await">async/awaitの実践</a></li>
+        <li><a href="#fetch-http">Fetch APIとHTTP</a></li>
+        <li><a href="#json-errors">JSON整形とエラー対策</a></li>
+        <li><a href="#external-api">外部APIの利用</a></li>
+        <li><a href="#realtime-updates">リアルタイム更新</a></li>
+        <li><a href="#env-config">環境変数と設定分離</a></li>
+        <li><a href="#request-optimization">通信の最適化</a></li>
+      </ul>
+    </nav>
+
+    <section id="callbacks-promises" class="card article-section">
+      <h2>コールバックとPromise</h2>
+      <p>処理が終わったら次へ進む仕組みがコールバックです。Promiseはその流れを読みやすくします。</p>
+      <ul>
+        <li>学習ポイント: then/catchの流れを理解する</li>
+        <li>ミニ課題: 3秒後にメッセージを表示</li>
+      </ul>
+    </section>
+
+    <section id="async-await" class="card article-section">
+      <h2>async/awaitの実践</h2>
+      <p>async/awaitを使うと、非同期処理が同期処理のように書けます。</p>
+      <ul>
+        <li>学習ポイント: try/catchでエラーを扱える</li>
+        <li>ミニ課題: API取得の結果を画面に表示</li>
+      </ul>
+    </section>
+
+    <section id="fetch-http" class="card article-section">
+      <h2>Fetch APIとHTTP</h2>
+      <p>Fetch APIでGETやPOSTを扱います。HTTPの基本も合わせて理解しましょう。</p>
+      <ul>
+        <li>学習ポイント: ステータスコードの意味を知る</li>
+        <li>ミニ課題: GETでデータ一覧を取得</li>
+      </ul>
+    </section>
+
+    <section id="json-errors" class="card article-section">
+      <h2>JSON整形とエラー対策</h2>
+      <p>取得したJSONを整形して、UIに必要な形に変換します。</p>
+      <ul>
+        <li>学習ポイント: 失敗時の分岐を作れる</li>
+        <li>ミニ課題: エラー時にメッセージを表示</li>
+      </ul>
+    </section>
+
+    <section id="external-api" class="card article-section">
+      <h2>外部APIの利用</h2>
+      <p>APIキーの扱い方や、使って良い範囲を理解して安全に使います。</p>
+      <ul>
+        <li>学習ポイント: APIキーを隠す理由を理解する</li>
+        <li>ミニ課題: 天気APIで表示カード作成</li>
+      </ul>
+    </section>
+
+    <section id="realtime-updates" class="card article-section">
+      <h2>リアルタイム更新</h2>
+      <p>一定間隔でデータを更新して、画面を最新に保ちます。</p>
+      <ul>
+        <li>学習ポイント: setIntervalの基本を理解する</li>
+        <li>ミニ課題: 5秒ごとに時間を更新</li>
+      </ul>
+    </section>
+
+    <section id="env-config" class="card article-section">
+      <h2>環境変数と設定分離</h2>
+      <p>環境によって異なる値を切り替えるために設定ファイルを分けます。</p>
+      <ul>
+        <li>学習ポイント: 設定値を1か所で管理する</li>
+        <li>ミニ課題: 設定オブジェクトを作る</li>
+      </ul>
+    </section>
+
+    <section id="request-optimization" class="card article-section">
+      <h2>通信の最適化</h2>
+      <p>無駄な通信を減らすと体験が良くなります。キャッシュや同時通信を整理します。</p>
+      <ul>
+        <li>学習ポイント: 連続クリックを防ぐ仕組みを作る</li>
+        <li>ミニ課題: ボタン連打を防ぐ処理を入れる</li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>

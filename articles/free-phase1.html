@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Phase 1: JavaScript基礎 | 学習記事</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600;700&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body class="article-page">
+  <header class="article-header">
+    <a class="back-link" href="../index.html#tracks">← 学習トラックへ戻る</a>
+    <h1>Phase 1: JavaScript基礎</h1>
+    <p>初学者がつまずきやすいポイントを丁寧に解説した記事です。</p>
+  </header>
+
+  <main class="article-main">
+    <nav class="card article-nav">
+      <h2>目次</h2>
+      <ul>
+        <li><a href="#exec-env">実行環境と開発ツール</a></li>
+        <li><a href="#variables-types">変数、型、演算子</a></li>
+        <li><a href="#conditions-loops">条件分岐と繰り返し</a></li>
+        <li><a href="#functions-scope">関数宣言とスコープ</a></li>
+        <li><a href="#arrays-objects">配列・オブジェクト操作</a></li>
+        <li><a href="#template-literals">テンプレートリテラル</a></li>
+        <li><a href="#error-handling">エラー処理と例外</a></li>
+        <li><a href="#debugging-logs">デバッグとログ設計</a></li>
+      </ul>
+    </nav>
+
+    <section id="exec-env" class="card article-section">
+      <h2>実行環境と開発ツール</h2>
+      <p>JavaScriptはブラウザの開発者ツールで動かせます。まずはConsoleでコードを実行し、結果がすぐ見える状態を作りましょう。</p>
+      <p>VS Codeなどのエディタを使うと、補完や整形が使えるので学習がスムーズになります。</p>
+      <ul>
+        <li>学習ポイント: Consoleで計算や文字列出力ができる</li>
+        <li>ミニ課題: Consoleで「Hello, JS!」を表示</li>
+      </ul>
+    </section>
+
+    <section id="variables-types" class="card article-section">
+      <h2>変数、型、演算子</h2>
+      <p>変数は値を入れる箱です。<code>const</code>は変更しない値、<code>let</code>は変更する値に使います。</p>
+      <p>数値、文字列、真偽値などの「型」を意識すると、思わぬエラーを防げます。</p>
+      <ul>
+        <li>学習ポイント: 型の違いと演算結果の違いを理解する</li>
+        <li>ミニ課題: 文字列と数値の足し算を比べる</li>
+      </ul>
+    </section>
+
+    <section id="conditions-loops" class="card article-section">
+      <h2>条件分岐と繰り返し</h2>
+      <p><code>if</code>で条件に応じて処理を変え、<code>for</code>で同じ処理を繰り返します。</p>
+      <p>繰り返しの中で「いつ止めるか」を意識するとバグを防げます。</p>
+      <ul>
+        <li>学習ポイント: 条件式を日本語で説明できる</li>
+        <li>ミニ課題: 1〜10の合計を出す</li>
+      </ul>
+    </section>
+
+    <section id="functions-scope" class="card article-section">
+      <h2>関数宣言とスコープ</h2>
+      <p>関数は処理のまとまりです。引数を受け取り、結果を返します。</p>
+      <p>スコープは変数の見える範囲。関数内だけで使う値を意識しましょう。</p>
+      <ul>
+        <li>学習ポイント: 関数の入力と出力を説明できる</li>
+        <li>ミニ課題: 2つの数を足して返す関数を作る</li>
+      </ul>
+    </section>
+
+    <section id="arrays-objects" class="card article-section">
+      <h2>配列・オブジェクト操作</h2>
+      <p>配列は複数の値を順番に持つ箱。オブジェクトは名前付きで値を持つ箱です。</p>
+      <p>よく使う操作は「追加・削除・検索」。まずは基本操作を覚えましょう。</p>
+      <ul>
+        <li>学習ポイント: 配列とオブジェクトの違いを説明できる</li>
+        <li>ミニ課題: 配列に3つの名前を入れて取り出す</li>
+      </ul>
+    </section>
+
+    <section id="template-literals" class="card article-section">
+      <h2>テンプレートリテラル</h2>
+      <p>文字列の中に変数を入れるときは、バッククォートと<code>${}</code>を使います。</p>
+      <p>見やすい文字列を作れるので、ログや画面表示に便利です。</p>
+      <ul>
+        <li>学習ポイント: 変数を埋め込んだ文章を作れる</li>
+        <li>ミニ課題: 名前を使って挨拶文を作る</li>
+      </ul>
+    </section>
+
+    <section id="error-handling" class="card article-section">
+      <h2>エラー処理と例外</h2>
+      <p>予期しない入力に備えて、<code>try...catch</code>でエラーを捕まえます。</p>
+      <p>ユーザーに分かるメッセージを返すと、実務で役立ちます。</p>
+      <ul>
+        <li>学習ポイント: エラーが起きた時の流れを理解する</li>
+        <li>ミニ課題: 例外を投げてメッセージを表示</li>
+      </ul>
+    </section>
+
+    <section id="debugging-logs" class="card article-section">
+      <h2>デバッグとログ設計</h2>
+      <p>ログは「どこで、何が起きたか」を残します。変数の値を出力して確認します。</p>
+      <p>本番ではログを減らす、などの使い分けも意識しましょう。</p>
+      <ul>
+        <li>学習ポイント: console.logで流れを確認できる</li>
+        <li>ミニ課題: ループの途中経過をログ出力</li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>

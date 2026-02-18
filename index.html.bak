@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>JavaScript Learning Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600;700&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="glow" aria-hidden="true"></div>
+  <!-- === ヘッダー / ヒーロー ここから === -->
+  <header class="site-header" data-frame="01">
+    <div class="header-dust" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span>
+    </div>
+    <nav class="nav">
+      <div class="logo">
+        <img class="logo-image" src="../Downloads/TORANOBU_Icon_X.jpg" alt="UEFN & Verse Studio ロゴ" />
+        <span class="logo-text">TORANOBU_GAME</span>
+      </div>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="navLinks">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <div id="navLinks" class="nav-links">
+        <a href="index.html">ホーム（TOP）</a>
+        <a href="temp-2.html">プロフィール</a>
+        <a href="temp-3.html">お知らせ</a>
+        <a href="temp-4.html">インストール方法</a>
+        <a href="temp-5.html">お問い合わせ</a>
+      </div>
+      <details class="platform-accordion">
+        <summary class="cta">フォートナイト対応機種</summary>
+        <div class="platform-list">
+          <a href="platform-ps5.html">PS5</a>
+          <a href="platform-ps4.html">PS4</a>
+          <a href="platform-switch.html">Nintendo Switch</a>
+          <a href="platform-xbox-one.html">Xbox One</a>
+          <a href="platform-android.html">Android</a>
+          <a href="platform-ios.html">iOS</a>
+          <a href="platform-pc.html">PC</a>
+        </div>
+      </details>
+    </nav>
+    <section class="hero hero-stage">
+      <div class="orbit-balls" aria-hidden="true">
+        <span class="ball ball-1"></span>
+        <span class="ball ball-2"></span>
+        <span class="ball ball-3"></span>
+        <span class="ball ball-4"></span>
+        <span class="ball ball-5"></span>
+        <span class="ball ball-6"></span>
+        <span class="ball ball-7"></span>
+        <span class="ball ball-8"></span>
+        <span class="ball ball-9"></span>
+        <span class="ball ball-10"></span>
+        <span class="ball ball-11"></span>
+        <span class="ball ball-12"></span>
+      </div>
+      <div class="hero-text hero-spotlight">
+        <p class="hero-caption">島クリエイターのための専門サイト</p>
+        <div class="hero-icons">
+          <div class="hero-chip">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M7 7h10a4 4 0 0 1 0 8H7a4 4 0 0 1 0-8z" fill="none" stroke="currentColor" stroke-width="2"/>
+              <circle cx="9.5" cy="11" r="1.3" fill="currentColor"/>
+              <circle cx="14.5" cy="11" r="1.3" fill="currentColor"/>
+              <path d="M12 15v3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <span>Fortnite Creator</span>
+          </div>
+          <div class="hero-chip">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 6h16v12H4z" fill="none" stroke="currentColor" stroke-width="2"/>
+              <path d="M8 10h8M8 14h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <span>UEFN Workflow</span>
+          </div>
+          <div class="hero-chip">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 3l4 7h-3l2 11-6-8h3l-2-10z" fill="currentColor"/>
+            </svg>
+            <span>Verse Coding</span>
+          </div>
+        </div>
+        <h1>初心者入門<span class="amp-spacer">&amp;</span>中級者への道<br><span>島を作るためのUEFN講座 or Verseプログラミング</span></h1>
+        <p class="lead">
+          UEFNのアセット同士の連携方法からVerseでの実装をコピペで実現など、簡単にゲーム内に取り込めます。
+        </p>
+        <div class="hero-actions hero-actions-paired">
+          <div class="action-block">
+            <button class="cta" data-scroll="#notes">UEFNの記事を見る</button>
+            <div class="hero-stats">
+              <span id="uefnCount" class="stat">0</span>
+              <span class="label">UEFN</span>
+            </div>
+          </div>
+          <div class="action-block">
+            <button class="ghost" data-scroll="#verse">Verseの記事を見る</button>
+            <div class="hero-stats">
+              <span id="verseCount" class="stat">0</span>
+              <span class="label">Verse</span>
+            </div>
+          </div>
+      </div>
+      </div>
+    </section>
+    <section id="tracks" class="section hero-tracks-wide has-dust" data-frame="03">
+      <div class="section-dust" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span>
+      </div>
+      <div class="section-title center-title" id="shortsTitleBlock">
+        <p class="shorts-kicker">
+          <span class="new-badge">NEW</span>
+          <span class="shorts-kicker-text">最新作ショート動画</span>
+          <span class="new-badge">NEW</span>
+        </p>
+        <h2 id="shortsTitle">最新作ショート動画</h2>
+        <p id="shortsDesc">制作した最新のゲームを、ショート動画と情報で大きく紹介します。</p>
+      </div>
+      <div class="featured-grid single">
+        <div class="card featured-card">
+          <div id="shortsInfo" class="shorts-info">
+            <h3>公開前のタイトル</h3>
+            <p class="note">管理者ページから動画と情報を更新できます。</p>
+          </div>
+          <div class="featured-media-wrap">
+            <div id="shortsFeatured" class="featured-media placeholder">
+              <span>最新ショート動画を準備中</span>
+            </div>
+          </div>
+          <div class="shorts-main-thumb">
+            <img id="shortMainThumbView" alt="メインサムネイル" />
+          </div>
+          <div id="shortsExtras" class="shorts-extras"></div>
+          <div class="thumb-row-card">
+            <div class="thumb-row-title">〜ゲーム内ステージ一部〜</div>
+          <div class="thumb-row">
+            <img id="shortThumbTLView" class="short-corner" alt="左上サムネイル" />
+            <img id="shortThumbBRView" class="short-corner" alt="右下サムネイル" />
+            <img id="shortThumbBLView" class="short-corner" alt="左下サムネイル" />
+            <img id="shortThumbTRView" class="short-corner" alt="右上サムネイル" />
+          </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </header>
+  <!-- === ヘッダー / ヒーロー ここまで === -->
+
+  <main>
+    <!-- === 無料学習トラック ここから === -->
+
+    <div class="hero-image-row hero-image-row-with-bg">
+      <div class="hero-side hero-side-left">
+        <img src="Image/Fort_10.jpg" alt="Fort_10" />
+        <img src="Image/Fort_14.jpg" alt="Fort_14" />
+        <img src="Image/Fort_8.jpg" alt="Fort_8" />
+      </div>
+      <div class="section-space-split">
+        <img src="Image/Fort_12.jpg" alt="Fortnite 背景画像" />
+      </div>
+      <div class="hero-side hero-side-right">
+        <img src="Image/Fort_9.jpg" alt="Fort_9" />
+        <img src="Image/Fort_16.jpg" alt="Fort_16" />
+        <img src="Image/Fort_15.jpg" alt="Fort_15" />
+      </div>
+    </div>
+
+    <section id="shorts-archive" class="section debug-frame archive-plain" data-frame="04">
+      <div class="section-title">
+        <h2 class="archive-title">過去に制作したゲーム一覧</h2>
+      </div>
+      <div id="shortsArchive" class="grid shorts-archive"></div>
+      <p id="shortsArchiveEmpty" class="note">ショート動画はまだありません。</p>
+      <div id="shortsArchivePager" class="pager"></div>
+    </section>
+    <!-- === 無料学習トラック ここまで === -->
+
+    <div class="section-space-gap">
+      <div class="space-gap-title">
+        <span style="--h:0deg">フ</span><span style="--h:14deg">ォ</span><span style="--h:28deg">ー</span><span style="--h:42deg">ト</span><span style="--h:56deg">ナ</span><span style="--h:70deg">イ</span><span style="--h:84deg">ト</span><span style="--h:98deg">の</span><span style="--h:112deg">オ</span><span style="--h:126deg">リ</span><span style="--h:140deg">ジ</span><span style="--h:154deg">ナ</span><span style="--h:168deg">ル</span><span style="--h:182deg">の</span><span style="--h:196deg">島</span><span style="--h:210deg">で</span><span style="--h:224deg">す</span><span style="--h:238deg">ぐ</span><span style="--h:252deg">実</span><span style="--h:266deg">装</span><span style="--h:280deg">で</span><span style="--h:294deg">き</span><span style="--h:308deg">る</span><span style="--h:322deg">技</span><span style="--h:336deg">術</span>
+      </div>
+      <div class="space-gap-arrows" aria-hidden="true">
+        <span>↓</span>
+        <span>↓</span>
+        <span>↓</span>
+      </div>
+    </div>
+
+    <!-- === 学習ノート ここから === -->
+    <section id="notes" class="section alt notes-section section-frame debug-frame section-with-bg" data-frame="05">
+      <div class="section-title center-title large-title">
+        <h2>UEFN</h2>
+        <p>UEFN内のアセットを組み合わせてゲーム内に取り込める記事一覧です。</p>
+      </div>
+      <div id="uefnCompactList" class="grid compact-grid"></div>
+      <p id="uefnCompactEmpty" class="note">UEFN記事はまだありません。</p>
+      <div id="uefnCompactPager" class="pager"></div>
+    </section>
+    <!-- === 学習ノート ここまで === -->
+
+    <!-- === 学習トピック一覧 ここから === -->
+    <!-- === 学習トピック一覧 ここまで === -->
+
+    <!-- === 学習ロードマップ ここから === -->
+    <!-- === 学習ロードマップ ここまで === -->
+
+    <!-- === 実践課題 ここから === -->
+    <section id="verse" class="section alt section-frame debug-frame section-with-bg" data-frame="06">
+      <div class="section-title center-title large-title">
+        <h2>Verse</h2>
+        <p>Verseスクリプトの実装例や解説をまとめています。</p>
+      </div>
+      <div id="verseCompactList" class="grid compact-grid"></div>
+      <p id="verseCompactEmpty" class="note">Verse記事はまだありません。</p>
+      <div id="verseCompactPager" class="pager"></div>
+    </section>
+    <!-- === 実践課題 ここまで === -->
+
+    <div class="section-space-split">
+      <img src="Image/Fortnite_image_1.jpg" alt="Fortnite_image_1" />
+    </div>
+
+    <!-- === よくある質問 ここから === -->
+    <section id="faq" class="section alt section-frame debug-frame" data-frame="13">
+      <div class="section-title">
+        <h2>よくある質問</h2>
+        <p>学習前の不安を解消するためのFAQです。</p>
+      </div>
+      <div class="grid faq">
+        <details class="card">
+          <summary>完全未経験でも大丈夫ですか？</summary>
+          <p>初級から中級への流れで設計しているため、基礎から順番に進められます。</p>
+        </details>
+        <details class="card">
+          <summary>有料プランは途中から購入できますか？</summary>
+          <p>必要なタイミングで購入できる設計にしているため、途中からでも問題ありません。</p>
+        </details>
+        <details class="card">
+          <summary>スマホだけでも学習できますか？</summary>
+          <p>閲覧はスマホでも可能ですが、演習はPCのほうが効率的です。</p>
+        </details>
+        <details class="card">
+          <summary>学習にかかる目安時間は？</summary>
+          <p>週5〜6時間程度のペースで8週間を想定しています。</p>
+        </details>
+      </div>
+    </section>
+    <!-- === よくある質問 ここまで === -->
+
+    <div class="archive-visuals">
+      <div class="hero-visual">
+        <div class="hero-art">
+          <svg viewBox="0 0 360 240" role="img" aria-label="ネオンのジオメトリ">
+            <defs>
+              <linearGradient id="geoGlow" x1="0" x2="1">
+                <stop offset="0%" stop-color="#7b6cff" />
+                <stop offset="100%" stop-color="#2cf3ff" />
+              </linearGradient>
+            </defs>
+            <rect x="12" y="12" width="336" height="216" rx="20" fill="rgba(11,15,29,0.85)" stroke="url(#geoGlow)" stroke-width="2" />
+            <circle cx="86" cy="86" r="36" fill="none" stroke="#ffb84d" stroke-width="4" />
+            <circle cx="250" cy="88" r="50" fill="none" stroke="#2cf3ff" stroke-width="4" />
+            <path d="M60 170h240" stroke="#7b6cff" stroke-width="3" stroke-linecap="round" />
+            <path d="M120 190h180" stroke="#ffb84d" stroke-width="3" stroke-linecap="round" />
+            <rect x="78" y="110" width="70" height="44" rx="12" fill="url(#geoGlow)" opacity="0.35" />
+          </svg>
+        </div>
+        <div class="hero-art">
+          <svg viewBox="0 0 360 240" role="img" aria-label="未来都市のパネル">
+            <defs>
+              <linearGradient id="citySky" x1="0" x2="0" y1="0" y2="1">
+                <stop offset="0%" stop-color="#1b2b5a" />
+                <stop offset="100%" stop-color="#0b0f1d" />
+              </linearGradient>
+            </defs>
+            <rect x="10" y="10" width="340" height="220" rx="20" fill="url(#citySky)" stroke="#ff6fd8" stroke-width="2" />
+            <rect x="36" y="120" width="46" height="70" fill="#2cf3ff" opacity="0.35" />
+            <rect x="90" y="90" width="56" height="100" fill="#7b6cff" opacity="0.4" />
+            <rect x="156" y="70" width="52" height="120" fill="#ffb84d" opacity="0.35" />
+            <rect x="216" y="110" width="38" height="80" fill="#2cf3ff" opacity="0.35" />
+            <rect x="260" y="96" width="60" height="94" fill="#7b6cff" opacity="0.35" />
+            <path d="M30 200h300" stroke="#ffffff" stroke-opacity="0.35" stroke-width="3" stroke-linecap="round" />
+            <circle cx="300" cy="54" r="16" fill="#ff6fd8" opacity="0.6" />
+          </svg>
+        </div>
+        <div class="hero-art">
+          <svg viewBox="0 0 360 240" role="img" aria-label="星屑フィールド">
+            <defs>
+              <radialGradient id="starCore" cx="50%" cy="50%" r="60%">
+                <stop offset="0%" stop-color="#ffe7a6" />
+                <stop offset="70%" stop-color="#1a1f2b" />
+                <stop offset="100%" stop-color="#0b0f18" />
+              </radialGradient>
+            </defs>
+            <rect x="10" y="10" width="340" height="220" rx="22" fill="url(#starCore)" stroke="#2f8bff" stroke-width="2" />
+            <circle cx="70" cy="70" r="8" fill="#fff4d6" opacity="0.9" />
+            <circle cx="118" cy="50" r="3" fill="#ffffff" opacity="0.8" />
+            <circle cx="200" cy="60" r="5" fill="#ffd166" opacity="0.8" />
+            <circle cx="280" cy="90" r="7" fill="#7df9ff" opacity="0.9" />
+            <circle cx="240" cy="160" r="4" fill="#ffffff" opacity="0.7" />
+            <circle cx="96" cy="150" r="6" fill="#ff9ef3" opacity="0.85" />
+            <circle cx="170" cy="120" r="14" fill="#ffe7a6" opacity="0.6" />
+            <circle cx="250" cy="130" r="10" fill="#7b6cff" opacity="0.5" />
+            <path d="M40 200h280" stroke="#ffffff" stroke-opacity="0.2" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        </div>
+        <div class="hero-art">
+          <svg viewBox="0 0 360 240" role="img" aria-label="星屑フィールド 2">
+            <defs>
+              <radialGradient id="starCore2" cx="50%" cy="45%" r="65%">
+                <stop offset="0%" stop-color="#d9f4ff" />
+                <stop offset="65%" stop-color="#1a2130" />
+                <stop offset="100%" stop-color="#0b0f18" />
+              </radialGradient>
+            </defs>
+            <rect x="10" y="10" width="340" height="220" rx="22" fill="url(#starCore2)" stroke="#7b6cff" stroke-width="2" />
+            <circle cx="60" cy="70" r="6" fill="#ffffff" opacity="0.9" />
+            <circle cx="140" cy="52" r="4" fill="#ffd166" opacity="0.85" />
+            <circle cx="220" cy="86" r="7" fill="#7df9ff" opacity="0.85" />
+            <circle cx="300" cy="120" r="9" fill="#ff9ef3" opacity="0.75" />
+            <circle cx="90" cy="160" r="8" fill="#ffe7a6" opacity="0.7" />
+            <circle cx="190" cy="150" r="12" fill="#7b6cff" opacity="0.6" />
+            <circle cx="260" cy="170" r="5" fill="#ffffff" opacity="0.7" />
+            <path d="M36 202h288" stroke="#ffffff" stroke-opacity="0.22" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

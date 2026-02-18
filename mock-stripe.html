@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>仮の決済ページ</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="purchase-page">
+  <main class="purchase-main">
+    <section class="card">
+      <h1>仮の決済ページ</h1>
+      <p class="note">テスト用のダミー決済ページです。</p>
+      <p id="mockPrice" class="modal-price"></p>
+      <div class="modal-actions">
+        <button id="mockPay" class="cta" type="button">支払う</button>
+        <button id="mockCancel" class="ghost" type="button">戻る</button>
+      </div>
+    </section>
+  </main>
+  <script>
+    const params = new URLSearchParams(location.search);
+    const type = params.get("type") || "";
+    const id = params.get("id") || "";
+    const redirect = params.get("redirect") || "index.html";
+    const price = params.get("price") || "";
+    const title = params.get("title") || "有料ページ";
+    const PURCHASE_KEYS = { uefn: "purchase_uefn", verse: "purchase_verse" };
+    const purchaseKey = (t, i) => (PURCHASE_KEYS[t] && i ? `${PURCHASE_KEYS[t]}_${i}` : "");
+    const priceEl = document.getElementById("mockPrice");
+    const payButton = document.getElementById("mockPay");
+    if (priceEl) {
+      if (price) {
+        priceEl.textContent = `価格: ¥${price}`;
+      } else {
+        priceEl.textContent = "価格未設定";
+      }
+    }
+    payButton?.addEventListener("click", async () => {
+      if (!payButton) return;
+      payButton.disabled = true;
+      payButton.textContent = "送信中...";
+      const key = purchaseKey(type, id);
+      if (key) localStorage.setItem(key, "true");
+      const link = `${location.origin}/${redirect}`;
+      try {
+        const res = await fetch("/api/send-receipt", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            to: "hidenobu0846@gmail.com",
+            link,
+            title,
+            price,
+          }),
+        });
+        const json = await res.json();
+        if (!json.ok) {
+          throw new Error(json.error || "送信に失敗しました。");
+        }
+        location.href = redirect;
+      } catch (err) {
+        alert(`メール送信に失敗しました。\\n${err.message || err}`);
+        payButton.disabled = false;
+        payButton.textContent = "支払う";
+      }
+    });
+    document.getElementById("mockCancel")?.addEventListener("click", () => {
+      history.back();
+    });
+  </script>
+</body>
+</html>

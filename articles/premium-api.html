@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>実務向けAPI設計 | 有料学習記事</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600;700&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body class="article-page">
+  <header class="article-header">
+    <a class="back-link" href="../index.html#premium">← 有料学習へ戻る</a>
+    <h1>実務向けAPI設計</h1>
+    <p>実務で必要なAPIの設計と運用の基礎をまとめました。</p>
+  </header>
+
+  <main class="article-main">
+    <nav class="card article-nav">
+      <h2>目次</h2>
+      <ul>
+        <li><a href="#rest-design">REST設計の考え方</a></li>
+        <li><a href="#auth-secure">認証とセキュア通信</a></li>
+        <li><a href="#error-design">エラーハンドリング設計</a></li>
+        <li><a href="#cache-strategy">キャッシュ戦略</a></li>
+      </ul>
+    </nav>
+
+    <section id="rest-design" class="card article-section">
+      <h2>REST設計の考え方</h2>
+      <p>URLとHTTPメソッドで「何を」「どうするか」を表現します。</p>
+      <ul>
+        <li>ポイント: リソースを名詞で表す</li>
+        <li>ミニ課題: APIのURL設計を考える</li>
+      </ul>
+    </section>
+
+    <section id="auth-secure" class="card article-section">
+      <h2>認証とセキュア通信</h2>
+      <p>ユーザー認証やHTTPSの重要性を理解すると安全な実装ができます。</p>
+      <ul>
+        <li>ポイント: トークンの役割を理解する</li>
+        <li>ミニ課題: 認証が必要なAPIを整理</li>
+      </ul>
+    </section>
+
+    <section id="error-design" class="card article-section">
+      <h2>エラーハンドリング設計</h2>
+      <p>エラーコードやメッセージを統一すると、フロント側が扱いやすくなります。</p>
+      <ul>
+        <li>ポイント: エラー種類の設計</li>
+        <li>ミニ課題: エラー一覧表を作る</li>
+      </ul>
+    </section>
+
+    <section id="cache-strategy" class="card article-section">
+      <h2>キャッシュ戦略</h2>
+      <p>同じデータを毎回取得しないようにすることで、レスポンスを改善します。</p>
+      <ul>
+        <li>ポイント: いつ更新するかを決める</li>
+        <li>ミニ課題: キャッシュ失効のルールを考える</li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>

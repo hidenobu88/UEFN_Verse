@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>UEFN 有料ページ | TORANOBU_GAME</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600;700&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="paid-page">
+  <header class="site-header section-frame">
+    <nav class="nav">
+      <div class="logo">
+        <img class="logo-image" src="../Downloads/TORANOBU_Icon_X.jpg" alt="UEFN & Verse Studio ロゴ" />
+        <span class="logo-text">TORANOBU_GAME</span>
+      </div>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="navLinks">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <div id="navLinks" class="nav-links">
+        <a href="index.html">ホーム（TOP）</a>
+        <a href="profile.html">プロフィール</a>
+        <a href="temp-3.html">お知らせ</a>
+        <a href="temp-4.html">インストール手順</a>
+        <a href="temp-6.html">SNS</a>
+        <a href="temp-5.html">お問い合わせ</a>
+      </div>
+      <details class="platform-accordion" open>
+        <summary class="cta">フォートナイト対応機種</summary>
+        <div class="platform-list">
+          <a href="platform-ps5.html">PS5</a>
+          <a href="platform-ps4.html">PS4</a>
+          <a href="platform-xbox-one.html">Xbox One</a>
+          <a href="platform-android.html">Android</a>
+          <a href="platform-ios.html">iOS</a>
+          <a href="platform-pc.html">PC</a>
+          <a href="platform-switch.html">Nintendo Switch</a>
+</div>
+      </details>
+    </nav>
+  </header>
+
+  <main class="paid-main">
+    <section class="section alt section-frame">
+      <div class="section-title center-title large-title">
+        <h2>UEFN 有料ページ</h2>
+        <p>購入者向けの内容を表示します。</p>
+      </div>
+      <div id="uefnCompactList" class="grid compact-grid"></div>
+      <p id="uefnCompactEmpty" class="note">UEFN記事はまだありません。</p>
+      <div id="uefnCompactPager" class="pager"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

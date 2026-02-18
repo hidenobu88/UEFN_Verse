@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>有料ページ | JavaScript Learning Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600;700&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="article-page">
+  <header class="site-header section-frame">
+    <nav class="nav">
+      <div class="logo">
+        <img class="logo-image" src="../Downloads/TORANOBU_Icon_X.jpg" alt="UEFN & Verse Studio ロゴ" />
+        <span class="logo-text">TORANOBU_GAME</span>
+      </div>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="navLinks">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <div id="navLinks" class="nav-links">
+        <a href="index.html">ホーム（TOP）</a>
+        <a href="profile.html">プロフィール</a>
+        <a href="temp-3.html">お知らせ</a>
+        <a href="temp-4.html">インストール手順</a>
+        <a href="temp-6.html">SNS</a>
+        <a href="temp-5.html">お問い合わせ</a>
+      </div>
+      <details class="platform-accordion" open>
+        <summary class="cta">フォートナイト対応機種</summary>
+        <div class="platform-list">
+          <a href="platform-ps5.html">PS5</a>
+          <a href="platform-ps4.html">PS4</a>
+          <a href="platform-xbox-one.html">Xbox One</a>
+          <a href="platform-android.html">Android</a>
+          <a href="platform-ios.html">iOS</a>
+          <a href="platform-pc.html">PC</a>
+          <a href="platform-switch.html">Nintendo Switch</a>
+</div>
+      </details>
+    </nav>
+  </header>
+
+  <header class="article-header">
+    <button class="back-link" type="button" onclick="history.back()">← 戻る</button>
+    <h1 id="articleTitle">有料ページ</h1>
+    <p id="articleMeta" class="note"></p>
+  </header>
+
+  <main class="article-main">
+    <section class="card article-section">
+      <div id="articleBody" class="article-body"></div>
+      <div id="articleMedia" class="article-media"></div>
+      <div id="articleLinks" class="article-links"></div>
+      <div class="article-footer-back">
+        <button class="back-link" type="button" onclick="history.back()">← 戻る</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const STORAGE_KEYS = {
+      uefn: "jsls_notes",
+      verse: "jsls_verse_articles",
+      game: "jsls_short_archive",
+    };
+
+    const islandThemes = [
+      {
+        bg: "linear-gradient(120deg, #fff1b8, #ffd1fb)",
+        label: "#5c2b4b",
+        code: "linear-gradient(90deg, #ff6b6b, #ffa94d, #f9f871)",
+      },
+      {
+        bg: "linear-gradient(120deg, #b6ffea, #c2e9ff)",
+        label: "#0b3d46",
+        code: "linear-gradient(90deg, #2affc7, #4cd7ff, #7c6bff)",
+      },
+      {
+        bg: "linear-gradient(120deg, #ffe1f0, #fff3b0)",
+        label: "#4b2342",
+        code: "linear-gradient(90deg, #ff5fd8, #ffb347, #ffe66d)",
+      },
+      {
+        bg: "linear-gradient(120deg, #c7ffd8, #bfe9ff)",
+        label: "#17403a",
+        code: "linear-gradient(90deg, #2ee6a6, #4aa8ff, #8f7cff)",
+      },
+      {
+        bg: "linear-gradient(120deg, #ffe7c7, #ffd6ff)",
+        label: "#4a2b1a",
+        code: "linear-gradient(90deg, #ff7b54, #ffb26b, #b6ffce)",
+      },
+      {
+        bg: "linear-gradient(120deg, #d6f0ff, #ffe0b2)",
+        label: "#1d2a44",
+        code: "linear-gradient(90deg, #45b7ff, #9b5cff, #ffc65c)",
+      },
+    ];
+
+    const pickIslandTheme = () =>
+      islandThemes[Math.floor(Math.random() * islandThemes.length)];
+
+    const getParam = (key) => new URLSearchParams(location.search).get(key) || "";
+
+    const safeText = (value) => (value == null ? "" : String(value));
+    const formatIslandCode = (value) => {
+      const digits = safeText(value).replace(/\D/g, "").slice(0, 12);
+      if (!digits) return "";
+      return digits.replace(/(\d{4})(?=\d)/g, "$1-");
+    };
+
+    const openMediaDb = () =>
+      new Promise((resolve, reject) => {
+        const request = indexedDB.open("jsls_media", 1);
+        request.onupgradeneeded = () => {
+          const db = request.result;
+          if (!db.objectStoreNames.contains("blobs")) {
+            db.createObjectStore("blobs", { keyPath: "id" });
+          }
+        };
+        request.onsuccess = () => resolve(request.result);
+        request.onerror = () => reject(request.error);
+      });
+
+    const loadMediaBlob = async (id) => {
+      const db = await openMediaDb();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction("blobs", "readonly");
+        const store = tx.objectStore("blobs");
+        const req = store.get(id);
+        req.onsuccess = () => resolve(req.result?.blob || null);
+        req.onerror = () => reject(req.error);
+      });
+    };
+
+    const getIdbKey = (value) => {
+      if (!value || !value.startsWith("idb:")) return "";
+      return value.split(":").slice(2).join(":");
+    };
+
+    const applyImageSource = async (img, value) => {
+      if (!value) return;
+      if (value.startsWith("idb:image:")) {
+        const key = getIdbKey(value);
+        const blob = await loadMediaBlob(key);
+        if (!blob) return;
+        img.src = URL.createObjectURL(blob);
+        return;
+      }
+      img.src = value;
+    };
+
+    const getItems = (key) => {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : [];
+      } catch {
+        return [];
+      }
+    };
+
+    const type = getParam("type");
+    const id = getParam("id");
+    const key = STORAGE_KEYS[type];
+    const items = key ? getItems(key) : [];
+    const item = items.find((entry) => entry.id === id);
+    const listTitle = item ? safeText(item.listTitle || item.title) : "";
+    const detailTitle = item ? safeText(item.detailTitle || item.title || item.listTitle) : "";
+    const detailBody = item ? safeText(item.detailBody || item.body || item.summary) : "";
+    const detailImages = item
+      ? Array.isArray(item.detailImages)
+        ? item.detailImages
+        : Array.isArray(item.images)
+        ? item.images
+        : Array.isArray(item.listImages)
+        ? item.listImages
+        : []
+      : [];
+    const detailLinks = item
+      ? Array.isArray(item.detailLinks)
+        ? item.detailLinks
+        : Array.isArray(item.links)
+        ? item.links
+        : []
+      : [];
+
+    const titleEl = document.getElementById("articleTitle");
+    const metaEl = document.getElementById("articleMeta");
+    const bodyEl = document.getElementById("articleBody");
+    const mediaEl = document.getElementById("articleMedia");
+    const linksEl = document.getElementById("articleLinks");
+
+    if (!item) {
+      titleEl.textContent = "有料ページが見つかりません";
+      bodyEl.textContent = "管理画面で有料ページを作成してください。";
+    } else {
+      if (type === "game") {
+        document.body.classList.add("is-temp");
+        titleEl.textContent = "";
+        metaEl.textContent = "";
+      } else {
+        const rawTitle = detailTitle || listTitle || "";
+        titleEl.textContent = rawTitle === "新規の記事" ? "有料ページ" : rawTitle;
+      }
+      if (type === "game") {
+        bodyEl.textContent = "";
+        // main thumbnail is not shown on the article page
+        if (item.detailVideo) {
+          const videoTitle = document.createElement("div");
+          videoTitle.className = "article-video-title";
+          videoTitle.textContent = "ゲーム紹介動画";
+          const arrows = document.createElement("div");
+          arrows.className = "article-video-arrows";
+          arrows.innerHTML = "<span>↓</span><span>↓</span>";
+          bodyEl.appendChild(videoTitle);
+          bodyEl.appendChild(arrows);
+          const videoWrap = document.createElement("div");
+          videoWrap.className = "article-video";
+          const video = document.createElement("video");
+          video.controls = true;
+          video.playsInline = true;
+          if (item.detailVideo.startsWith("idb:video:")) {
+            const key = getIdbKey(item.detailVideo);
+            loadMediaBlob(key).then((blob) => {
+              if (!blob) return;
+              video.src = URL.createObjectURL(blob);
+            });
+          } else {
+            video.src = item.detailVideo;
+          }
+          videoWrap.appendChild(video);
+          bodyEl.appendChild(videoWrap);
+          // title is not shown on the article page
+        } else {
+          // title is not shown on the article page
+        }
+        if (item.detailIslandCode) {
+          const code = document.createElement("div");
+          code.className = "article-island";
+          const theme = pickIslandTheme();
+          if (theme) {
+            code.style.setProperty("--island-bg", theme.bg);
+            code.style.setProperty("--island-label", theme.label);
+            code.style.setProperty("--island-code", theme.code);
+          }
+          const label = document.createElement("span");
+          label.className = "article-island-label";
+          label.textContent = "島コード";
+          const digits = document.createElement("span");
+          digits.className = "article-island-code";
+          const formatted = formatIslandCode(item.detailIslandCode);
+          digits.textContent = formatted || "";
+          code.appendChild(label);
+          code.appendChild(digits);
+          bodyEl.appendChild(code);
+        }
+        if (item.heading) {
+          const h2 = document.createElement("h2");
+          h2.textContent = item.heading;
+          if (item.headingSize) {
+            h2.style.fontSize = `${item.headingSize}px`;
+          }
+          bodyEl.appendChild(h2);
+        }
+        if (item.summary) {
+          const summaryWrap = document.createElement("div");
+          summaryWrap.className = "article-summary-wrap";
+          const summaryLabel = document.createElement("div");
+          summaryLabel.className = "article-summary-label";
+          summaryLabel.textContent = "あらすじ / ストーリー";
+          const summary = document.createElement("p");
+          summary.className = "article-summary";
+          summary.textContent = item.summary;
+          const summarySize = item.bodySize || item.summarySize;
+          if (summarySize) {
+            summary.style.fontSize = `${summarySize}px`;
+          }
+          summaryWrap.appendChild(summaryLabel);
+          summaryWrap.appendChild(summary);
+          bodyEl.appendChild(summaryWrap);
+        }
+        if (item.body && !item.summary) {
+          const p = document.createElement("p");
+          p.textContent = item.body;
+          if (item.bodySize) {
+            p.style.fontSize = `${item.bodySize}px`;
+          }
+          bodyEl.appendChild(p);
+        }
+        // corner thumbnails are not shown on the article page
+        const detailImages = Array.isArray(item.detailImages)
+          ? item.detailImages.filter(Boolean).slice(0, 2)
+          : [];
+        if (detailImages.length > 0) {
+          const mediaWrap = document.createElement("div");
+          mediaWrap.className = `article-media ${detailImages.length === 1 ? "single" : "double"}`;
+          detailImages.forEach((url) => {
+            const img = document.createElement("img");
+            img.alt = safeText(item.title);
+            applyImageSource(img, url);
+            mediaWrap.appendChild(img);
+          });
+          bodyEl.appendChild(mediaWrap);
+        }
+      } else {
+        if (detailBody) {
+          bodyEl.textContent = detailBody;
+        } else {
+          bodyEl.textContent = "";
+        }
+        const images = detailImages.filter(Boolean).slice(0, 4);
+        if (images.length > 0) {
+          if (images.length === 1) {
+            mediaEl.classList.add("single");
+          } else if (images.length === 2) {
+            mediaEl.classList.add("double");
+          } else {
+            mediaEl.classList.add("quad");
+          }
+          images.forEach((url) => {
+            const img = document.createElement("img");
+            img.alt = detailTitle || listTitle;
+            applyImageSource(img, url);
+            mediaEl.appendChild(img);
+          });
+        }
+      }
+      const links = detailLinks.filter(Boolean);
+      if (links.length > 0) {
+        links.slice(0, 3).forEach((url, index) => {
+          const a = document.createElement("a");
+          a.className = "cta ghost article-link";
+          a.href = url;
+          a.target = "_blank";
+          a.rel = "noopener";
+          a.textContent = `決済リンク ${index + 1}`;
+          linksEl.appendChild(a);
+        });
+      }
+    }
+  </script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>購入ページ | JavaScript Learning Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600;700&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="purchase-page">
+  <div class="glow" aria-hidden="true"></div>
+  <header class="site-header section-frame">
+    <nav class="nav">
+      <div class="logo">
+        <img class="logo-image" src="../Downloads/TORANOBU_Icon_X.jpg" alt="UEFN & Verse Studio ロゴ" />
+        <span class="logo-text">TORANOBU_GAME</span>
+      </div>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="navLinks">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <div id="navLinks" class="nav-links">
+        <a href="index.html">ホーム（TOP）</a>
+        <a href="profile.html">プロフィール</a>
+        <a href="temp-3.html">お知らせ</a>
+        <a href="temp-4.html">インストール手順</a>
+        <a href="temp-6.html">SNS</a>
+        <a href="temp-5.html">お問い合わせ</a>
+      </div>
+      <details class="platform-accordion" open>
+        <summary class="cta">フォートナイト対応機種</summary>
+        <div class="platform-list">
+          <a href="platform-ps5.html">PS5</a>
+          <a href="platform-ps4.html">PS4</a>
+          <a href="platform-xbox-one.html">Xbox One</a>
+          <a href="platform-android.html">Android</a>
+          <a href="platform-ios.html">iOS</a>
+          <a href="platform-pc.html">PC</a>
+          <a href="platform-switch.html">Nintendo Switch</a>
+</div>
+      </details>
+    </nav>
+  </header>
+
+  <header class="purchase-header">
+    <a class="back-link" href="index.html">← トップに戻る</a>
+    <h1>有料プラン購入ページ</h1>
+    <p>この画面は決済連携を想定したダミー画面です。決済APIや決済サービスのリンクに置き換えてください。</p>
+  </header>
+
+  <main class="purchase-main">
+    <section class="card purchase-card">
+      <h2>Premium Learning Plan</h2>
+      <p class="price">¥12,800</p>
+      <ul>
+        <li>詳細講義と解説動画</li>
+        <li>プロジェクト添削 12本</li>
+        <li>学習設計テンプレート</li>
+        <li>専用サポート</li>
+      </ul>
+      <button class="cta full" id="purchaseButton">購入する</button>
+      <p class="note">ボタン押下で決済フローへ遷移する想定です。</p>
+    </section>
+    <section class="card">
+      <h3>決済連携の設定メモ</h3>
+      <ol class="steps">
+        <li>決済サービスのチェックアウトURLを取得</li>
+        <li>サーバー側で購入セッションを作成</li>
+        <li>完了後のリダイレクトURLを設定</li>
+        <li>Webhookで購入状況を反映</li>
+      </ol>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

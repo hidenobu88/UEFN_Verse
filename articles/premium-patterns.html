@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>設計パターン | 有料学習記事</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600;700&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body class="article-page">
+  <header class="article-header">
+    <a class="back-link" href="../index.html#premium">← 有料学習へ戻る</a>
+    <h1>設計パターン</h1>
+    <p>よくある設計の型を知ると、コードの品質が安定します。</p>
+  </header>
+
+  <main class="article-main">
+    <nav class="card article-nav">
+      <h2>目次</h2>
+      <ul>
+        <li><a href="#module-deps">モジュール設計と依存管理</a></li>
+        <li><a href="#state-patterns">状態管理パターン</a></li>
+        <li><a href="#strategy-observer">ストラテジー/オブザーバー</a></li>
+        <li><a href="#unit-test-design">ユニットテスト設計</a></li>
+      </ul>
+    </nav>
+
+    <section id="module-deps" class="card article-section">
+      <h2>モジュール設計と依存管理</h2>
+      <p>役割ごとに分けて依存を最小にすると、変更に強くなります。</p>
+      <ul>
+        <li>ポイント: 依存方向をシンプルにする</li>
+        <li>ミニ課題: 役割ごとにファイルを分割</li>
+      </ul>
+    </section>
+
+    <section id="state-patterns" class="card article-section">
+      <h2>状態管理パターン</h2>
+      <p>状態の変更点をひとつの流れに集めることで、バグを減らします。</p>
+      <ul>
+        <li>ポイント: 状態変更のルールを決める</li>
+        <li>ミニ課題: 状態図を1枚書く</li>
+      </ul>
+    </section>
+
+    <section id="strategy-observer" class="card article-section">
+      <h2>ストラテジー/オブザーバー</h2>
+      <p>処理の入れ替えや通知の仕組みを使い分けると拡張しやすくなります。</p>
+      <ul>
+        <li>ポイント: 変更しやすい場所を意識する</li>
+        <li>ミニ課題: 条件によって処理を切り替える</li>
+      </ul>
+    </section>
+
+    <section id="unit-test-design" class="card article-section">
+      <h2>ユニットテスト設計</h2>
+      <p>テストしやすい関数を作ることで品質が上がります。</p>
+      <ul>
+        <li>ポイント: 入力と出力を明確にする</li>
+        <li>ミニ課題: テスト項目を3つ書く</li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>
