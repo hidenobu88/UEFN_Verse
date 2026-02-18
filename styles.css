@@ -5008,6 +5008,19 @@ details[open] summary {
   background: rgba(44, 243, 255, 0.12);
 }
 
+.profile-admin-page .thumb-drop {
+  color: #111827;
+  border-color: rgba(17, 24, 39, 0.45);
+  background: rgba(17, 24, 39, 0.06);
+  font-weight: 700;
+}
+
+.profile-admin-page .thumb-drop.is-active {
+  color: #0b1220;
+  border-color: #111827;
+  background: rgba(120, 144, 255, 0.2);
+}
+
 .thumb-preview {
   display: none;
   width: 100%;
@@ -7530,6 +7543,7 @@ details[open] summary {
   align-items: center;
   height: 100%;
   justify-content: flex-start;
+  min-width: 0;
 }
 
 .creator-stats-layout {
@@ -7538,6 +7552,10 @@ details[open] summary {
   gap: 20px;
   align-items: stretch;
   margin: 8px 0 12px;
+}
+
+.creator-stats-layout > * {
+  min-width: 0;
 }
 
 .creator-side-cards {
@@ -7610,12 +7628,28 @@ details[open] summary {
   width: 100%;
 }
 
-.stat-between-images img {
+.stat-top-image {
   width: 100%;
-  max-width: 460px;
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.stat-top-image img {
+  width: 100%;
   height: auto;
   border-radius: 14px;
-  object-fit: cover;
+  object-fit: contain;
+  background: #ffffff;
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.12);
+}
+
+.stat-between-images img {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  border-radius: 14px;
+  object-fit: contain;
+  background: #ffffff;
   box-shadow: 0 10px 22px rgba(0, 0, 0, 0.12);
 }
 
@@ -7656,6 +7690,10 @@ details[open] summary {
 
   .stat-rail-image {
     max-width: 220px;
+  }
+
+  .stat-between-images {
+    grid-template-columns: 1fr;
   }
 }
 
@@ -7727,6 +7765,7 @@ details[open] summary {
   display: grid;
   gap: 10px;
   text-align: center;
+  min-width: 0;
 }
 
 .island-card h3 {
@@ -7756,9 +7795,14 @@ details[open] summary {
   display: grid;
   gap: 6px;
   justify-items: center;
+  width: 100%;
+  min-width: 0;
 }
 
 .island-links a {
+  display: block;
+  width: 100%;
+  max-width: 100%;
   color: #2a2f3a;
   text-decoration: none;
   padding: 4px 8px;
@@ -7766,7 +7810,33 @@ details[open] summary {
   background: rgba(0, 0, 0, 0.04);
   border: 1px solid rgba(0, 0, 0, 0.08);
   font-size: 14px;
-  line-height: 1.2;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  white-space: normal;
+}
+
+.island-links a.is-live-link {
+  width: 100%;
+  text-align: center;
+  font-weight: 700;
+  font-size: 13px;
+  color: #ffffff;
+  background: linear-gradient(135deg, #1f3a8a, #0f766e);
+  border: 1px solid rgba(15, 23, 42, 0.5);
+  box-shadow: 0 8px 16px rgba(15, 23, 42, 0.2);
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.island-links a.is-live-link::after {
+  content: " ↗";
+}
+
+.island-links a.is-live-link:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 18px rgba(15, 23, 42, 0.28);
 }
 .island-thumb {
   height: 280px;
@@ -7779,6 +7849,17 @@ details[open] summary {
   overflow: visible;
   padding: 0;
   box-sizing: border-box;
+}
+
+.island-thumb.has-image {
+  overflow: hidden;
+}
+
+.island-thumb.has-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
 .island-card.note .island-thumb {
@@ -8033,6 +8114,10 @@ details[open] summary {
   gap: 12px;
 }
 
+.profile-admin-card-fixed {
+  align-self: start;
+}
+
 .profile-admin-card label {
   display: grid;
   gap: 6px;
@@ -8049,15 +8134,61 @@ details[open] summary {
 .profile-sns-admin {
   display: grid;
   gap: 12px;
+  grid-template-columns: repeat(4, minmax(180px, 1fr));
+  align-items: start;
 }
 
 .profile-sns-admin > div {
   display: grid;
   gap: 8px;
-  padding: 10px;
+  padding: 12px;
   border-radius: 12px;
   border: 1px dashed rgba(0, 0, 0, 0.15);
   background: rgba(255, 255, 255, 0.6);
+}
+
+.profile-admin-card-sns {
+  grid-column: 1 / -1;
+}
+
+.profile-admin-card-hobby-right {
+  grid-column: 3;
+}
+
+.profile-admin-card-empty {
+  min-height: 220px;
+  place-items: center;
+  overflow: hidden;
+  background: linear-gradient(
+    135deg,
+    #ffd8d6 0%,
+    #ffe4c7 16%,
+    #fff4c2 32%,
+    #d9f5df 48%,
+    #d5e9ff 64%,
+    #ddd8ff 80%,
+    #ffd7ea 100%
+  );
+  border-color: rgba(0, 0, 0, 0.25);
+}
+
+.profile-admin-empty-label {
+  font-size: 40px;
+  font-weight: 700;
+  color: rgba(0, 0, 0, 0.5);
+}
+
+.profile-admin-empty-image {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 12px;
+  display: block;
+}
+
+.profile-sns-admin input {
+  width: 100%;
+  min-width: 0;
 }
 
 .profile-sns-admin h3 {
@@ -8077,12 +8208,13 @@ details[open] summary {
 .profile-admin-actions .ghost {
   min-width: 140px;
   justify-content: center;
+  background: #000000;
+  color: #ffffff;
+  border-color: #000000;
 }
 
 .profile-admin-actions .ghost {
-  color: #2a2f3a;
-  border-color: rgba(0, 0, 0, 0.28);
-  background: rgba(0, 0, 0, 0.06);
+  opacity: 0.92;
 }
 
 @media (max-width: 720px) {
@@ -8101,6 +8233,10 @@ details[open] summary {
 
   .profile-admin-grid {
     grid-template-columns: 1fr;
+  }
+
+  .profile-admin-card-hobby-right {
+    grid-column: auto;
   }
 }
 

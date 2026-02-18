@@ -56,37 +56,6 @@ UEFNで島を制作しながら、技術を言語化して公開しています�
       </article>
 
       <article class="profile-admin-card">
-        <h2>島クリエイター歴</h2>
-        <label>
-          <span>年表（1行1つ）</span>
-          <textarea id="profileHistoryInput" rows="7">2024年（12月）：UEFN / Verse を触り始める
-2025年（2月）：本格的にUEFNとVerseを学習&実践
-2025年（8月）：1作目公開
-2026年（4月）：「島クリエイターのための専門サイト」公開
-2026年（4月）：4作目公開
-2026年（5月〜）：＊オリジナルゲームを随時制作中</textarea>
-        </label>
-        <div class="profile-admin-actions">
-          <button class="cta profile-save" type="button">保存</button>
-          <button class="ghost profile-cancel" type="button">キャンセル</button>
-        </div>
-      </article>
-
-      <article class="profile-admin-card">
-        <h2>記事内容</h2>
-        <label>
-          <span>本文（改行OK）</span>
-          <textarea id="profileContentInput" rows="6">実際に動作確認をした内容のみを公開しています。
-＊フォートナイトの急なアップデートにより内容が少し変わることがありますので、ご了承ください。
-＊定期的に記事はチェックしますが、アセットの詳細の項目位置やテキストの書き方などもサイレントで変わっていることがあるので。</textarea>
-        </label>
-        <div class="profile-admin-actions">
-          <button class="cta profile-save" type="button">保存</button>
-          <button class="ghost profile-cancel" type="button">キャンセル</button>
-        </div>
-      </article>
-
-      <article class="profile-admin-card">
         <h2>公開中記事ラベル</h2>
         <label>
           <span>タイトル（左）</span>
@@ -117,6 +86,26 @@ Cute Galaxy〜キュートギャラクシー〜&lt;br&gt;島コード→【3326-
       </article>
 
       <article class="profile-admin-card">
+        <h2>島クリエイター歴</h2>
+        <label>
+          <span>年表（1行1つ）</span>
+          <textarea id="profileHistoryInput" rows="7">2024年（12月）：UEFN / Verse を触り始める
+2025年（2月）：本格的にUEFNとVerseを学習&実践
+2025年（8月）：1作目公開
+2026年（4月）：「島クリエイターのための専門サイト」公開
+2026年（4月）：4作目公開
+2026年（5月〜）：＊オリジナルゲームを随時制作中</textarea>
+        </label>
+        <div class="profile-admin-actions">
+          <button class="cta profile-save" type="button">保存</button>
+          <button class="ghost profile-cancel" type="button">キャンセル</button>
+        </div>
+      </article>
+
+      <article class="profile-admin-card profile-admin-card-empty">
+      </article>
+
+      <article class="profile-admin-card">
         <h2>得意分野</h2>
         <label>
           <span>項目（1行1つ）</span>
@@ -134,6 +123,23 @@ WordPress開発</textarea>
       </article>
 
       <article class="profile-admin-card">
+        <h2>記事内容</h2>
+        <label>
+          <span>本文（改行OK）</span>
+          <textarea id="profileContentInput" rows="6">実際に動作確認をした内容のみを公開しています。
+＊フォートナイトの急なアップデートにより内容が少し変わることがありますので、ご了承ください。
+＊定期的に記事はチェックしますが、アセットの詳細の項目位置やテキストの書き方などもサイレントで変わっていることがあるので。</textarea>
+        </label>
+        <div class="profile-admin-actions">
+          <button class="cta profile-save" type="button">保存</button>
+          <button class="ghost profile-cancel" type="button">キャンセル</button>
+        </div>
+      </article>
+
+      <article class="profile-admin-card profile-admin-card-empty">
+      </article>
+
+      <article class="profile-admin-card profile-admin-card-hobby-right">
         <h2>趣味</h2>
         <label>
           <span>項目（1行1つ）</span>
@@ -149,36 +155,44 @@ WordPress開発</textarea>
         </div>
       </article>
 
-      <article class="profile-admin-card">
+      <article class="profile-admin-card profile-admin-card-sns">
         <h2>公開中のSNS（4枠）</h2>
         <div class="profile-sns-admin">
           <div>
             <h3>1. note</h3>
+            <input id="snsImage0" type="text" placeholder="画像URL（任意）" />
+            <div class="thumb-drop" data-input="snsImage0" data-accept="image/">ここに画像をドラッグ&ドロップ（SNS画像1）</div>
+            <img id="snsImage0Preview" class="thumb-preview" alt="SNS画像1プレビュー" />
             <input id="snsTitle0" type="text" placeholder="タイトル" value="note" />
             <input id="snsLink0_1" type="text" placeholder="リンク1" />
             <input id="snsLink0_2" type="text" placeholder="リンク2" />
-            <input id="snsImage0" type="text" placeholder="画像URL（任意）" />
           </div>
           <div>
             <h3>2. X /Twitter</h3>
+            <input id="snsImage1" type="text" placeholder="画像URL（任意）" />
+            <div class="thumb-drop" data-input="snsImage1" data-accept="image/">ここに画像をドラッグ&ドロップ（SNS画像2）</div>
+            <img id="snsImage1Preview" class="thumb-preview" alt="SNS画像2プレビュー" />
             <input id="snsTitle1" type="text" placeholder="タイトル" value="X /Twitter" />
             <input id="snsLink1_1" type="text" placeholder="リンク1" />
             <input id="snsLink1_2" type="text" placeholder="リンク2" />
-            <input id="snsImage1" type="text" placeholder="画像URL（任意）" />
           </div>
           <div>
             <h3>3. Instagram</h3>
+            <input id="snsImage2" type="text" placeholder="画像URL（任意）" />
+            <div class="thumb-drop" data-input="snsImage2" data-accept="image/">ここに画像をドラッグ&ドロップ（SNS画像3）</div>
+            <img id="snsImage2Preview" class="thumb-preview" alt="SNS画像3プレビュー" />
             <input id="snsTitle2" type="text" placeholder="タイトル" value="Instagram" />
             <input id="snsLink2_1" type="text" placeholder="リンク1" />
             <input id="snsLink2_2" type="text" placeholder="リンク2" />
-            <input id="snsImage2" type="text" placeholder="画像URL（任意）" />
           </div>
           <div>
             <h3>4. 個人制作サイト</h3>
+            <input id="snsImage3" type="text" placeholder="画像URL（任意）" />
+            <div class="thumb-drop" data-input="snsImage3" data-accept="image/">ここに画像をドラッグ&ドロップ（SNS画像4）</div>
+            <img id="snsImage3Preview" class="thumb-preview" alt="SNS画像4プレビュー" />
             <input id="snsTitle3" type="text" placeholder="タイトル" value="個人制作サイト" />
             <input id="snsLink3_1" type="text" placeholder="リンク1" />
             <input id="snsLink3_2" type="text" placeholder="リンク2" />
-            <input id="snsImage3" type="text" placeholder="画像URL（任意）" />
           </div>
         </div>
         <div class="profile-admin-actions">

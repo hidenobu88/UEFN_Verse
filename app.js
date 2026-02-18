@@ -3441,11 +3441,19 @@ const applyProfileData = (data) => {
       const url = linkData[idx]?.trim();
       if (url) {
         link.href = url;
-        link.textContent = link.dataset.defaultLabel;
+        link.textContent = url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.title = `リンクを開く: ${url}`;
+        link.classList.add("is-live-link");
         link.classList.remove("is-hidden");
       } else {
         link.href = "#";
         link.textContent = link.dataset.defaultLabel;
+        link.removeAttribute("target");
+        link.removeAttribute("rel");
+        link.removeAttribute("title");
+        link.classList.remove("is-live-link");
         link.classList.add("is-hidden");
       }
     });
@@ -3456,13 +3464,23 @@ const applyProfileData = (data) => {
         thumb.dataset.defaultSvg = thumb.innerHTML;
       }
       if (cfg.image) {
-        thumb.innerHTML = "";
-        const img = document.createElement("img");
-        img.src = cfg.image;
-        img.alt = cfg.title || "SNS image";
-        img.loading = "lazy";
-        thumb.appendChild(img);
-        thumb.classList.add("has-image");
+        const renderThumbImage = async () => {
+          thumb.innerHTML = "";
+          const img = document.createElement("img");
+          let imageSrc = cfg.image;
+          if (cfg.image.startsWith("idb:image:")) {
+            const key = getIdbKey(cfg.image);
+            const blob = await loadMediaBlob(key);
+            if (!blob) return;
+            imageSrc = URL.createObjectURL(blob);
+          }
+          img.src = imageSrc;
+          img.alt = cfg.title || "SNS image";
+          img.loading = "lazy";
+          thumb.appendChild(img);
+          thumb.classList.add("has-image");
+        };
+        renderThumbImage();
       } else if (thumb.dataset.defaultSvg) {
         thumb.innerHTML = thumb.dataset.defaultSvg;
         thumb.classList.remove("has-image");
@@ -3597,6 +3615,12 @@ thumbClearButtons.forEach((button) => {
 window.addEventListener("storage", (event) => {
   if (event.key === SHORTS_ARCHIVE_KEY) {
     renderShortArchiveIndex();
+  }
+  if (event.key === PROFILE_KEY) {
+    const data = getProfileData();
+    if (data) {
+      applyProfileData(data);
+    }
   }
 });
 
