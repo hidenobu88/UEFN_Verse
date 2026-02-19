@@ -6,7 +6,7 @@
   <title>JavaScript Learning Studio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600;700&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600;700&amp;family=Space+Grotesk:wght@400;600;700&amp;display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -23,7 +23,7 @@
     </div>
     <nav class="nav">
       <div class="logo">
-        <img class="logo-image" src="../Downloads/TORANOBU_Icon_X.jpg" alt="UEFN & Verse Studio ロゴ" />
+        <img class="logo-image" src="../Downloads/TORANOBU_Icon_X.jpg" alt="UEFN &amp; Verse Studio ロゴ" />
         <span class="logo-text">TORANOBU_GAME</span>
       </div>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="navLinks">
@@ -35,21 +35,20 @@
         <a href="index.html">ホーム（TOP）</a>
         <a href="profile.html">プロフィール</a>
         <a href="temp-3.html">お知らせ</a>
-
         <a href="temp-6.html">SNS</a>
-        <a href="temp-5.html">お問い合わせ</a>
+        <a href="new-infomation.html">最新情報</a>
       </div>
-      <details class="platform-accordion" open>
+      <details class="platform-accordion">
         <summary class="cta">フォートナイト対応機種</summary>
         <div class="platform-list">
           <a href="platform-ps5.html">PS5</a>
           <a href="platform-ps4.html">PS4</a>
           <a href="platform-pc.html">PC</a>
-          <a href="platform-xbox-one.html">Xbox</a>
+          <a href="platform-xbox-one.html">Xbox One</a>
           <a href="platform-android.html">Android</a>
           <a href="platform-ios.html">iOS</a>
           <a href="platform-switch.html">Nintendo Switch</a>
-</div>
+        </div>
       </details>
     </nav>
     <section class="hero hero-stage">
@@ -93,13 +92,13 @@
             <span>Verse Coding</span>
           </div>
         </div>
-        <h1>初心者入門<span class="amp-spacer">&amp;</span>中級者への道<br><span>島を作るためのUEFN講座 or Verseプログラミング</span></h1>
+        <h1>初心者入門<span class="amp-spacer">&amp;</span>中級者への道<br><span>Fortniteで島を作るためのUEFN講座 or Verseプログラミング</span></h1>
         <p class="lead">
           UEFNのアセット同士の連携方法からVerseでの実装をコピペで実現など、簡単にゲーム内に取り込めます。
         </p>
         <div class="hero-actions hero-actions-paired">
           <div class="action-block">
-            <button class="cta" data-scroll="#uefn-new">UEFNの記事を見る</button>
+            <button class="cta" data-scroll="#notes">UEFNの記事を見る</button>
             <div class="hero-stats">
               <span id="uefnCount" class="stat">0</span>
               <span class="label">UEFN</span>
@@ -166,11 +165,9 @@
   <main>
     <!-- === 無料学習トラック ここから === -->
 
-
     <section id="shorts-archive" class="section debug-frame archive-plain" data-frame="04">
       <div class="section-title">
         <h2 class="archive-title">過去に制作したゲーム一覧</h2>
-        <p class="archive-note">＊クリック（Click）して詳細を確認できます。</p>
       </div>
       <div id="shortsArchive" class="grid shorts-archive"></div>
       <p id="shortsArchiveEmpty" class="note">ショート動画はまだありません。</p>
@@ -179,35 +176,8 @@
     <!-- === 無料学習トラック ここまで === -->
 
     <div class="section-space-gap">
-      <div class="space-gap-media">
-        <div class="space-gap-media-grid">
-          <div class="space-gap-media-row">
-            <div class="space-gap-media-item">
-              <img src="Image/Fortnite_Battle.jpg" alt="Fortnite_Battle" class="space-gap-media-img" />
-            </div>
-            <div class="space-gap-media-item">
-              <img src="Image/Kame_6.jpg" alt="Kame_6" class="space-gap-media-img" />
-            </div>
-            <div class="space-gap-media-item">
-              <img src="Image/Fort_Walking_Dead_1.jpg" alt="Fort_Walking_Dead_1" class="space-gap-media-img is-flipped" />
-            </div>
-          </div>
-          <div class="space-gap-media-row">
-            <div class="space-gap-media-item">
-              <img src="Image/Fort_LEGO_2.jpg" alt="Fort_LEGO_2" class="space-gap-media-img" />
-            </div>
-            <div class="space-gap-media-item">
-              <img src="Image/Fort_mario.jpg" alt="Fort_mario" class="space-gap-media-img" />
-            </div>
-            <div class="space-gap-media-item">
-              <img src="Image/Fort_Fallguys_3.jpg" alt="Fort_Fallguys_3" class="space-gap-media-img" />
-            </div>
-          </div>
-        </div>
-      </div>
       <div class="space-gap-title">
-        <span style="--h:0deg">フ</span><span style="--h:14deg">ォ</span><span style="--h:28deg">ー</span><span style="--h:42deg">ト</span><span style="--h:56deg">ナ</span><span style="--h:70deg">イ</span><span style="--h:84deg">ト</span><span style="--h:98deg">の</span><span style="--h:112deg">オ</span><span style="--h:126deg">リ</span><span style="--h:140deg">ジ</span><span style="--h:154deg">ナ</span><span style="--h:168deg">ル</span><span style="--h:182deg">の</span><span style="--h:196deg">島</span><span style="--h:210deg">で</span><span style="--h:224deg">す</span><span style="--h:238deg">ぐ</span><span style="--h:252deg">実</span><span style="--h:266deg">装</span><span style="--h:280deg">で</span><span style="--h:294deg">き</span><span style="--h:308deg">る</span><br />
-        <span style="--h:322deg">技</span><span style="--h:336deg">術</span>
+        <span style="--h:0deg">フ</span><span style="--h:14deg">ォ</span><span style="--h:28deg">ー</span><span style="--h:42deg">ト</span><span style="--h:56deg">ナ</span><span style="--h:70deg">イ</span><span style="--h:84deg">ト</span><span style="--h:98deg">の</span><span style="--h:112deg">オ</span><span style="--h:126deg">リ</span><span style="--h:140deg">ジ</span><span style="--h:154deg">ナ</span><span style="--h:168deg">ル</span><span style="--h:182deg">の</span><span style="--h:196deg">島</span><span style="--h:210deg">で</span><span style="--h:224deg">す</span><span style="--h:238deg">ぐ</span><span style="--h:252deg">実</span><span style="--h:266deg">装</span><span style="--h:280deg">で</span><span style="--h:294deg">き</span><span style="--h:308deg">る</span><span style="--h:322deg">技</span><span style="--h:336deg">術</span>
       </div>
       <div class="space-gap-arrows" aria-hidden="true">
         <span>↓</span>
@@ -217,49 +187,16 @@
     </div>
 
     <!-- === 学習ノート ここから === -->
-    <section id="uefn-new" class="section alt section-frame white-frame">
+    <section id="notes" class="section alt notes-section section-with-bg" data-frame="05">
       <div class="section-title center-title large-title">
-        <div class="title-frame">
-          <h2><span class="title-pill">UEFN（Unreal Editor for Fortnite）記事一覧</span></h2>
-          <p><span class="title-sub">アセット同士を連携して実装する方法</span></p>
-        </div>
+        <h2>UEFN</h2>
+        <p>UEFN内のアセットを組み合わせてゲーム内に取り込める記事一覧です。</p>
       </div>
-      <div class="sort-controls" id="uefnSortControls">
-        <button id="uefnSortNew" class="ghost is-active" type="button">新しい記事順に並べる</button>
-        <button id="uefnSortOld" class="ghost" type="button">古い記事順に並べる</button>
-      </div>
-      <div id="uefnNewIndexList" class="grid compact-grid"></div>
-      <p id="uefnNewIndexEmpty" class="note">有料ページはまだありません。</p>
-      <div id="uefnNewIndexPager" class="pager"></div>
+      <div id="uefnCompactList" class="grid compact-grid"></div>
+      <p id="uefnCompactEmpty" class="note">UEFN記事はまだありません。</p>
+      <div id="uefnCompactPager" class="pager"></div>
     </section>
     <!-- === 学習ノート ここまで === -->
-
-    <div class="image-break">
-      <div class="space-gap-media-grid image-break-grid">
-        <div class="space-gap-media-row">
-          <div class="space-gap-media-item">
-            <img src="Image/Fortnite_Battle.jpg" alt="Fortnite_Battle" class="space-gap-media-img" />
-          </div>
-          <div class="space-gap-media-item">
-            <img src="Image/Kame_6.jpg" alt="Kame_6" class="space-gap-media-img" />
-          </div>
-          <div class="space-gap-media-item">
-            <img src="Image/Fort_Walking_Dead_1.jpg" alt="Fort_Walking_Dead_1" class="space-gap-media-img is-flipped" />
-          </div>
-        </div>
-        <div class="space-gap-media-row">
-          <div class="space-gap-media-item">
-            <img src="Image/Fort_LEGO_2.jpg" alt="Fort_LEGO_2" class="space-gap-media-img" />
-          </div>
-          <div class="space-gap-media-item">
-            <img src="Image/Fort_mario.jpg" alt="Fort_mario" class="space-gap-media-img" />
-          </div>
-          <div class="space-gap-media-item">
-            <img src="Image/Fort_Fallguys_3.jpg" alt="Fort_Fallguys_3" class="space-gap-media-img" />
-          </div>
-        </div>
-      </div>
-    </div>
 
     <!-- === 学習トピック一覧 ここから === -->
     <!-- === 学習トピック一覧 ここまで === -->
@@ -268,10 +205,10 @@
     <!-- === 学習ロードマップ ここまで === -->
 
     <!-- === 実践課題 ここから === -->
-    <section id="verse" class="section alt section-frame debug-frame section-with-bg" data-frame="06">
+    <section id="verse" class="section alt section-with-bg" data-frame="06">
       <div class="section-title center-title large-title">
         <h2>Verse</h2>
-        <p>デモ動画と購入ボタンのみ表示しています。</p>
+        <p>Verseスクリプトの実装例や解説をまとめています。</p>
       </div>
       <div id="verseCompactList" class="grid compact-grid"></div>
       <p id="verseCompactEmpty" class="note">Verse記事はまだありません。</p>
@@ -280,184 +217,112 @@
     <!-- === 実践課題 ここまで === -->
 
     <!-- === よくある質問 ここから === -->
-    <section id="faq" class="section alt section-frame debug-frame" data-frame="13"></section>
+    <section id="faq" class="section alt">
+      <div class="section-title">
+        <h2>よくある質問</h2>
+        <p>学習前の不安を解消するためのFAQです。</p>
+      </div>
+      <div class="grid faq">
+        <details class="card">
+          <summary>完全未経験でも大丈夫ですか？</summary>
+          <p>全然大丈夫っす✨僕も最初全然わからなかったけど、ちょっとずつ進めていったら理解できたよ✌️ まずは1歩踏み出すことが大切です🔥</p>
+        </details>
+        <details class="card">
+          <summary>必要な記事だけ後から買える？</summary>
+          <p>もちろんです👌「今ここだけ知りたい」ってとこから買えるので、ムダなく進められます😊 いろんな記事をチェックしてみてください📚</p>
+        </details>
+        <details class="card">
+          <summary>スマホだけでも学習できる？</summary>
+          <p>学習自体はスマホでもできます📱 ただ、UEFNで島を作る作業はPCが必須です💻 手を動かしながら進めると理解がかなり早くなりますよ🧠</p>
+        </details>
+        <details class="card">
+          <summary>学習にかかる目安時間は？</summary>
+          <p>目安は2週間〜3週間くらいです⏰ まずは短期間で小さく完成させるイメージで進めれば、かなり気楽に取り組めます🚀 とにかく継続は力なり🌱</p>
+        </details>
+      </div>
+    </section>
     <!-- === よくある質問 ここまで === -->
 
-    <div class="archive-visuals">
-      <div class="hero-visual">
-        <div class="hero-art">
-          <svg viewBox="0 0 360 240" role="img" aria-label="ネオンのジオメトリ">
-            <defs>
-              <linearGradient id="geoGlow" x1="0" x2="1">
-                <stop offset="0%" stop-color="#7b6cff" />
-                <stop offset="100%" stop-color="#2cf3ff" />
-              </linearGradient>
-            </defs>
-            <rect x="12" y="12" width="336" height="216" rx="20" fill="rgba(11,15,29,0.85)" stroke="url(#geoGlow)" stroke-width="2" />
-            <circle cx="86" cy="86" r="36" fill="none" stroke="#ffb84d" stroke-width="4" />
-            <circle cx="250" cy="88" r="50" fill="none" stroke="#2cf3ff" stroke-width="4" />
-            <path d="M60 170h240" stroke="#7b6cff" stroke-width="3" stroke-linecap="round" />
-            <path d="M120 190h180" stroke="#ffb84d" stroke-width="3" stroke-linecap="round" />
-            <rect x="78" y="110" width="70" height="44" rx="12" fill="url(#geoGlow)" opacity="0.35" />
-          </svg>
-        </div>
-        <div class="hero-art">
-          <svg viewBox="0 0 360 240" role="img" aria-label="未来都市のパネル">
-            <defs>
-              <linearGradient id="citySky" x1="0" x2="0" y1="0" y2="1">
-                <stop offset="0%" stop-color="#1b2b5a" />
-                <stop offset="100%" stop-color="#0b0f1d" />
-              </linearGradient>
-            </defs>
-            <rect x="10" y="10" width="340" height="220" rx="20" fill="url(#citySky)" stroke="#ff6fd8" stroke-width="2" />
-            <rect x="36" y="120" width="46" height="70" fill="#2cf3ff" opacity="0.35" />
-            <rect x="90" y="90" width="56" height="100" fill="#7b6cff" opacity="0.4" />
-            <rect x="156" y="70" width="52" height="120" fill="#ffb84d" opacity="0.35" />
-            <rect x="216" y="110" width="38" height="80" fill="#2cf3ff" opacity="0.35" />
-            <rect x="260" y="96" width="60" height="94" fill="#7b6cff" opacity="0.35" />
-            <path d="M30 200h300" stroke="#ffffff" stroke-opacity="0.35" stroke-width="3" stroke-linecap="round" />
-            <circle cx="300" cy="54" r="16" fill="#ff6fd8" opacity="0.6" />
-          </svg>
-        </div>
-        <div class="hero-art">
-          <svg viewBox="0 0 360 240" role="img" aria-label="星屑フィールド">
-            <defs>
-              <radialGradient id="starCore" cx="50%" cy="50%" r="60%">
-                <stop offset="0%" stop-color="#ffe7a6" />
-                <stop offset="70%" stop-color="#1a1f2b" />
-                <stop offset="100%" stop-color="#0b0f18" />
-              </radialGradient>
-            </defs>
-            <rect x="10" y="10" width="340" height="220" rx="22" fill="url(#starCore)" stroke="#2f8bff" stroke-width="2" />
-            <circle cx="70" cy="70" r="8" fill="#fff4d6" opacity="0.9" />
-            <circle cx="118" cy="50" r="3" fill="#ffffff" opacity="0.8" />
-            <circle cx="200" cy="60" r="5" fill="#ffd166" opacity="0.8" />
-            <circle cx="280" cy="90" r="7" fill="#7df9ff" opacity="0.9" />
-            <circle cx="240" cy="160" r="4" fill="#ffffff" opacity="0.7" />
-            <circle cx="96" cy="150" r="6" fill="#ff9ef3" opacity="0.85" />
-            <circle cx="170" cy="120" r="14" fill="#ffe7a6" opacity="0.6" />
-            <circle cx="250" cy="130" r="10" fill="#7b6cff" opacity="0.5" />
-            <path d="M40 200h280" stroke="#ffffff" stroke-opacity="0.2" stroke-width="2" stroke-linecap="round" />
-          </svg>
-        </div>
-        <div class="hero-art">
-          <svg viewBox="0 0 360 240" role="img" aria-label="星屑フィールド 2">
-            <defs>
-              <radialGradient id="starCore2" cx="50%" cy="45%" r="65%">
-                <stop offset="0%" stop-color="#d9f4ff" />
-                <stop offset="65%" stop-color="#1a2130" />
-                <stop offset="100%" stop-color="#0b0f18" />
-              </radialGradient>
-            </defs>
-            <rect x="10" y="10" width="340" height="220" rx="22" fill="url(#starCore2)" stroke="#7b6cff" stroke-width="2" />
-            <circle cx="60" cy="70" r="6" fill="#ffffff" opacity="0.9" />
-            <circle cx="140" cy="52" r="4" fill="#ffd166" opacity="0.85" />
-            <circle cx="220" cy="86" r="7" fill="#7df9ff" opacity="0.85" />
-            <circle cx="300" cy="120" r="9" fill="#ff9ef3" opacity="0.75" />
-            <circle cx="90" cy="160" r="8" fill="#ffe7a6" opacity="0.7" />
-            <circle cx="190" cy="150" r="12" fill="#7b6cff" opacity="0.6" />
-            <circle cx="260" cy="170" r="5" fill="#ffffff" opacity="0.7" />
-            <path d="M36 202h288" stroke="#ffffff" stroke-opacity="0.22" stroke-width="2" stroke-linecap="round" />
-          </svg>
+    <section id="faq-en" class="section alt">
+      <div class="section-title">
+        <h2>FAQ</h2>
+        <p>English version of the same frequently asked questions.</p>
+      </div>
+      <div class="grid faq">
+        <details class="card">
+          <summary>Is it okay if I am a complete beginner?</summary>
+          <p>Absolutely yes ✨ I also started with almost no understanding, but I got it little by little ✌️ The most important thing is to take the first step 🔥</p>
+        </details>
+        <details class="card">
+          <summary>Can I buy only the articles I need later?</summary>
+          <p>Of course 👌 You can buy only what you need right now, so you can learn without waste 😊 Please check various articles and pick what fits you 📚</p>
+        </details>
+        <details class="card">
+          <summary>Can I study only with a smartphone?</summary>
+          <p>You can study with a smartphone 📱 But creating islands in UEFN requires a PC 💻 If you practice hands-on while learning, your understanding gets faster 🧠</p>
+        </details>
+        <details class="card">
+          <summary>How long does it usually take to learn?</summary>
+          <p>The rough guide is about 2 to 3 weeks ⏰ If you move forward with a small and short-term goal, it feels much easier 🚀 Consistency is power 🌱</p>
+        </details>
+      </div>
+    </section>
+
+    <footer class="site-footer section-frame">
+      <div class="footer-test">
+        <div class="footer-424">
+          <section class="footer-424-col footer-424-left">
+            <div class="footer-col-body">
+              <div class="footer-col-title"><span class="footer-flag">◉</span>日本語</div>
+              <div class="footer-left-split">
+                <div class="footer-left-list">
+                  <div class="footer-item"><a href="faq.html">その他の質問</a></div>
+                  <div class="footer-item"><a href="disclaimer.html">免責事項</a></div>
+                  <div class="footer-item"><a href="privacy.html">プライバシー</a></div>
+                </div>
+                <div class="footer-left-list">
+                  <div class="footer-item"><a href="terms.html">利用規約</a></div>
+                  <div class="footer-item"><a href="commerce.html">特定商取引法</a></div>
+                  <div class="footer-item"><a href="contact.html">お問い合わせ</a></div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="footer-424-col footer-424-center footer-logo-col">
+            <div class="footer-logo-wrap">
+              <div class="footer-logo-stack">
+                <img class="footer-logo-img" src="../Downloads/TORANOBU_Icon_X.jpg" alt="TORANOBU_GAME ロゴ" />
+                <p class="footer-logo-text" aria-label="TORANOBU_GAME">
+                  <span>T</span><span>O</span><span>R</span><span>A</span><span>N</span><span>O</span><span>B</span><span>U</span><span>_</span><span>G</span><span>A</span><span>M</span><span>E</span>
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <section class="footer-424-col footer-424-right">
+            <div class="footer-col-body">
+              <div class="footer-col-title"><span class="footer-flag">◉</span>English</div>
+              <div class="footer-right-split">
+                <div class="footer-right-list">
+                  <div class="footer-item"><a href="faq-en.html">Other Questions</a></div>
+                  <div class="footer-item"><a href="disclaimer-en.html">Disclaimer</a></div>
+                  <div class="footer-item"><a href="privacy-en.html">Privacy Policy</a></div>
+                </div>
+                <div class="footer-right-list">
+                  <div class="footer-item"><a href="terms-en.html">Terms of Use</a></div>
+                  <div class="footer-item"><a href="commerce-en.html">Legal Notice (SCTA)</a></div>
+                  <div class="footer-item"><a href="contact-en.html">Contact</a></div>
+                </div>
+              </div>
+            </div>
+          </section>
         </div>
       </div>
-    </div>
+    </footer>
 
   </main>
 
-  <footer class="site-footer section-frame footer-test">
-    <div class="footer-424">
-      <div class="footer-424-col footer-424-left">
-        <div class="footer-col-title">
-          <span class="footer-flag" aria-hidden="true">🇯🇵</span>
-          日本語
-          <span class="footer-flag" aria-hidden="true">🇯🇵</span>
-        </div>
-        <div class="footer-left-split">
-          <div class="footer-col-body footer-left-list">
-            <div class="footer-item"><a href="terms.html">利用規約</a></div>
-            <div class="footer-item"><a href="privacy.html">プライバシーポリシー</a></div>
-            <div class="footer-item"><a href="commerce.html">特定商取引法に基づく表記</a></div>
-            <div class="footer-item"><a href="disclaimer.html">免責事項</a></div>
-            <div class="footer-item"><a href="faq.html">よくある質問</a></div>
-          </div>
-          <div class="footer-left-sitemap">
-            <div class="footer-sitemap">
-              <span class="footer-sitemap-label">サイトマップ</span>
-              <div class="footer-sitemap-menu" role="menu">
-                <a role="menuitem" href="index.html">ホーム（TOP）</a>
-                <a role="menuitem" href="profile.html">プロフィール</a>
-                <a role="menuitem" href="temp-3.html">お知らせ</a>
-                <a role="menuitem" href="temp-4.html">インストール手順</a>
-                <a role="menuitem" href="temp-6.html">SNS</a>
-                <a role="menuitem" href="temp-5.html">お問い合わせ</a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="footer-424-col footer-424-center footer-logo-col">
-        <div class="footer-logo-wrap">
-          <div class="footer-anim-slot">
-            <div class="footer-ps-layout" aria-hidden="true">
-              <span class="footer-ps-shape triangle"><span class="ps-core"></span></span>
-              <span class="footer-ps-shape circle"><span class="ps-core"></span></span>
-              <span class="footer-ps-shape cross"><span class="ps-core"></span></span>
-              <span class="footer-ps-shape square"><span class="ps-core"></span></span>
-            </div>
-          </div>
-          <div class="footer-logo-stack">
-            <img class="footer-logo-img" src="../Downloads/TORANOBU_Icon_X.jpg" alt="TORANOBU_GAME ロゴ" />
-            <div class="footer-logo-text">
-              <span>T</span><span>O</span><span>R</span><span>A</span><span>N</span><span>O</span><span>B</span><span>U</span><span>_</span><span>G</span><span>A</span><span>M</span><span>E</span>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="footer-424-col footer-424-right">
-        <div class="footer-col-title">
-          <span class="footer-flag" aria-hidden="true">🇺🇸</span>
-          English
-          <span class="footer-flag" aria-hidden="true">🇺🇸</span>
-        </div>
-        <div class="footer-right-split">
-          <div class="footer-right-sitemap">
-            <div class="footer-sitemap">
-              <span class="footer-sitemap-label">SITEMAP</span>
-              <div class="footer-sitemap-menu" role="menu">
-                <a role="menuitem" href="index.html">Home</a>
-                <a role="menuitem" href="profile.html">Profile</a>
-                <a role="menuitem" href="temp-3.html">News</a>
-                <a role="menuitem" href="temp-4.html">Install Guide</a>
-                <a role="menuitem" href="temp-6.html">SNS</a>
-                <a role="menuitem" href="temp-5.html">Contact</a>
-              </div>
-            </div>
-          </div>
-          <div class="footer-col-body footer-right-list">
-            <div class="footer-item"><a href="terms-en.html">Terms of Use</a></div>
-            <div class="footer-item"><a href="privacy-en.html">Privacy Policy</a></div>
-            <div class="footer-item"><a href="commerce-en.html">Legal Notice (SCTA)</a></div>
-            <div class="footer-item"><a href="disclaimer-en.html">Disclaimer</a></div>
-            <div class="footer-item"><a href="faq-en.html">FAQ</a></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </footer>
-
-  
-  <div id="purchaseModal" class="modal is-hidden" role="dialog" aria-modal="true">
-    <div class="modal-card">
-      <h3>購入の確認</h3>
-      <p id="purchasePrice" class="modal-price"></p>
-      <p class="note">購入して有料ページへ移動しますか？</p>
-      <div class="modal-actions">
-        <button id="purchaseConfirm" class="cta" type="button">購入する</button>
-        <button id="purchaseCancel" class="ghost" type="button">キャンセル</button>
-      </div>
-    </div>
-  </div>
   <script src="app.js"></script>
 </body>
 </html>

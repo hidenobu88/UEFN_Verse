@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>お問い合わせ | UEFN & Verse Studio</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .contact-page .legal-main { max-width: 980px; }
+    .contact-note-strong { margin: 0; line-height: 1.85; }
+    .contact-note-small { margin: 10px 0 0; font-size: 0.85rem; opacity: 0.88; line-height: 1.7; }
+    .contact-form-grid { display: grid; gap: 12px; margin-top: 14px; }
+    .contact-form-grid label { display: grid; gap: 6px; font-size: 0.92rem; color: #d5e6ff; text-align: left; }
+    .contact-form-grid input,
+    .contact-form-grid textarea {
+      width: 100%;
+      min-height: 42px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(8, 14, 24, 0.74);
+      color: #f4f8ff;
+      padding: 10px 12px;
+      font: inherit;
+      box-sizing: border-box;
+    }
+    .contact-form-grid textarea { min-height: 120px; resize: vertical; }
+    .contact-form-grid input:focus,
+    .contact-form-grid textarea:focus {
+      outline: none;
+      border-color: #66c4ff;
+      box-shadow: 0 0 0 3px rgba(102, 196, 255, 0.2);
+    }
+    .contact-actions { display: flex; gap: 10px; justify-content: flex-start; flex-wrap: wrap; margin-top: 2px; }
+    .contact-actions button {
+      min-height: 42px;
+      padding: 0 18px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+    }
+    .contact-actions .send { background: linear-gradient(135deg, #6ad0ff, #ffd27d); color: #0b1526; }
+    .contact-actions .clear {
+      background: #2c3f62;
+      color: #ffffff;
+      border-color: #7da4e0;
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12) inset;
+    }
+    .contact-status { margin: 0; min-height: 1.4em; font-size: 0.88rem; color: #d7e9ff; text-align: left; }
+  </style>
+</head>
+<body class="legal-page contact-page">
+  <header class="legal-header">
+    <nav class="nav nav-center">
+      <div class="nav-brand">
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="navLinks">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+      <div id="navLinks" class="nav-links">
+        <div class="nav-group nav-group-top">
+          <a href="index.html">ホーム（TOP）</a>
+          <a href="profile.html">プロフィール</a>
+          <a href="temp-3.html">お知らせ</a>
+        </div>
+        <div class="nav-group nav-group-bottom">
+          <a href="temp-6.html">SNS</a>
+          <a href="new-infomation.html">最新情報</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="legal-main">
+    <section class="legal-hero">
+      <p class="legal-kicker">Contact</p>
+      <h1>お問い合わせ</h1>
+      <p class="legal-lead">本当に最終的に連絡が必要な場合のみご利用ください。</p>
+      <p class="legal-meta">基本的には依頼や相談は受け付けていません。</p>
+    </section>
+    <div class="legal-toplink"><a href="index.html">ホーム（TOP）</a></div>
+
+    <section class="legal-card">
+      <h2>ご利用前の案内</h2>
+      <p class="contact-note-strong">基本的には依頼や相談は受け付けていない前提で運用しています。どうしても連絡が必要な場合のみ、このフォームをご利用ください。</p>
+      <p class="contact-note-small">迷惑行為・悪意のあるメール・過度に乱暴な言葉を含む連絡については、必要に応じて相応の対応を行う場合があります。</p>
+    </section>
+
+    <section id="contact-jp" class="legal-card">
+      <h2>日本語フォーム</h2>
+      <form id="contactFormJa" class="contact-form-grid" novalidate>
+        <label>電話番号（必須）
+          <input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="09012345678" required />
+        </label>
+        <label>メールアドレス（必須）
+          <input name="email" type="email" autocomplete="email" placeholder="example@email.com" required />
+        </label>
+        <label>お問い合わせ内容（必須）
+          <textarea name="message" placeholder="要件を簡潔に記入してください。" required></textarea>
+        </label>
+        <p class="contact-status" id="statusJa"></p>
+        <div class="contact-actions">
+          <button class="send" type="submit">送信</button>
+          <button class="clear" type="reset">クリア</button>
+        </div>
+      </form>
+    </section>
+
+    <div class="legal-toplink is-bottom"><a href="index.html">ホーム（TOP）</a></div>
+  </main>
+  <script>
+    (function () {
+      const form = document.getElementById("contactFormJa");
+      const status = document.getElementById("statusJa");
+      if (!form || !status) return;
+      form.addEventListener("submit", async function (event) {
+        event.preventDefault();
+        if (!form.checkValidity()) {
+          status.textContent = "必須項目を確認してから送信してください。";
+          form.reportValidity();
+          return;
+        }
+        if (!window.confirm("この内容で送信しますか？")) return;
+        const payload = {
+          language: "ja",
+          phone: form.elements.phone.value,
+          email: form.elements.email.value,
+          message: form.elements.message.value
+        };
+        try {
+          const res = await fetch("/api/contact", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+          const data = await res.json();
+          if (!res.ok || !data.ok) {
+            throw new Error(data.error || "送信に失敗しました。");
+          }
+          status.textContent = "送信されました。";
+          window.alert("送信されました。");
+          form.reset();
+        } catch (err) {
+          status.textContent = err.message || "送信に失敗しました。";
+          window.alert(status.textContent);
+        }
+      });
+      form.addEventListener("reset", function () {
+        status.textContent = "";
+      });
+    })();
+  </script>
+</body>
+</html>

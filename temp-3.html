@@ -96,6 +96,18 @@
       background: #ffffff;
       border: 1px solid rgba(17, 24, 39, 0.15);
       box-shadow: 0 4px 10px rgba(17, 24, 39, 0.08);
+      transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      cursor: pointer;
+    }
+
+    .news-blog-header .nav-links a:hover,
+    .news-blog-header .nav-links a:focus-visible {
+      color: #ffffff;
+      background:
+        linear-gradient(135deg, #7f0000 0%, #b91c1c 52%, #ef4444 100%);
+      border-color: #7f0000;
+      box-shadow: 0 8px 18px rgba(127, 0, 0, 0.38);
+      outline: none;
     }
 
     .news-blog-main {
@@ -560,7 +572,7 @@
           <a href="index.html">ホーム（TOP）</a>
           <a href="profile.html">プロフィール</a>
           <a href="temp-6.html">SNS</a>
-          <a href="temp-5.html">お問い合わせ</a>
+          <a href="new-infomation.html">最新情報</a>
         </div>
       </div>
     </nav>
@@ -590,11 +602,11 @@
             <span class="warning-pickup">画面内ラベルの表現</span>
             <span class="warning-pickup">記事で使っている画面キャプチャとの差分</span>
           </div>
-          <p class="warning-pickup-extra">UEFNエディタは更新直後に不安定な場合があり、時間をおいて再確認すると改善することがあります。</p>
+          <p class="warning-pickup-extra">UEFNエディタは更新直後に不安定な場合があるため、時間をおいて再確認してください。</p>
         </div>
         <div class="warning-item">
           <span class="warning-key">Verse 注意点</span>
-          Verse 側では、仕様変更により以下のズレが発生する場合があります。
+          Verse 側では、仕様変更により以下の内容に影響がある場合があります。
           <div class="warning-pickups">
             <span class="warning-pickup">関数名・型・API の利用可否</span>
             <span class="warning-pickup">エラーメッセージの内容や表示位置</span>
@@ -604,159 +616,16 @@
         </div>
         <div class="warning-item">
           <span class="warning-key">サイレント変更</span>
-          告知なしで変わるケースもあるため、記事どおりの表記や配置にならない可能性もあります。
+          告知なしで変わるケースもあるため、記事どおりの表記や配置にならない可能性があります。
         </div>
         <div class="warning-item">
           <span class="warning-key">購入ポリシー</span>
-          デジタル商品の特性上、購入後にデータを回収できないため、原則として返金はお受けしていません。<br>
-          記事タイトル・対象バージョン・注意事項を事前に確認し、内容にご納得いただいたうえでご購入ください。
+          デジタル商品の特性上、購入後の返金は原則できません。ご購入前に対象内容と注意点をご確認ください。
         </div>
       </div>
       <p class="warning-note">＊できるだけ定期的に記事はチェックしますので、あらかじめご了承ください。</p>
     </section>
 
-    <section class="news-blog-hero">
-      <h1>お知らせ</h1>
-      <p>フォートナイトのアップデート情報や、有益な情報を掲載しています。</p>
-    </section>
-
-    <section class="news-blog-list-wrap">
-      <h2>最新投稿</h2>
-      <div id="newsPostList" class="news-blog-list"></div>
-      <div id="newsPager" class="news-pager"></div>
-    </section>
   </main>
-
-  <script>
-    (function () {
-      const KEY = "jsls_notice_blog_posts_v1";
-      const navToggle = document.querySelector(".nav-toggle");
-      const navLinks = document.getElementById("navLinks");
-      const list = document.getElementById("newsPostList");
-      const pager = document.getElementById("newsPager");
-      const PAGE_SIZE = 10;
-      let currentPage = 1;
-
-      navToggle?.addEventListener("click", () => {
-        if (!navLinks) return;
-        const isOpen = navLinks.classList.toggle("is-open");
-        navToggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
-      });
-
-      const getPosts = () => {
-        try {
-          const raw = localStorage.getItem(KEY);
-          if (!raw) return [];
-          const parsed = JSON.parse(raw);
-          return Array.isArray(parsed) ? parsed : [];
-        } catch (_) {
-          return [];
-        }
-      };
-
-      const kindLabel = (kind) => {
-        if (kind === "caution") return "購入時の注意点";
-        if (kind === "info") return "お知らせ";
-        return "アップデート情報";
-      };
-
-      const formatDate = (value) => {
-        const date = new Date(value);
-        if (Number.isNaN(date.getTime())) return "";
-        return date.toLocaleString("ja-JP");
-      };
-
-      const render = () => {
-        const posts = getPosts()
-          .filter((item) => item.status !== "draft")
-          .sort((a, b) => new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime());
-        const totalPages = Math.max(1, Math.ceil(posts.length / PAGE_SIZE));
-        if (currentPage > totalPages) currentPage = totalPages;
-        const start = (currentPage - 1) * PAGE_SIZE;
-        const pagePosts = posts.slice(start, start + PAGE_SIZE);
-
-        list.innerHTML = "";
-        pager.innerHTML = "";
-        if (posts.length === 0) {
-          const empty = document.createElement("div");
-          empty.className = "news-empty";
-          empty.textContent = "まだ投稿がありません。";
-          list.appendChild(empty);
-          return;
-        }
-
-        pagePosts.forEach((item) => {
-          const article = document.createElement("article");
-          article.className = "news-post";
-
-          const head = document.createElement("div");
-          head.className = "news-post-head";
-
-          const badge = document.createElement("span");
-          badge.className = `news-post-type kind-${item.kind || "update"}`;
-          badge.textContent = kindLabel(item.kind || "update");
-          head.appendChild(badge);
-
-          const date = document.createElement("span");
-          date.className = "news-post-date";
-          date.textContent = `更新: ${formatDate(item.updatedAt || item.createdAt)}`;
-          head.appendChild(date);
-
-          article.appendChild(head);
-
-          const title = document.createElement("h3");
-          title.className = "news-post-title";
-          title.textContent = item.title || "無題";
-          article.appendChild(title);
-
-          const body = document.createElement("p");
-          body.className = "news-post-body";
-          body.textContent = item.body || "";
-          article.appendChild(body);
-
-          if (item.image) {
-            const image = document.createElement("img");
-            image.className = "news-post-image";
-            image.src = item.image;
-            image.alt = item.title || "お知らせ画像";
-            image.loading = "lazy";
-            article.appendChild(image);
-          }
-
-          if (item.link) {
-            const link = document.createElement("a");
-            link.className = "news-post-link";
-            link.href = item.link;
-            link.target = "_blank";
-            link.rel = "noopener noreferrer";
-            link.textContent = item.link;
-            article.appendChild(link);
-          }
-
-          list.appendChild(article);
-        });
-
-        if (totalPages > 1) {
-          for (let i = 1; i <= totalPages; i += 1) {
-            const btn = document.createElement("button");
-            btn.type = "button";
-            btn.textContent = i.toString();
-            if (i === currentPage) btn.classList.add("is-active");
-            btn.addEventListener("click", () => {
-              currentPage = i;
-              render();
-            });
-            pager.appendChild(btn);
-          }
-        }
-      };
-
-      window.addEventListener("storage", (event) => {
-        if (event.key === KEY) render();
-      });
-
-      render();
-    })();
-  </script>
 </body>
 </html>

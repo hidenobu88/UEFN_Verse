@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>最新情報 編集 | UEFN & Verse Studio</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    :root {
+      --nf-ink: #111218;
+      --nf-line: #232532;
+      --nf-card: #fffdf8;
+      --nf-red: #f14f3d;
+      --ad-bg: #f7fbff;
+      --ad-soft: #eef6ff;
+      --ad-ink: #12243e;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: clip;
+    }
+
+    body.latest-admin-page {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--nf-ink);
+      font-family: "Avenir Next", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+      font-size: 18px;
+      background:
+        radial-gradient(circle at 50% 120%, rgba(42, 72, 160, 0.35), transparent 52%),
+        radial-gradient(circle at 14% 22%, rgba(255, 132, 94, 0.22), transparent 28%),
+        radial-gradient(circle at 82% 18%, rgba(118, 192, 255, 0.22), transparent 28%),
+        linear-gradient(170deg, #060a18 0%, #0a1230 38%, #101e48 100%);
+      background-size: 100% 100%;
+      overflow-x: hidden;
+    }
+
+    .latest-wrap {
+      position: relative;
+      z-index: 1;
+    }
+
+    .latest-wrap {
+      width: min(1400px, calc(100% - 20px));
+      margin: 12px auto 30px;
+      display: grid;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .hero-canvas,
+    .top-gallery,
+    .board-shell {
+      border: 2px solid var(--nf-line);
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.9);
+      box-shadow: 10px 10px 0 rgba(35, 37, 50, 0.14);
+      padding: 12px;
+      overflow: hidden;
+    }
+
+    .hero-main {
+      width: 100%;
+      display: grid;
+      gap: 10px;
+      justify-items: center;
+      text-align: center;
+      background: linear-gradient(145deg, #fff7e9, #eef6ff);
+      border: 2px solid #1f2230;
+      border-radius: 18px;
+      padding: 14px 12px;
+    }
+
+    .hero-main h1 {
+      margin: 0;
+      font-size: clamp(2.2rem, 5.2vw, 3.8rem);
+      letter-spacing: 0.06em;
+      font-weight: 900;
+      color: #10203a;
+    }
+
+    .board-head {
+      display: grid;
+      gap: 6px;
+      justify-items: center;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .create-wrap {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .board-head h2 {
+      margin: 0;
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      letter-spacing: 0.04em;
+      color: #142a47;
+    }
+
+    .board-tools {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 52px;
+      border: 2px solid var(--nf-line);
+      border-radius: 999px;
+      padding: 0 18px;
+      background: #fff;
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #163046;
+      letter-spacing: 0.05em;
+    }
+
+    .board-tools .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--nf-red);
+    }
+
+    .editor-single {
+      display: grid;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .admin-panel {
+      border: 2px solid var(--nf-line);
+      border-radius: 14px;
+      background: var(--ad-bg);
+      padding: 14px;
+      min-width: 0;
+      display: grid;
+      gap: 10px;
+    }
+
+    .panel-title {
+      margin: 0;
+      font-size: 1.38rem;
+      letter-spacing: 0.04em;
+      color: #17325a;
+    }
+
+    .post-list {
+      display: grid;
+      gap: 8px;
+      min-height: 120px;
+      overflow: hidden;
+      padding-right: 0;
+    }
+
+    .post-item {
+      width: 100%;
+      border: 1px solid rgba(23, 50, 90, 0.24);
+      border-radius: 10px;
+      background: #fff;
+      color: #1a365f;
+      padding: 8px;
+      text-align: left;
+      display: grid;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .post-item-head {
+      display: grid;
+      grid-template-columns: 56px 1fr;
+      gap: 8px;
+      align-items: start;
+      min-width: 0;
+    }
+
+    .post-item-thumb {
+      width: 56px;
+      height: 56px;
+      border-radius: 8px;
+      border: 1px solid rgba(33, 65, 111, 0.24);
+      overflow: hidden;
+      background: #eef5ff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.68rem;
+      color: #5a6f93;
+      font-weight: 700;
+    }
+
+    .post-item-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .post-item.active {
+      background: #e8f6ff;
+      border-color: #57b8ff;
+      box-shadow: 0 0 0 2px rgba(87, 184, 255, 0.28);
+    }
+
+    .post-item .t {
+      font-size: 1.06rem;
+      font-weight: 700;
+      line-height: 1.4;
+      overflow-wrap: anywhere;
+    }
+
+    .post-item .u {
+      font-size: 0.9rem;
+      color: #4a6187;
+      overflow-wrap: anywhere;
+    }
+
+    .post-item-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      justify-content: flex-end;
+    }
+
+    .post-act {
+      min-height: 40px;
+      border: 1px solid rgba(33, 65, 111, 0.32);
+      border-radius: 8px;
+      background: #fff;
+      color: #21416f;
+      font-size: 0.95rem;
+      font-weight: 800;
+      padding: 6px 12px;
+      cursor: pointer;
+    }
+
+    .post-act.edit {
+      background: #eaf5ff;
+    }
+
+    .post-act.delete {
+      background: #ffecef;
+      color: #84293a;
+      border-color: rgba(132, 41, 58, 0.35);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .editor-form-panel {
+      display: none;
+    }
+
+    .editor-form-panel.is-open {
+      display: grid;
+    }
+
+    .list-pagination {
+      display: flex;
+      flex-wrap: nowrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 2px;
+      width: 100%;
+      max-width: 420px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .page-btn {
+      flex: 1 1 0;
+      min-width: 0;
+      max-width: 72px;
+      height: 46px;
+      border: 1px solid rgba(33, 65, 111, 0.36);
+      border-radius: 10px;
+      background: #fff;
+      color: #24426f;
+      font-size: 1.02rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .page-btn[disabled] {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .page-btn.is-active {
+      background: linear-gradient(135deg, #1f4687, #2e66bc);
+      color: #fff;
+      border-color: #1f4687;
+    }
+
+    .page-btn.ghost {
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .btn {
+      min-height: 48px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      padding: 10px 18px;
+      font-size: 1.02rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+    }
+
+    .btn.main {
+      background: linear-gradient(135deg, #5eead4, #fcd34d);
+      color: #071019;
+    }
+
+    .btn.sub {
+      background: #fff;
+      color: #21416f;
+      border-color: rgba(33, 65, 111, 0.3);
+    }
+
+    .status {
+      margin: 0;
+      min-height: 20px;
+      font-size: 1rem;
+      color: #2f4f79;
+    }
+
+    .save-pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 32px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(94, 234, 212, 0.58);
+      background: rgba(94, 234, 212, 0.16);
+      color: #0d5048;
+      font-size: 0.95rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      opacity: 0;
+      transform: translateY(2px);
+      transition: opacity 0.18s ease, transform 0.18s ease;
+      pointer-events: none;
+    }
+
+    .save-pill.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .save-stamp {
+      margin: 0;
+      font-size: 0.96rem;
+      color: #2b4f7d;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .form {
+      display: grid;
+      gap: 8px;
+    }
+
+    .field {
+      display: grid;
+      gap: 6px;
+    }
+
+    .field label {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #27466f;
+    }
+
+    .input {
+      width: 100%;
+      min-height: 40px;
+      border: 1px solid rgba(34, 57, 98, 0.28);
+      border-radius: 10px;
+      background: #fff;
+      color: #1f3557;
+      font-family: inherit;
+      font-size: 0.9rem;
+      padding: 9px 10px;
+    }
+
+    .input:focus {
+      outline: none;
+      border-color: #5ebcff;
+      box-shadow: 0 0 0 3px rgba(94, 188, 255, 0.2);
+    }
+
+    .preview {
+      width: auto;
+      max-width: min(100%, 920px);
+      height: auto;
+      max-height: 460px;
+      border-radius: 10px;
+      border: 1px solid rgba(34, 57, 98, 0.24);
+      object-fit: contain;
+      background: #f2f7ff;
+      justify-self: center;
+      align-self: start;
+      display: block;
+    }
+
+    #createBtn,
+    #saveBtn {
+      min-height: 50px;
+      padding: 10px 22px;
+      font-size: 1rem;
+      font-weight: 900;
+      letter-spacing: 0.05em;
+    }
+
+    #formPanel .field label {
+      font-size: 1.12rem;
+    }
+
+    #formPanel .input {
+      min-height: 60px;
+      font-size: 1.12rem;
+      padding: 14px 14px;
+    }
+
+    .empty-note {
+      margin: 0;
+      text-align: center;
+      color: #496086;
+      font-size: 0.9rem;
+      padding: 10px;
+    }
+
+    .top-image-shell {
+      border: 2px solid var(--nf-line);
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.9);
+      box-shadow: 10px 10px 0 rgba(35, 37, 50, 0.14);
+      padding: 12px;
+      display: grid;
+      gap: 10px;
+      overflow: hidden;
+    }
+
+    .top-image-head {
+      margin: 0;
+      text-align: center;
+      font-size: clamp(1.4rem, 2.8vw, 2rem);
+      letter-spacing: 0.04em;
+      color: #17325a;
+    }
+
+    .top-image-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .top-image-drop {
+      border: 2px dashed rgba(31, 53, 90, 0.42);
+      border-radius: 14px;
+      background: linear-gradient(140deg, #f6fbff, #eef6ff);
+      min-height: 190px;
+      aspect-ratio: 2 / 1;
+      position: relative;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+    }
+
+    .top-image-drop.dragover {
+      border-color: #33a1ff;
+      background: linear-gradient(140deg, #eef8ff, #e5f3ff);
+      box-shadow: inset 0 0 0 2px rgba(51, 161, 255, 0.2);
+    }
+
+    .top-image-drop img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      background: #f2f7ff;
+    }
+
+    .top-image-drop .ph {
+      padding: 12px;
+      text-align: center;
+      font-size: 1rem;
+      font-weight: 800;
+      color: #2c4a72;
+      line-height: 1.5;
+    }
+
+    .top-image-status {
+      display: none;
+    }
+
+    .top-image-tip {
+      margin: 0;
+      text-align: center;
+      font-size: 0.92rem;
+      color: #446088;
+      line-height: 1.5;
+    }
+
+    @media (max-width: 860px) {
+      .post-list {
+        max-height: 34vh;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .latest-wrap {
+        width: calc(100% - 10px);
+      }
+
+      .list-pagination {
+        min-width: 0;
+        width: 100%;
+        gap: 6px;
+      }
+
+      .top-image-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body class="latest-admin-page">
+  <main class="latest-wrap">
+    <section class="hero-canvas" aria-label="最新情報編集ヘッダー">
+      <div class="hero-main">
+        <h1>最新情報の編集ページ</h1>
+      </div>
+    </section>
+
+    <section class="top-image-shell" aria-label="上部画像編集">
+      <h2 class="top-image-head">上部画像の編集</h2>
+      <div class="top-image-grid">
+        <div id="topImageDropLeft" class="top-image-drop" data-slot="left" tabindex="0" role="button" aria-label="左画像をドラッグ&ドロップまたはクリックして選択">
+          <p class="ph">ここに左画像をドラッグ&ドロップ<br>またはクリックして選択</p>
+        </div>
+        <div id="topImageDropRight" class="top-image-drop" data-slot="right" tabindex="0" role="button" aria-label="右画像をドラッグ&ドロップまたはクリックして選択">
+          <p class="ph">ここに右画像をドラッグ&ドロップ<br>またはクリックして選択</p>
+        </div>
+      </div>
+      <p id="topImageStatus" class="top-image-status"></p>
+      <p class="top-image-tip">画像を落とすだけで保存され、`temp-5.html` の上部2枚へ反映されます。</p>
+      <input id="topImageFileLeft" type="file" accept="image/*,.heic,.heif" capture="environment" hidden>
+      <input id="topImageFileRight" type="file" accept="image/*,.heic,.heif" capture="environment" hidden>
+    </section>
+
+    <section class="board-shell" aria-label="最新情報編集ボード">
+      <div class="board-head">
+        <h2>編集フォーム</h2>
+        <span class="board-tools"><span class="dot" aria-hidden="true"></span>EDIT</span>
+      </div>
+      <div class="create-wrap">
+        <button id="createBtn" class="btn main" type="button">新規作成</button>
+      </div>
+
+      <div class="editor-single">
+        <section id="formPanel" class="admin-panel editor-form-panel">
+          <h3 class="panel-title">編集フォームを新しく作成</h3>
+          <form id="editForm" class="form" novalidate>
+            <div class="field">
+              <label for="title">タイトル</label>
+              <input id="title" class="input" type="text" maxlength="80" required />
+            </div>
+            <div class="field">
+              <label for="link">リンク</label>
+              <input id="link" class="input" type="url" placeholder="https://..." required />
+            </div>
+            <div class="field">
+              <label for="imageUrl">画像URL（任意）</label>
+              <input id="imageUrl" class="input" type="url" placeholder="https://example.com/image.jpg" />
+            </div>
+            <div class="field">
+              <label for="imageFile">画像ファイル（任意）</label>
+              <input id="imageFile" class="input" type="file" accept="image/*,.heic,.heif" capture="environment" />
+            </div>
+            <div class="actions">
+              <button id="cancelBtn" class="btn sub" type="button">キャンセル</button>
+              <button id="saveBtn" class="btn main" type="button">編集内容を保存</button>
+              <span id="savePill" class="save-pill" aria-live="polite">保存完了</span>
+            </div>
+            <p id="saveStamp" class="save-stamp"></p>
+            <p id="status" class="status"></p>
+            <img id="preview" class="preview" alt="画像プレビュー" />
+          </form>
+        </section>
+
+        <section class="admin-panel">
+          <h3 class="panel-title">投稿一覧</h3>
+          <div id="postList" class="post-list"></div>
+          <div id="listPagination" class="list-pagination" aria-label="投稿一覧ページネーション"></div>
+        </section>
+      </div>
+
+    </section>
+
+  </main>
+
+  <script>
+    (function () {
+      const KEY_V2 = "jsls_latest_info_board_v2";
+      const KEY_V1 = "jsls_latest_info_board_v1";
+      const TOP_IMAGES_KEY = "jsls_latest_info_top_images_v1";
+      const LIST_ITEMS_PER_PAGE = 8;
+
+      const postList = document.getElementById("postList");
+      const listPagination = document.getElementById("listPagination");
+      const formPanel = document.getElementById("formPanel");
+      const createBtn = document.getElementById("createBtn");
+      const cancelBtn = document.getElementById("cancelBtn");
+      const saveBtn = document.getElementById("saveBtn");
+      const status = document.getElementById("status");
+      const savePill = document.getElementById("savePill");
+      const saveStamp = document.getElementById("saveStamp");
+
+      const form = document.getElementById("editForm");
+      const title = document.getElementById("title");
+      const link = document.getElementById("link");
+      const imageUrl = document.getElementById("imageUrl");
+      const imageFile = document.getElementById("imageFile");
+      const preview = document.getElementById("preview");
+      const topImageDropLeft = document.getElementById("topImageDropLeft");
+      const topImageDropRight = document.getElementById("topImageDropRight");
+      const topImageFileLeft = document.getElementById("topImageFileLeft");
+      const topImageFileRight = document.getElementById("topImageFileRight");
+      const topImageStatus = document.getElementById("topImageStatus");
+
+      if (!postList || !listPagination || !formPanel || !createBtn || !cancelBtn || !saveBtn || !status || !savePill || !saveStamp || !form || !title || !link || !imageUrl || !imageFile || !preview || !topImageDropLeft || !topImageDropRight || !topImageFileLeft || !topImageFileRight || !topImageStatus) return;
+
+      let items = [];
+      let selected = -1;
+      let listPage = 1;
+
+      function nowTs() {
+        return Date.now();
+      }
+
+      function load() {
+        try {
+          const dataV2 = JSON.parse(localStorage.getItem(KEY_V2) || "[]");
+          if (Array.isArray(dataV2) && dataV2.length) return dataV2.map(function (item, i) {
+            const createdAt = Number(item.createdAt) || 0;
+            const updatedAt = Number(item.updatedAt) || createdAt || 0;
+            return Object.assign({ id: item.id || ("legacy-" + i), createdAt: createdAt, updatedAt: updatedAt }, item);
+          });
+          const dataV1 = JSON.parse(localStorage.getItem(KEY_V1) || "[]");
+          return Array.isArray(dataV1) ? dataV1.map(function (item, i) {
+            const createdAt = Number(item.createdAt) || 0;
+            const updatedAt = Number(item.updatedAt) || createdAt || 0;
+            return Object.assign({ id: item.id || ("legacy-" + i), createdAt: createdAt, updatedAt: updatedAt }, item);
+          }) : [];
+        } catch (_) {
+          return [];
+        }
+      }
+
+      function save() {
+        try {
+          const payload = JSON.stringify(items);
+          localStorage.setItem(KEY_V2, payload);
+          localStorage.removeItem(KEY_V1);
+          const verify = localStorage.getItem(KEY_V2);
+          return verify === payload;
+        } catch (_) {
+          return false;
+        }
+      }
+
+      function esc(text) {
+        return String(text)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/\"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function setStatus(msg) {
+        status.textContent = msg;
+      }
+
+      function nowStamp() {
+        const d = new Date();
+        const pad = function (n) { return String(n).padStart(2, "0"); };
+        return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()) + " " + pad(d.getHours()) + ":" + pad(d.getMinutes()) + ":" + pad(d.getSeconds());
+      }
+
+      function loadTopImages() {
+        try {
+          const raw = JSON.parse(localStorage.getItem(TOP_IMAGES_KEY) || "{}");
+          return {
+            left: raw && typeof raw.left === "string" ? raw.left : "",
+            right: raw && typeof raw.right === "string" ? raw.right : ""
+          };
+        } catch (_) {
+          return { left: "", right: "" };
+        }
+      }
+
+      function saveTopImages(next) {
+        try {
+          localStorage.setItem(TOP_IMAGES_KEY, JSON.stringify(next));
+          return true;
+        } catch (_) {
+          return false;
+        }
+      }
+
+      function renderTopImageDrop(dropEl, imageSrc, fallbackText) {
+        if (imageSrc) {
+          dropEl.innerHTML = '<img src="' + esc(imageSrc) + '" alt="">';
+          return;
+        }
+        dropEl.innerHTML = '<p class="ph">' + fallbackText + '</p>';
+      }
+
+      let topImages = loadTopImages();
+      function renderTopImages() {
+        renderTopImageDrop(topImageDropLeft, topImages.left, "ここに左画像をドラッグ&ドロップ<br>またはクリックして選択");
+        renderTopImageDrop(topImageDropRight, topImages.right, "ここに右画像をドラッグ&ドロップ<br>またはクリックして選択");
+      }
+
+      async function applyTopImage(slot, file) {
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = async function () {
+          const raw = typeof reader.result === "string" ? reader.result : "";
+          const compressed = await compressImageDataUrl(raw, 1600, 0.86);
+          topImages = Object.assign({}, topImages, { [slot]: compressed });
+          saveTopImages(topImages);
+          renderTopImages();
+        };
+        reader.readAsDataURL(file);
+      }
+
+      function bindTopDrop(dropEl, fileInputEl, slot) {
+        ["dragenter", "dragover"].forEach(function (type) {
+          dropEl.addEventListener(type, function (event) {
+            event.preventDefault();
+            dropEl.classList.add("dragover");
+          });
+        });
+        ["dragleave", "drop"].forEach(function (type) {
+          dropEl.addEventListener(type, function (event) {
+            event.preventDefault();
+            dropEl.classList.remove("dragover");
+          });
+        });
+        dropEl.addEventListener("drop", function (event) {
+          const files = event.dataTransfer && event.dataTransfer.files;
+          const file = files && files[0];
+          if (!file) return;
+          applyTopImage(slot, file);
+        });
+        dropEl.addEventListener("click", function () {
+          fileInputEl.click();
+        });
+        dropEl.addEventListener("keydown", function (event) {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            fileInputEl.click();
+          }
+        });
+        fileInputEl.addEventListener("change", function () {
+          const file = fileInputEl.files && fileInputEl.files[0];
+          if (!file) return;
+          applyTopImage(slot, file);
+          fileInputEl.value = "";
+        });
+      }
+
+      function showSavedFeedback() {
+        savePill.classList.add("show");
+        const prev = saveBtn.textContent;
+        saveBtn.textContent = "保存済み";
+        saveBtn.disabled = true;
+        window.setTimeout(function () {
+          savePill.classList.remove("show");
+          saveBtn.textContent = prev;
+          saveBtn.disabled = false;
+        }, 1400);
+      }
+
+      function bindForm() {
+        if (selected < 0 || selected >= items.length) {
+          title.value = "";
+          link.value = "";
+          imageUrl.value = "";
+          preview.removeAttribute("src");
+          preview.style.opacity = "0.45";
+          formPanel.classList.remove("is-open");
+          return;
+        }
+
+        formPanel.classList.add("is-open");
+        const item = items[selected];
+        title.value = item.title || "";
+        link.value = item.link || "";
+        imageUrl.value = item.image || "";
+        if (item.image) {
+          preview.src = item.image;
+          preview.style.opacity = "1";
+        } else {
+          preview.removeAttribute("src");
+          preview.style.opacity = "0.45";
+        }
+      }
+
+      function ensureListPageInRange() {
+        const totalPages = Math.max(1, Math.ceil(items.length / LIST_ITEMS_PER_PAGE));
+        if (listPage > totalPages) listPage = totalPages;
+        if (listPage < 1) listPage = 1;
+      }
+
+      function moveListPageToSelected() {
+        if (selected < 0) return;
+        listPage = Math.floor(selected / LIST_ITEMS_PER_PAGE) + 1;
+      }
+
+      function renderListPagination() {
+        const totalPages = Math.max(1, Math.ceil(items.length / LIST_ITEMS_PER_PAGE));
+        if (totalPages <= 1) {
+          listPagination.innerHTML = "";
+          return;
+        }
+        const PAGE_SLOTS = 4;
+        let html = '<button class="page-btn" data-page="' + (listPage - 1) + '"' + (listPage === 1 ? ' disabled' : '') + '>前へ</button>';
+        for (let i = 1; i <= PAGE_SLOTS; i += 1) {
+          if (i <= totalPages) {
+            html += '<button class="page-btn' + (i === listPage ? ' is-active' : '') + '" data-page="' + i + '">' + i + '</button>';
+          } else {
+            html += '<span class="page-btn ghost" aria-hidden="true"></span>';
+          }
+        }
+        html += '<button class="page-btn" data-page="' + (listPage + 1) + '"' + (listPage === totalPages ? ' disabled' : '') + '>次へ</button>';
+        listPagination.innerHTML = html;
+      }
+
+      function renderList() {
+        if (!items.length) {
+          postList.innerHTML = '<div class="post-item">投稿がありません。新規作成から追加してください。</div>';
+          listPagination.innerHTML = "";
+          selected = -1;
+          bindForm();
+          return;
+        }
+        if (selected >= items.length) selected = items.length - 1;
+        ensureListPageInRange();
+
+        const start = (listPage - 1) * LIST_ITEMS_PER_PAGE;
+        const view = items.slice(start, start + LIST_ITEMS_PER_PAGE);
+
+        postList.innerHTML = view.map(function (item, i) {
+          const realIndex = start + i;
+          const active = realIndex === selected ? " active" : "";
+          const thumb = item.image && String(item.image).trim()
+            ? '<img src="' + esc(item.image) + '" alt="">'
+            : '<span>画像なし</span>';
+          return (
+            '<article class="post-item' + active + '" data-i="' + realIndex + '">' +
+              '<div class="post-item-head">' +
+                '<div class="post-item-thumb">' + thumb + '</div>' +
+                '<div>' +
+                  '<span class="t">' + esc(item.title || "(無題)") + '</span>' +
+                  '<span class="u">' + esc(item.link || "") + '</span>' +
+                '</div>' +
+              '</div>' +
+              '<div class="post-item-actions">' +
+                '<button class="post-act edit" type="button" data-action="edit" data-i="' + realIndex + '">編集</button>' +
+                '<button class="post-act delete" type="button" data-action="delete" data-i="' + realIndex + '">削除</button>' +
+              '</div>' +
+            '</article>'
+          );
+        }).join("");
+
+        renderListPagination();
+        bindForm();
+      }
+
+      function applyForm(imageOverride) {
+        if (selected < 0 || selected >= items.length) return;
+        const prev = items[selected] || {};
+        items[selected] = {
+          id: prev.id || ("p-" + nowTs() + "-" + Math.random().toString(16).slice(2, 8)),
+          createdAt: prev.createdAt || nowTs(),
+          updatedAt: nowTs(),
+          title: title.value.trim(),
+          link: link.value.trim(),
+          image: typeof imageOverride === "string" ? imageOverride : imageUrl.value.trim()
+        };
+        renderList();
+        setStatus("内容を更新しました。保存で本番に反映されます。");
+      }
+
+      postList.addEventListener("click", function (event) {
+        const target = event.target;
+        if (!(target instanceof HTMLElement)) return;
+        const btn = target.closest("button[data-action][data-i]");
+        if (!btn) return;
+        const i = Number(btn.getAttribute("data-i"));
+        if (Number.isNaN(i)) return;
+        const action = btn.getAttribute("data-action");
+        if (action === "edit") {
+          selected = i;
+          moveListPageToSelected();
+          renderList();
+          title.focus();
+          setStatus("投稿を選択しました。編集後に保存してください。");
+          return;
+        }
+        if (action === "delete") {
+          if (i < 0 || i >= items.length) return;
+          if (!window.confirm("この投稿を削除しますか？")) return;
+          items.splice(i, 1);
+          if (selected === i) selected = -1;
+          if (selected > i) selected -= 1;
+          renderList();
+          setStatus("削除しました。保存で確定します。");
+        }
+      });
+
+      listPagination.addEventListener("click", function (event) {
+        const target = event.target;
+        if (!(target instanceof HTMLElement)) return;
+        const btn = target.closest("button[data-page]");
+        if (!btn) return;
+        const page = Number(btn.getAttribute("data-page"));
+        if (!Number.isFinite(page)) return;
+        listPage = page;
+        ensureListPageInRange();
+        renderList();
+      });
+
+      createBtn.addEventListener("click", function () {
+        const t = nowTs();
+        items.unshift({
+          id: "p-" + t + "-" + Math.random().toString(16).slice(2, 8),
+          createdAt: t,
+          updatedAt: t,
+          title: "",
+          link: "",
+          image: ""
+        });
+        selected = 0;
+        listPage = 1;
+        renderList();
+        title.focus();
+        setStatus("新規投稿を作成しました。入力して保存してください。");
+      });
+
+      cancelBtn.addEventListener("click", function () {
+        selected = -1;
+        renderList();
+        setStatus("編集フォームを閉じました。");
+      });
+
+      saveBtn.addEventListener("click", function () {
+        const ok = save();
+        if (!ok) {
+          setStatus("保存に失敗しました。もう一度保存してください。");
+          saveStamp.textContent = "保存失敗";
+          window.alert("保存に失敗しました。");
+          return;
+        }
+        setStatus("保存しました。本番ページ（temp-5.html）へ反映済みです。");
+        saveStamp.textContent = "最終保存: " + nowStamp() + " / 件数: " + items.length;
+        showSavedFeedback();
+        window.alert("保存しました。最新情報ページに反映されました。");
+      });
+
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+      });
+
+      function compressImageDataUrl(dataUrl, maxSide, quality) {
+        return new Promise(function (resolve) {
+          const img = new Image();
+          img.onload = function () {
+            const w = img.naturalWidth || img.width;
+            const h = img.naturalHeight || img.height;
+            const scale = Math.min(1, maxSide / Math.max(w, h));
+            const tw = Math.max(1, Math.round(w * scale));
+            const th = Math.max(1, Math.round(h * scale));
+            const canvas = document.createElement("canvas");
+            canvas.width = tw;
+            canvas.height = th;
+            const ctx = canvas.getContext("2d");
+            if (!ctx) {
+              resolve(dataUrl);
+              return;
+            }
+            ctx.drawImage(img, 0, 0, tw, th);
+            const out = canvas.toDataURL("image/jpeg", quality);
+            resolve(out);
+          };
+          img.onerror = function () { resolve(dataUrl); };
+          img.src = dataUrl;
+        });
+      }
+
+      imageUrl.addEventListener("input", function () {
+        const src = imageUrl.value.trim();
+        applyForm();
+        if (!src) {
+          preview.removeAttribute("src");
+          preview.style.opacity = "0.45";
+          return;
+        }
+        preview.src = src;
+        preview.style.opacity = "1";
+      });
+
+      title.addEventListener("input", function () {
+        applyForm();
+      });
+
+      link.addEventListener("input", function () {
+        applyForm();
+      });
+
+      imageFile.addEventListener("change", function () {
+        const file = imageFile.files && imageFile.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = async function () {
+          const raw = typeof reader.result === "string" ? reader.result : "";
+          const compressed = await compressImageDataUrl(raw, 1200, 0.82);
+          imageUrl.value = compressed;
+          applyForm(compressed);
+          imageFile.value = "";
+          preview.src = compressed;
+          preview.style.opacity = "1";
+          setStatus("画像を最適化して読み込みました。");
+        };
+        reader.readAsDataURL(file);
+      });
+
+      items = load();
+      selected = -1;
+      renderList();
+      renderTopImages();
+      bindTopDrop(topImageDropLeft, topImageFileLeft, "left");
+      bindTopDrop(topImageDropRight, topImageFileRight, "right");
+      saveStamp.textContent = "";
+      setStatus("最初はフォームを閉じています。新規か投稿選択で編集フォームを開きます。");
+    })();
+  </script>
+</body>
+</html>

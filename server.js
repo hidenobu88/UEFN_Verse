@@ -7,6 +7,7 @@ const nodemailer = require("nodemailer");
 const ROOT = __dirname;
 const CONFIG_PATH = path.join(ROOT, "smtp.config.json");
 const DEFAULT_PORT = 5173;
+const CONTACT_TO = "kaneki.toranobu@gmail.com";
 
 const MIME = {
   ".html": "text/html; charset=utf-8",
@@ -63,6 +64,66 @@ const createTransporter = (config) => {
 const server = http.createServer(async (req, res) => {
   const parsedUrl = url.parse(req.url || "");
   const pathname = parsedUrl.pathname || "/";
+
+  if (pathname === "/api/contact" && req.method === "POST") {
+    const config = loadConfig();
+    if (!config) {
+      return sendJson(res, 500, {
+        ok: false,
+        error: "SMTP設定が見つかりません。smtp.config.json を作成してください。",
+      });
+    }
+
+    try {
+      const bodyText = await collectBody(req);
+      const payload = JSON.parse(bodyText || "{}");
+      const language = String(payload.language || "ja").toLowerCase();
+      const phone = String(payload.phone || "").trim();
+      const email = String(payload.email || "").trim();
+      const message = String(payload.message || "").trim();
+
+      if (!phone || !email || !message) {
+        return sendJson(res, 400, {
+          ok: false,
+          error: "必須項目が不足しています。",
+        });
+      }
+
+      const transporter = createTransporter(config);
+      const subject = language === "en" ? "Contact Form Submission" : "お問い合わせフォーム送信";
+      const text =
+        (language === "en"
+          ? "A new contact form submission has been received.\n\n"
+          : "お問い合わせフォームから送信がありました。\n\n") +
+        `Language: ${language}\n` +
+        `Phone: ${phone}\n` +
+        `Email: ${email}\n\n` +
+        `Message:\n${message}\n`;
+
+      const html = `
+        <div style="font-family: 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', Arial, sans-serif; line-height: 1.7;">
+          <h2 style="margin: 0 0 12px;">${subject}</h2>
+          <p><strong>Language:</strong> ${language}</p>
+          <p><strong>Phone:</strong> ${phone}</p>
+          <p><strong>Email:</strong> ${email}</p>
+          <p><strong>Message:</strong><br>${message.replace(/\n/g, "<br>")}</p>
+        </div>
+      `;
+
+      const info = await transporter.sendMail({
+        from: config.from,
+        to: CONTACT_TO,
+        replyTo: email,
+        subject,
+        text,
+        html,
+      });
+
+      return sendJson(res, 200, { ok: true, messageId: info.messageId });
+    } catch (err) {
+      return sendJson(res, 500, { ok: false, error: err.message || "送信に失敗しました。" });
+    }
+  }
 
   if (pathname === "/api/send-receipt" && req.method === "POST") {
     const config = loadConfig();
