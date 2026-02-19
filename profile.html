@@ -70,18 +70,18 @@
             <a class="menu-5" href="temp-5.html">お問い合わせ</a>
           </div>
         </div>
+        <div class="creator-cover-title">Creator<span class="creator-cover-title-star" aria-hidden="true">✦</span>Profile</div>
       </div>
       <div class="creator-hero-inner">
-        <div class="creator-cover-title">Creator Profile</div>
-        <img class="creator-avatar" src="../Downloads/TORANOBU_Icon_X.jpg" alt="TORANOBU" />
+        <img id="profileAvatar" class="creator-avatar" src="../Downloads/TORANOBU_Icon_X.jpg" alt="TORANOBU" />
         <div class="creator-hero-text">
           <div class="creator-hero-head">
             <div class="creator-head-left">
-              <h1>TORANOBU_GAME</h1>
-              <p class="creator-bio">UEFN / Verse の実体験をもとに、再現できる技術記事を販売しています。</p>
+              <h1 id="profileName">TORANOBU_GAME</h1>
+              <p id="profileHeroBio" class="creator-bio">UEFN / Verse の実体験をもとに、再現できる技術記事を販売しています。</p>
             </div>
           </div>
-          <div class="creator-tags">
+          <div id="profileTags" class="creator-tags">
             <span>UEFN</span>
             <span>Verse</span>
             <span>技術記事</span>
@@ -90,15 +90,15 @@
           <div class="creator-meta">
             <div>
               <p class="label">Creator Code</p>
-              <p>toranobu_game</p>
+              <p id="profileCreatorCode">toranobu_game</p>
             </div>
             <div>
               <p class="label">Location</p>
-              <p>Japan</p>
+              <p id="profileLocation">Japan</p>
             </div>
             <div>
               <p class="label">Focus</p>
-              <p>UEFN / Verse</p>
+              <p id="profileFocus">UEFN / Verse</p>
             </div>
           </div>
         </div>
@@ -106,79 +106,77 @@
     </section>
 
     <section class="creator-stats-layout">
-      <div class="creator-side-cards">
-        <article class="creator-card">
-          <h2>簡単な自己紹介</h2>
-          <p id="profileIntro">はじめまして、虎信（とらのぶ）と申します。<br>UEFNで島を制作しながら、技術を言語化して公開しています。<br>体験した内容をできるだけ分かりやすく説明できるのが強みです。<br>フォートナイトをインストールすれば、誰でも無料で遊べるので良かったらオリジナルゲームを体験してみてください♪</p>
-        </article>
-        <article class="creator-card">
-          <h2>島クリエイター歴</h2>
-          <ul id="profileHistory">
-            <li>2024年（12月）：UEFN / Verse を触り始める</li>
-            <li>2025年（2月）：本格的にUEFNとVerseを学習&実践</li>
-            <li>2025年（8月）：1作目公開</li>
-            <li>2026年（4月）：「島クリエイターのための専門サイト」公開</li>
-            <li>2026年（4月）：4作目公開</li>
-            <li>2026年（5月〜）：＊オリジナルゲームを随時制作中</li>
-          </ul>
-        </article>
-        <article class="creator-card">
-          <h2>記事内容</h2>
-          <p id="profileContent">実際に動作確認をした内容のみを公開しています。<br>＊フォートナイトの急なアップデートにより内容が少し変わることがありますので、ご了承ください。<br>＊定期的に記事はチェックしますが、アセットの詳細の項目位置やテキストの書き方などもサイレントで変わっていることがあるので。</p>
-        </article>
-      </div>
-      <div class="creator-stats">
-        <div class="creator-stat-row">
-          <div class="stat-card stat-card-wide stat-card-pair">
-            <div class="stat-text">
-              <p class="label" id="uefnLabel">UEFN（公開中記事）</p>
-              <p class="value"><span id="uefnCount">0</span></p>
-            </div>
-            <div class="stat-text">
-              <p class="label" id="verseLabel">Verse（公開中記事）</p>
-              <p class="value"><span id="verseCount">0</span></p>
-            </div>
+      <article class="creator-card">
+        <h2>簡単な自己紹介</h2>
+        <p id="profileIntro">はじめまして、虎信（とらのぶ）と申します。<br>UEFNで島を制作しながら、技術を言語化して公開しています。<br>体験した内容をできるだけ分かりやすく説明できるのが強みです。<br>フォートナイトをインストールすれば、誰でも無料で遊べるので良かったらオリジナルゲームを体験してみてください♪</p>
+      </article>
+      <article class="creator-card creator-card-center">
+        <h2>公開中記事</h2>
+        <div class="creator-publish-single">
+          <div class="creator-publish-col">
+            <span id="uefnLabel">UEFN</span>
+            <strong><span id="uefnCount">0</span></strong>
           </div>
         </div>
-        <div class="stat-top-image">
-          <img src="Image/Fortnite_image_5.jpg" alt="Top stat image" />
+      </article>
+      <article class="creator-card">
+        <h2>制作実績</h2>
+        <ul id="profileWorks">
+          <li>あなた vs 悪者〜♣️クラブ♣️編〜<br>島コード→【4509-6953-4457】</li>
+          <li>Color Adventure〜カラーアドベンチャー〜<br>島コード→【8770-4671-1141】</li>
+          <li>Cute Galaxy〜キュートギャラクシー〜<br>島コード→【3326-5177-6191】</li>
+        </ul>
+      </article>
+
+      <article class="creator-card">
+        <h2>島クリエイター歴</h2>
+        <ul id="profileHistory">
+          <li>2024年（12月）：UEFN / Verse を触り始める</li>
+          <li>2025年（2月）：本格的にUEFNとVerseを学習&実践</li>
+          <li>2025年（8月）：1作目公開</li>
+          <li>2026年（4月）：「島クリエイターのための専門サイト」公開</li>
+          <li>2026年（4月）：4作目公開</li>
+          <li>2026年（5月〜）：＊オリジナルゲームを随時制作中</li>
+        </ul>
+      </article>
+      <article class="creator-card creator-card-center">
+        <h2>公開中記事</h2>
+        <div class="creator-publish-single">
+          <div class="creator-publish-col">
+            <span id="verseLabel">Verse</span>
+            <strong><span id="verseCount">0</span></strong>
+          </div>
         </div>
-        <div class="stat-between-images">
-          <img src="Image/Fortnite_image_5.jpg" alt="Between UEFN and Verse 1" />
-          <img src="Image/Fortnite_image_7.jpg" alt="Between UEFN and Verse 2" />
-        </div>
-      </div>
-      <div class="creator-side-cards">
-        <article class="creator-card">
-          <h2>制作実績</h2>
-          <ul id="profileWorks">
-            <li>あなた vs 悪者〜♣️クラブ♣️編〜<br>島コード→【4509-6953-4457】</li>
-            <li>Color Adventure〜カラーアドベンチャー〜<br>島コード→【8770-4671-1141】</li>
-            <li>Cute Galaxy〜キュートギャラクシー〜<br>島コード→【3326-5177-6191】</li>
-          </ul>
-        </article>
-        <article class="creator-card">
-          <h2>得意分野</h2>
-          <ul id="profileSkills">
-            <li>UEFNのアセットバインディング（連携）</li>
-            <li>Verseプログラミングでの動作実装</li>
-            <li>オリジナルゲームの企画力と全体設計</li>
-            <li>HTML / CSSなどのマークアップ言語のコーディング</li>
-            <li>基本的なGitコマンド操作</li>
-            <li>WordPress開発</li>
-          </ul>
-        </article>
-        <article class="creator-card hobby-card wide-card">
-          <h2>趣味</h2>
-          <ol class="creator-hobby-list" id="profileHobbies">
-            <li>パソコン内で新しいものを作ること</li>
-            <li>ドン・キホーテに行くこと</li>
-            <li>コメダに行くこと</li>
-            <li>ガストに行くこと</li>
-            <li>格闘技観戦</li>
-          </ol>
-        </article>
-      </div>
+      </article>
+      <article class="creator-card">
+        <h2>得意分野</h2>
+        <ul id="profileSkills">
+          <li>UEFNのアセットバインディング（連携）</li>
+          <li>Verseプログラミングでの動作実装</li>
+          <li>オリジナルゲームの企画力と全体設計</li>
+          <li>HTML / CSSなどのマークアップ言語のコーディング</li>
+          <li>基本的なGitコマンド操作</li>
+          <li>WordPress開発</li>
+        </ul>
+      </article>
+
+      <article class="creator-card">
+        <h2>記事内容</h2>
+        <p id="profileContent">実際に動作確認をした内容のみを公開しています。<br>＊フォートナイトの急なアップデートにより内容が少し変わることがありますので、ご了承ください。<br>＊定期的に記事はチェックしますが、アセットの詳細の項目位置やテキストの書き方などもサイレントで変わっていることがあるので。</p>
+      </article>
+      <article class="creator-card creator-card-empty-slot">
+        <img id="profileSlotImage" class="creator-card-slot-image" src="Image/SpongeBob.jpg" alt="SpongeBob" />
+      </article>
+      <article class="creator-card">
+        <h2>趣味</h2>
+        <ol class="creator-hobby-list" id="profileHobbies">
+          <li>パソコン内で新しいものを作ること</li>
+          <li>ドン・キホーテに行くこと</li>
+          <li>コメダに行くこと</li>
+          <li>ガストに行くこと</li>
+          <li>格闘技観戦</li>
+        </ol>
+      </article>
     </section>
 
     <section class="creator-sections">

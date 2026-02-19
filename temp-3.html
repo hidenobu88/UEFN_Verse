@@ -5,11 +5,551 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>お知らせ | UEFN & Verse Studio</title>
   <link rel="stylesheet" href="styles.css" />
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      min-width: 0;
+    }
+
+    html,
+    body {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      background:
+        radial-gradient(980px 620px at -18% 10%, rgba(170, 0, 0, 0.55), rgba(170, 0, 0, 0.08) 56%, rgba(170, 0, 0, 0) 74%),
+        radial-gradient(980px 620px at 118% 12%, rgba(170, 0, 0, 0.5), rgba(170, 0, 0, 0.08) 56%, rgba(170, 0, 0, 0) 74%),
+        linear-gradient(90deg, rgba(255, 210, 210, 0.65) 0%, rgba(255, 246, 246, 0.18) 20%, rgba(255, 246, 246, 0.18) 80%, rgba(255, 210, 210, 0.65) 100%),
+        linear-gradient(180deg, #fff1f1 0%, #fff8f8 46%, #ffe3e3 100%);
+    }
+
+    .news-blog-page {
+      background: transparent;
+      color: #111827;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .news-blog-page::before,
+    .news-blog-page::after {
+      display: none !important;
+      animation: none !important;
+    }
+
+    .news-blog-page *,
+    .news-blog-page *::before,
+    .news-blog-page *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+
+    .news-blog-header {
+      padding: 18px 6vw 0;
+      width: 100%;
+      max-width: 100%;
+      overflow: hidden;
+    }
+
+    .news-blog-header .nav,
+    .news-blog-header .nav-links,
+    .news-blog-header .nav-group {
+      max-width: 100%;
+      min-width: 0;
+      flex-wrap: wrap;
+      white-space: normal;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    .news-blog-header .nav-toggle {
+      display: none !important;
+    }
+
+    .news-blog-header .nav-links {
+      display: flex !important;
+      visibility: visible !important;
+      opacity: 1 !important;
+      width: 100%;
+      flex-direction: row !important;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      padding-top: 0;
+    }
+
+    .news-blog-header .nav-group {
+      display: flex !important;
+      visibility: visible !important;
+      opacity: 1 !important;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .news-blog-header .nav-links a {
+      max-width: 100%;
+      white-space: normal;
+      text-align: center;
+      color: #111827;
+      background: #ffffff;
+      border: 1px solid rgba(17, 24, 39, 0.15);
+      box-shadow: 0 4px 10px rgba(17, 24, 39, 0.08);
+    }
+
+    .news-blog-main {
+      width: 100%;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 24px 6vw 80px;
+      display: grid;
+      gap: 18px;
+    }
+
+    .news-warning-fixed {
+      position: static;
+      top: auto;
+      z-index: auto;
+      border: 4px solid #7f0000;
+      border-radius: 20px;
+      background:
+        radial-gradient(120% 170% at 100% 0%, rgba(255, 80, 80, 0.55) 0%, rgba(255, 80, 80, 0) 50%),
+        radial-gradient(120% 170% at 0% 100%, rgba(255, 0, 0, 0.38) 0%, rgba(255, 0, 0, 0) 54%),
+        repeating-linear-gradient(
+          -35deg,
+          #ff8a8a 0 14px,
+          #ff4d4d 14px 28px
+        );
+      box-shadow:
+        0 24px 50px rgba(127, 0, 0, 0.62),
+        inset 0 0 0 2px rgba(255, 255, 255, 0.38);
+      padding: clamp(14px, 2.6vw, 24px) clamp(12px, 2.4vw, 22px);
+      text-align: center;
+      width: 100%;
+      max-width: 100%;
+      overflow: hidden;
+    }
+
+    .news-warning-fixed .warning-symbols {
+      margin: 0 0 12px;
+      font-size: clamp(24px, 4.2vw, 40px);
+      letter-spacing: clamp(0.12em, 0.22vw, 0.28em);
+      color: #7f0000;
+      text-shadow:
+        0 2px 0 rgba(255, 255, 255, 0.65),
+        0 0 16px rgba(255, 0, 0, 0.5);
+    }
+
+    .news-warning-fixed ul {
+      margin: 0;
+      padding-left: 0;
+      list-style: none;
+    }
+
+    .warning-title {
+      margin: 0 auto 10px;
+      max-width: 940px;
+      color: #7f0000;
+      font-size: clamp(22px, 2.6vw, 32px);
+      font-weight: 900;
+      letter-spacing: 0.03em;
+      text-shadow: 0 2px 0 rgba(255, 255, 255, 0.4);
+    }
+
+    .warning-sub {
+      margin: 0 auto 14px;
+      max-width: 940px;
+      color: #7f1d1d;
+      font-size: clamp(15px, 1.55vw, 19px);
+      font-weight: 700;
+      line-height: 1.8;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    .warning-points {
+      margin: 0 auto;
+      max-width: 940px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .warning-item {
+      background: rgba(255, 235, 235, 0.96);
+      border: 2px solid rgba(127, 0, 0, 0.72);
+      border-radius: 14px;
+      padding: 14px 16px 14px 18px;
+      box-shadow: 0 10px 20px rgba(127, 0, 0, 0.34);
+      text-align: left;
+      color: #530000;
+      font-size: clamp(15px, 1.45vw, 18px);
+      font-weight: 700;
+      line-height: 1.8;
+      border-left-width: 8px;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    .warning-key {
+      display: inline-block;
+      margin: 0 6px 6px 0;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: #7f0000;
+      color: #fff4f4;
+      font-size: 0.78em;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      vertical-align: baseline;
+    }
+
+    .warning-pickups {
+      margin-top: 8px;
+      display: grid;
+      gap: 8px;
+      justify-items: center;
+    }
+
+    .warning-pickup {
+      display: inline-block;
+      width: min(100%, 520px);
+      text-align: center;
+      border: 2px solid #7f0000;
+      border-left-width: 10px;
+      border-right-width: 10px;
+      border-radius: 12px;
+      padding: 10px 12px;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(255, 236, 236, 0.98) 100%);
+      box-shadow:
+        0 10px 20px rgba(127, 0, 0, 0.28),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.75);
+      font-weight: 900;
+      font-size: clamp(15px, 1.5vw, 18px);
+      letter-spacing: 0.03em;
+      color: #5a0000;
+      text-transform: none;
+    }
+
+    .warning-pickup-extra {
+      margin-top: 10px;
+      text-align: center;
+      font-weight: 800;
+      color: #6b0000;
+      font-size: clamp(13px, 1.3vw, 15px);
+      background: rgba(255, 255, 255, 0.8);
+      border: 1px dashed rgba(127, 0, 0, 0.55);
+      border-radius: 10px;
+      padding: 8px 10px;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    .warning-note {
+      margin: 14px auto 0;
+      max-width: 940px;
+      color: #6f1d1d;
+      font-size: clamp(13px, 1.25vw, 15px);
+      font-weight: 600;
+      line-height: 1.7;
+      background: rgba(255, 255, 255, 0.65);
+      border: 1px solid rgba(127, 0, 0, 0.25);
+      border-radius: 10px;
+      padding: 8px 10px;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    @media (max-width: 900px) {
+      .news-blog-main {
+        padding: 18px 4vw 64px;
+      }
+
+      .news-warning-fixed {
+        border-width: 3px;
+        border-radius: 16px;
+      }
+
+      .news-warning-fixed .warning-symbols {
+        margin-bottom: 8px;
+      }
+
+      .warning-points {
+        gap: 10px;
+      }
+
+      .warning-item {
+        font-size: 15px;
+        line-height: 1.7;
+        padding: 12px;
+        border-left-width: 6px;
+      }
+    }
+
+    .news-blog-hero,
+    .news-blog-list-wrap {
+      background: #ffffff;
+      border: 1px solid rgba(17, 24, 39, 0.08);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.06);
+      width: 100%;
+      max-width: 100%;
+      overflow: hidden;
+    }
+
+    .news-blog-hero {
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      padding: 28px 20px;
+      border: 2px solid rgba(96, 165, 250, 0.55);
+      background:
+        radial-gradient(120% 180% at 100% 0%, rgba(251, 191, 36, 0.28) 0%, rgba(251, 191, 36, 0) 45%),
+        radial-gradient(120% 180% at 0% 100%, rgba(59, 130, 246, 0.35) 0%, rgba(59, 130, 246, 0) 50%),
+        linear-gradient(135deg, #0f172a 0%, #1d4ed8 52%, #38bdf8 100%);
+      box-shadow: 0 16px 36px rgba(30, 64, 175, 0.35);
+      color: #f8fafc;
+    }
+
+    .news-blog-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        repeating-linear-gradient(
+          -30deg,
+          rgba(255, 255, 255, 0.1) 0 10px,
+          rgba(255, 255, 255, 0.02) 10px 20px
+        );
+      pointer-events: none;
+      mix-blend-mode: screen;
+    }
+
+    .news-blog-hero h1 {
+      position: relative;
+      margin: 0;
+      font-size: clamp(30px, 4.5vw, 46px);
+      letter-spacing: 0.04em;
+      text-shadow:
+        0 3px 0 rgba(15, 23, 42, 0.35),
+        0 0 18px rgba(56, 189, 248, 0.55);
+    }
+
+    .news-blog-hero p {
+      position: relative;
+      margin: 8px 0 0;
+      color: #e2e8f0;
+      font-weight: 700;
+      font-size: clamp(15px, 2vw, 18px);
+      line-height: 1.6;
+      text-shadow: 0 1px 10px rgba(15, 23, 42, 0.42);
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    .news-blog-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .news-post {
+      border: 1px solid rgba(17, 24, 39, 0.1);
+      border-radius: 12px;
+      padding: 14px;
+      background: #ffffff;
+      display: grid;
+      gap: 8px;
+      min-width: 0;
+      width: 100%;
+      max-width: 100%;
+      overflow: hidden;
+    }
+
+    .news-post-head {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .news-post-type {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      border-radius: 999px;
+      padding: 4px 10px;
+      background: #e5edff;
+      color: #1d4ed8;
+      border: 1px solid #bfd3ff;
+    }
+
+    .news-post-type.kind-caution {
+      background: #fff4d6;
+      color: #92400e;
+      border-color: #fed7aa;
+    }
+
+    .news-post-type.kind-info {
+      background: #dcfce7;
+      color: #166534;
+      border-color: #bbf7d0;
+    }
+
+    .news-post-title {
+      margin: 0;
+      font-size: 18px;
+    }
+
+    .news-post-body {
+      margin: 0;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+      line-height: 1.7;
+      color: #374151;
+    }
+
+    .news-post-image {
+      width: 100%;
+      max-width: 100%;
+      border-radius: 12px;
+      border: 1px solid rgba(17, 24, 39, 0.1);
+      object-fit: cover;
+      display: block;
+    }
+
+    .news-post-link {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(17, 24, 39, 0.16);
+      background: #f3f4f6;
+      color: #111827;
+      font-weight: 700;
+      font-size: 13px;
+      overflow-wrap: anywhere;
+      word-break: break-all;
+    }
+
+    .news-pager {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+
+    .news-pager button {
+      min-width: 36px;
+      height: 36px;
+      border: 1px solid rgba(17, 24, 39, 0.2);
+      background: #ffffff;
+      color: #111827;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .news-pager button.is-active {
+      background: #111827;
+      color: #ffffff;
+      border-color: #111827;
+    }
+
+    .news-post-date {
+      font-size: 12px;
+      color: #6b7280;
+    }
+
+    .news-empty {
+      color: #6b7280;
+      text-align: center;
+      border: 1px dashed rgba(17, 24, 39, 0.2);
+      border-radius: 12px;
+      padding: 28px 12px;
+      background: #f9fafb;
+    }
+
+    @media (max-width: 560px) {
+      .news-blog-header {
+        padding: 12px 3vw 0;
+      }
+
+      .news-blog-header .nav {
+        gap: 8px;
+      }
+
+      .news-blog-header .nav-links {
+        display: flex !important;
+        flex-direction: row !important;
+        gap: 6px;
+      }
+
+      .news-blog-header .nav-links a {
+        width: auto;
+        padding: 7px 10px;
+        font-size: 13px;
+      }
+
+      .news-blog-main {
+        padding: 14px 3vw 40px;
+        gap: 12px;
+      }
+
+      .news-warning-fixed {
+        border-width: 2px;
+        border-radius: 12px;
+        padding: 12px 10px;
+      }
+
+      .news-warning-fixed .warning-symbols {
+        font-size: clamp(18px, 5.5vw, 24px);
+        letter-spacing: 0.08em;
+      }
+
+      .warning-title {
+        font-size: clamp(19px, 6vw, 24px);
+      }
+
+      .warning-sub,
+      .warning-item,
+      .warning-note {
+        font-size: 14px;
+        line-height: 1.65;
+      }
+
+      .news-blog-hero {
+        padding: 18px 12px;
+      }
+
+      .news-blog-hero h1 {
+        font-size: clamp(24px, 8vw, 34px);
+      }
+
+      .news-blog-hero p {
+        font-size: 14px;
+      }
+
+      .news-blog-list-wrap {
+        padding: 12px;
+      }
+
+      .news-post {
+        padding: 10px;
+      }
+    }
+  </style>
 </head>
-<body class="news-page">
-  <header class="news-header">
+<body class="news-blog-page">
+  <header class="news-blog-header">
     <nav class="nav nav-center">
-      <div class="nav-brand"><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="navLinks">
+      <div class="nav-brand">
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="navLinks">
           <span></span>
           <span></span>
           <span></span>
@@ -19,9 +559,6 @@
         <div class="nav-group nav-group-top">
           <a href="index.html">ホーム（TOP）</a>
           <a href="profile.html">プロフィール</a>
-        </div>
-        <div class="nav-group nav-group-bottom">
-          <a href="temp-4.html">インストール手順</a>
           <a href="temp-6.html">SNS</a>
           <a href="temp-5.html">お問い合わせ</a>
         </div>
@@ -29,132 +566,197 @@
     </nav>
   </header>
 
-  <main class="news-main">
-    <section class="news-hero">
-      <div>
-        <p class="news-kicker">Newsroom</p>
-        <h1>お知らせ</h1>
-        <p class="news-lead">UEFN / Verse の技術コンテンツ販売に関する更新情報と検証メモをまとめています。</p>
-        <div class="news-hero-actions">
-          <button class="news-pill is-active" type="button">最新</button>
-          <button class="news-pill" type="button">重要</button>
-          <button class="news-pill" type="button">メンテ</button>
-          <button class="news-pill" type="button">検証</button>
-        </div>
-      </div>
-      <div class="news-hero-panel">
-        <p class="news-hero-label">今週の注目</p>
-        <h2>購入フローの体験を再構築</h2>
-        <p>技術販売に集中するため、相談・依頼の受付は行っていません。</p>
-        <div class="news-hero-meta">
-          <span>更新: 2026.02.16</span>
-          <span>状態: 検証中</span>
-        </div>
-      </div>
-    </section>
-
-    <section class="news-grid">
-      <article class="news-card highlight">
-        <h3>有料ページのUIを再整理</h3>
-        <p>視線誘導とCTAの配置を刷新。</p>
-        <span>2026.02.16</span>
-      </article>
-      <article class="news-card">
-        <h3>UEFN記事の並び替え追加</h3>
-        <p>新着順 / 古い順で並べ替え可能に。</p>
-        <span>2026.02.14</span>
-      </article>
-      <article class="news-card">
-        <h3>プロフィールページ更新</h3>
-        <p>情報量を増やし、新しいセクションを追加。</p>
-        <span>2026.02.12</span>
-      </article>
-      <article class="news-card">
-        <h3>アコーディオンの導線調整</h3>
-        <p>ヘッダー遷移先で見切れないように修正。</p>
-        <span>2026.02.10</span>
-      </article>
-    </section>
-
-    <section class="news-split">
-      <div class="news-panel">
-        <h2>リリースノート</h2>
-        <ul>
-          <li>UEFN記事カードの配置を調整</li>
-          <li>有料ページのヘッダー位置を整列</li>
-          <li>アニメーションの過剰な動きを軽減</li>
-          <li>購入ボタンの文言を統一</li>
-        </ul>
-      </div>
-      <div class="news-panel alt">
-        <h2>メンテナンス予定</h2>
-        <div class="news-maintenance">
-          <div>
-            <p class="label">2026.02.20</p>
-            <p>メール送信フローの整理</p>
+  <main class="news-blog-main">
+    <section class="news-warning-fixed" aria-label="重要なお知らせ">
+      <p class="warning-symbols" aria-hidden="true">▲ ▲ ▲</p>
+      <p class="warning-title">ご購入前に必ずご確認ください</p>
+      <p class="warning-sub">アップデート後に記事内容と実際の画面が一部ズレる場合があります。<br>重要点だけ以下にまとめています。</p>
+      <div class="warning-points">
+        <div class="warning-item">
+          <span class="warning-key">アップデート影響</span>
+          フォートナイト全体のアップデートにより、記事の前提条件そのものが変わる場合があります。<br>
+          <div class="warning-pickups">
+            <span class="warning-pickup">新機能追加による仕様の再整理</span>
+            <span class="warning-pickup">既存機能の統合・名称変更・導線変更</span>
+            <span class="warning-pickup">過去バージョン向け手順の一部非推奨化</span>
           </div>
-          <div>
-            <p class="label">2026.02.24</p>
-            <p>レスポンシブ再調整</p>
+          <p class="warning-pickup-extra">上記以外の項目も変更される場合があります。購入後は記事全体をあわせてご確認ください。</p>
+        </div>
+        <div class="warning-item">
+          <span class="warning-key">UEFN 注意点</span>
+          UEFN 側では、アップデートの影響で以下が変わる場合があります。
+          <div class="warning-pickups">
+            <span class="warning-pickup">デバイス設定の項目順</span>
+            <span class="warning-pickup">画面内ラベルの表現</span>
+            <span class="warning-pickup">記事で使っている画面キャプチャとの差分</span>
           </div>
-          <div>
-            <p class="label">2026.02.28</p>
-            <p>有料ページ拡張</p>
+          <p class="warning-pickup-extra">UEFNエディタは更新直後に不安定な場合があり、時間をおいて再確認すると改善することがあります。</p>
+        </div>
+        <div class="warning-item">
+          <span class="warning-key">Verse 注意点</span>
+          Verse 側では、仕様変更により以下のズレが発生する場合があります。
+          <div class="warning-pickups">
+            <span class="warning-pickup">関数名・型・API の利用可否</span>
+            <span class="warning-pickup">エラーメッセージの内容や表示位置</span>
+            <span class="warning-pickup">同じコードでも環境差で結果が変わるケース</span>
           </div>
+          <p class="warning-pickup-extra">記事は順次再検証して更新しますが、反映まで時間差が出る場合があります。</p>
+        </div>
+        <div class="warning-item">
+          <span class="warning-key">サイレント変更</span>
+          告知なしで変わるケースもあるため、記事どおりの表記や配置にならない可能性もあります。
+        </div>
+        <div class="warning-item">
+          <span class="warning-key">購入ポリシー</span>
+          デジタル商品の特性上、購入後にデータを回収できないため、原則として返金はお受けしていません。<br>
+          記事タイトル・対象バージョン・注意事項を事前に確認し、内容にご納得いただいたうえでご購入ください。
         </div>
       </div>
+      <p class="warning-note">＊できるだけ定期的に記事はチェックしますので、あらかじめご了承ください。</p>
     </section>
 
-    <section class="news-board">
-      <h2>ロードマップ</h2>
-      <div class="board-columns">
-        <div class="board-col">
-          <h3>Now</h3>
-          <div class="board-item">購入体験の改善</div>
-          <div class="board-item">メール導線の検証</div>
-        </div>
-        <div class="board-col">
-          <h3>Next</h3>
-          <div class="board-item">記事テンプレの拡張</div>
-          <div class="board-item">SNS導線の整備</div>
-        </div>
-        <div class="board-col">
-          <h3>Later</h3>
-          <div class="board-item">外部決済リンク連動</div>
-          <div class="board-item">購入後ページの複製機能</div>
-        </div>
-      </div>
+    <section class="news-blog-hero">
+      <h1>お知らせ</h1>
+      <p>フォートナイトのアップデート情報や、有益な情報を掲載しています。</p>
     </section>
 
-    <section class="news-alerts">
-      <div class="alert-card">
-        <h2>重要なお知らせ</h2>
-        <p>公開済み記事の見え方を順次修正しています。気になる点があればお問い合わせへ。</p>
-      </div>
-      <div class="alert-card">
-        <h2>運用メモ</h2>
-        <p>有料ページの内容拡充と販売導線の改善を優先しています。</p>
-      </div>
-    </section>
-
-    <section class="news-faq">
-      <h2>よくある更新質問</h2>
-      <div class="faq-grid">
-        <div class="faq-item">
-          <h3>更新頻度は？</h3>
-          <p>週に1〜2回を目安に更新しています。</p>
-        </div>
-        <div class="faq-item">
-          <h3>検証ログは公開される？</h3>
-          <p>必要な部分を抜粋して公開します。</p>
-        </div>
-        <div class="faq-item">
-          <h3>信頼できる理由は？</h3>
-          <p>実際に動かした内容だけを公開しています。</p>
-        </div>
-      </div>
+    <section class="news-blog-list-wrap">
+      <h2>最新投稿</h2>
+      <div id="newsPostList" class="news-blog-list"></div>
+      <div id="newsPager" class="news-pager"></div>
     </section>
   </main>
-  <script src="app.js"></script>
+
+  <script>
+    (function () {
+      const KEY = "jsls_notice_blog_posts_v1";
+      const navToggle = document.querySelector(".nav-toggle");
+      const navLinks = document.getElementById("navLinks");
+      const list = document.getElementById("newsPostList");
+      const pager = document.getElementById("newsPager");
+      const PAGE_SIZE = 10;
+      let currentPage = 1;
+
+      navToggle?.addEventListener("click", () => {
+        if (!navLinks) return;
+        const isOpen = navLinks.classList.toggle("is-open");
+        navToggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
+      });
+
+      const getPosts = () => {
+        try {
+          const raw = localStorage.getItem(KEY);
+          if (!raw) return [];
+          const parsed = JSON.parse(raw);
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (_) {
+          return [];
+        }
+      };
+
+      const kindLabel = (kind) => {
+        if (kind === "caution") return "購入時の注意点";
+        if (kind === "info") return "お知らせ";
+        return "アップデート情報";
+      };
+
+      const formatDate = (value) => {
+        const date = new Date(value);
+        if (Number.isNaN(date.getTime())) return "";
+        return date.toLocaleString("ja-JP");
+      };
+
+      const render = () => {
+        const posts = getPosts()
+          .filter((item) => item.status !== "draft")
+          .sort((a, b) => new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime());
+        const totalPages = Math.max(1, Math.ceil(posts.length / PAGE_SIZE));
+        if (currentPage > totalPages) currentPage = totalPages;
+        const start = (currentPage - 1) * PAGE_SIZE;
+        const pagePosts = posts.slice(start, start + PAGE_SIZE);
+
+        list.innerHTML = "";
+        pager.innerHTML = "";
+        if (posts.length === 0) {
+          const empty = document.createElement("div");
+          empty.className = "news-empty";
+          empty.textContent = "まだ投稿がありません。";
+          list.appendChild(empty);
+          return;
+        }
+
+        pagePosts.forEach((item) => {
+          const article = document.createElement("article");
+          article.className = "news-post";
+
+          const head = document.createElement("div");
+          head.className = "news-post-head";
+
+          const badge = document.createElement("span");
+          badge.className = `news-post-type kind-${item.kind || "update"}`;
+          badge.textContent = kindLabel(item.kind || "update");
+          head.appendChild(badge);
+
+          const date = document.createElement("span");
+          date.className = "news-post-date";
+          date.textContent = `更新: ${formatDate(item.updatedAt || item.createdAt)}`;
+          head.appendChild(date);
+
+          article.appendChild(head);
+
+          const title = document.createElement("h3");
+          title.className = "news-post-title";
+          title.textContent = item.title || "無題";
+          article.appendChild(title);
+
+          const body = document.createElement("p");
+          body.className = "news-post-body";
+          body.textContent = item.body || "";
+          article.appendChild(body);
+
+          if (item.image) {
+            const image = document.createElement("img");
+            image.className = "news-post-image";
+            image.src = item.image;
+            image.alt = item.title || "お知らせ画像";
+            image.loading = "lazy";
+            article.appendChild(image);
+          }
+
+          if (item.link) {
+            const link = document.createElement("a");
+            link.className = "news-post-link";
+            link.href = item.link;
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+            link.textContent = item.link;
+            article.appendChild(link);
+          }
+
+          list.appendChild(article);
+        });
+
+        if (totalPages > 1) {
+          for (let i = 1; i <= totalPages; i += 1) {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.textContent = i.toString();
+            if (i === currentPage) btn.classList.add("is-active");
+            btn.addEventListener("click", () => {
+              currentPage = i;
+              render();
+            });
+            pager.appendChild(btn);
+          }
+        }
+      };
+
+      window.addEventListener("storage", (event) => {
+        if (event.key === KEY) render();
+      });
+
+      render();
+    })();
+  </script>
 </body>
 </html>

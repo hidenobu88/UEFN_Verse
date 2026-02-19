@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>お知らせ編集 | UEFN & Verse Studio</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .notice-admin-page {
+      background: #f5f6f8;
+      color: #111827;
+      min-height: 100vh;
+    }
+
+    .notice-admin-header {
+      padding: 18px 6vw 0;
+    }
+
+    .notice-admin-main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 24px 6vw 80px;
+      display: grid;
+      gap: 18px;
+    }
+
+    .notice-admin-hero,
+    .notice-admin-editor,
+    .notice-admin-list-wrap {
+      background: #ffffff;
+      border: 1px solid rgba(17, 24, 39, 0.08);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.06);
+    }
+
+    .notice-admin-layout {
+      display: grid;
+      gap: 18px;
+      grid-template-columns: minmax(260px, 360px) 1fr;
+      align-items: start;
+    }
+
+    .notice-admin-editor label {
+      display: grid;
+      gap: 6px;
+      margin-bottom: 12px;
+      font-weight: 700;
+      color: #1f2937;
+    }
+
+    .notice-admin-editor input,
+    .notice-admin-editor textarea,
+    .notice-admin-editor select {
+      width: 100%;
+      border: 1px solid rgba(17, 24, 39, 0.2);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font: inherit;
+      color: #111827;
+      background: #f9fafb;
+    }
+
+    .notice-admin-editor textarea {
+      min-height: 180px;
+      resize: vertical;
+    }
+
+    .notice-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .notice-actions button {
+      background: #111827;
+      color: #ffffff;
+      border: 1px solid #111827;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .notice-actions button.secondary {
+      background: #ffffff;
+      color: #111827;
+    }
+
+    .notice-status {
+      margin-top: 10px;
+      min-height: 18px;
+      color: #0f766e;
+      font-size: 13px;
+    }
+
+    .notice-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .notice-item {
+      border: 1px solid rgba(17, 24, 39, 0.1);
+      border-radius: 12px;
+      padding: 12px;
+      display: grid;
+      gap: 8px;
+      background: #ffffff;
+    }
+
+    .notice-item h3 {
+      margin: 0;
+      font-size: 17px;
+    }
+
+    .notice-item p {
+      margin: 0;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+      color: #374151;
+      line-height: 1.65;
+    }
+
+    .notice-item-image {
+      width: 100%;
+      max-width: 100%;
+      border-radius: 12px;
+      border: 1px solid rgba(17, 24, 39, 0.1);
+      object-fit: cover;
+      display: block;
+    }
+
+    .notice-item-link {
+      display: inline-block;
+      width: fit-content;
+      max-width: 100%;
+      border: 1px solid rgba(17, 24, 39, 0.2);
+      border-radius: 8px;
+      background: #f3f4f6;
+      color: #111827;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    .notice-meta {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      font-size: 12px;
+      color: #6b7280;
+    }
+
+    .notice-badge {
+      display: inline-block;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid #bfd3ff;
+      background: #e5edff;
+      color: #1d4ed8;
+    }
+
+    .notice-badge.kind-caution {
+      background: #fff4d6;
+      color: #92400e;
+      border-color: #fed7aa;
+    }
+
+    .notice-badge.kind-info {
+      background: #dcfce7;
+      color: #166534;
+      border-color: #bbf7d0;
+    }
+
+    .notice-badge.draft {
+      background: #f3f4f6;
+      color: #374151;
+      border-color: #d1d5db;
+    }
+
+    .notice-item-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .notice-item-actions button {
+      border: 1px solid rgba(17, 24, 39, 0.2);
+      border-radius: 8px;
+      background: #f3f4f6;
+      color: #111827;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .notice-empty {
+      text-align: center;
+      border: 1px dashed rgba(17, 24, 39, 0.2);
+      border-radius: 12px;
+      padding: 28px 12px;
+      color: #6b7280;
+      background: #f9fafb;
+    }
+
+    @media (max-width: 900px) {
+      .notice-admin-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body class="notice-admin-page">
+  <header class="notice-admin-header">
+    <nav class="nav nav-center">
+      <div class="nav-brand">
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="navLinks">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+      <div id="navLinks" class="nav-links">
+        <div class="nav-group nav-group-top">
+          <a href="index.html">ホーム（TOP）</a>
+          <a href="profile.html">プロフィール</a>
+          <a href="temp-3.html">お知らせ</a>
+        </div>
+        <div class="nav-group nav-group-bottom">
+          <a href="temp-4.html">インストール手順</a>
+          <a href="temp-6.html">SNS</a>
+          <a href="temp-5.html">お問い合わせ</a>
+          <a href="temp-3-admin.html">お知らせ編集</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="notice-admin-main">
+    <section class="notice-admin-hero">
+      <h1>お知らせ編集</h1>
+      <p>フォートナイトのアップデート情報や記事購入時の注意点を、ブログのように更新できます。</p>
+    </section>
+
+    <section class="notice-admin-layout">
+      <article class="notice-admin-editor">
+        <input id="postId" type="hidden" />
+        <label>
+          種別
+          <select id="postKind">
+            <option value="update">アップデート情報</option>
+            <option value="caution">購入時の注意点</option>
+            <option value="info">お知らせ</option>
+          </select>
+        </label>
+        <label>
+          タイトル
+          <input id="postTitle" type="text" maxlength="100" placeholder="例: v34.20アップデート対応状況" />
+        </label>
+        <label>
+          本文
+          <textarea id="postBody" maxlength="4000" placeholder="ここに自由に本文を書いてください。"></textarea>
+        </label>
+        <label>
+          リンク（任意）
+          <input id="postLink" type="url" maxlength="2000" placeholder="https://example.com" />
+        </label>
+        <label>
+          画像URL（任意）
+          <input id="postImage" type="url" maxlength="2000" placeholder="https://example.com/image.jpg" />
+        </label>
+        <label>
+          公開状態
+          <select id="postStatus">
+            <option value="published">公開</option>
+            <option value="draft">下書き</option>
+          </select>
+        </label>
+        <div class="notice-actions">
+          <button id="savePost" type="button">保存して反映</button>
+          <button id="resetPost" type="button" class="secondary">入力をクリア</button>
+        </div>
+        <div id="postStatusText" class="notice-status" aria-live="polite"></div>
+      </article>
+
+      <article class="notice-admin-list-wrap">
+        <h2>投稿一覧</h2>
+        <div id="postList" class="notice-list"></div>
+      </article>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const KEY = "jsls_notice_blog_posts_v1";
+      const navToggle = document.querySelector(".nav-toggle");
+      const navLinks = document.getElementById("navLinks");
+      const postId = document.getElementById("postId");
+      const postKind = document.getElementById("postKind");
+      const postTitle = document.getElementById("postTitle");
+      const postBody = document.getElementById("postBody");
+      const postLink = document.getElementById("postLink");
+      const postImage = document.getElementById("postImage");
+      const postStatus = document.getElementById("postStatus");
+      const savePost = document.getElementById("savePost");
+      const resetPost = document.getElementById("resetPost");
+      const postStatusText = document.getElementById("postStatusText");
+      const postList = document.getElementById("postList");
+
+      navToggle?.addEventListener("click", () => {
+        if (!navLinks) return;
+        const isOpen = navLinks.classList.toggle("is-open");
+        navToggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
+      });
+
+      const getPosts = () => {
+        try {
+          const raw = localStorage.getItem(KEY);
+          if (!raw) return [];
+          const parsed = JSON.parse(raw);
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (_) {
+          return [];
+        }
+      };
+
+      const savePosts = (items) => {
+        localStorage.setItem(KEY, JSON.stringify(items));
+      };
+
+      const kindLabel = (kind) => {
+        if (kind === "caution") return "購入時の注意点";
+        if (kind === "info") return "お知らせ";
+        return "アップデート情報";
+      };
+
+      const formatDate = (value) => {
+        const date = new Date(value);
+        if (Number.isNaN(date.getTime())) return "";
+        return date.toLocaleString("ja-JP");
+      };
+
+      const clearEditor = () => {
+        postId.value = "";
+        postKind.value = "update";
+        postTitle.value = "";
+        postBody.value = "";
+        postLink.value = "";
+        postImage.value = "";
+        postStatus.value = "published";
+      };
+
+      const setStatus = (text) => {
+        postStatusText.textContent = text || "";
+        if (!text) return;
+        setTimeout(() => {
+          if (postStatusText.textContent === text) postStatusText.textContent = "";
+        }, 2000);
+      };
+
+      const render = () => {
+        const items = getPosts().sort(
+          (a, b) => new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime()
+        );
+        postList.innerHTML = "";
+        if (items.length === 0) {
+          const empty = document.createElement("div");
+          empty.className = "notice-empty";
+          empty.textContent = "まだ投稿がありません。左のフォームから保存してください。";
+          postList.appendChild(empty);
+          return;
+        }
+
+        items.forEach((item) => {
+          const article = document.createElement("article");
+          article.className = "notice-item";
+
+          const title = document.createElement("h3");
+          title.textContent = item.title || "無題";
+          article.appendChild(title);
+
+          const meta = document.createElement("div");
+          meta.className = "notice-meta";
+
+          const kind = document.createElement("span");
+          kind.className = `notice-badge kind-${item.kind || "update"}`;
+          kind.textContent = kindLabel(item.kind || "update");
+          meta.appendChild(kind);
+
+          if (item.status === "draft") {
+            const draft = document.createElement("span");
+            draft.className = "notice-badge draft";
+            draft.textContent = "下書き";
+            meta.appendChild(draft);
+          }
+
+          const date = document.createElement("span");
+          date.textContent = `更新: ${formatDate(item.updatedAt || item.createdAt)}`;
+          meta.appendChild(date);
+          article.appendChild(meta);
+
+          const body = document.createElement("p");
+          body.textContent = item.body || "";
+          article.appendChild(body);
+
+          if (item.image) {
+            const image = document.createElement("img");
+            image.className = "notice-item-image";
+            image.src = item.image;
+            image.alt = item.title || "投稿画像";
+            image.loading = "lazy";
+            article.appendChild(image);
+          }
+
+          if (item.link) {
+            const link = document.createElement("a");
+            link.className = "notice-item-link";
+            link.href = item.link;
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+            link.textContent = item.link;
+            article.appendChild(link);
+          }
+
+          const actions = document.createElement("div");
+          actions.className = "notice-item-actions";
+
+          const edit = document.createElement("button");
+          edit.type = "button";
+          edit.textContent = "編集";
+          edit.addEventListener("click", () => {
+            postId.value = item.id;
+            postKind.value = item.kind || "update";
+            postTitle.value = item.title || "";
+            postBody.value = item.body || "";
+            postLink.value = item.link || "";
+            postImage.value = item.image || "";
+            postStatus.value = item.status || "published";
+            setStatus("編集モードにしました");
+          });
+          actions.appendChild(edit);
+
+          const remove = document.createElement("button");
+          remove.type = "button";
+          remove.textContent = "削除";
+          remove.addEventListener("click", () => {
+            const next = getPosts().filter((post) => post.id !== item.id);
+            savePosts(next);
+            if (postId.value === item.id) clearEditor();
+            render();
+            setStatus("削除しました");
+          });
+          actions.appendChild(remove);
+
+          article.appendChild(actions);
+          postList.appendChild(article);
+        });
+      };
+
+      savePost.addEventListener("click", () => {
+        const title = postTitle.value.trim();
+        const body = postBody.value.trim();
+        const link = postLink.value.trim();
+        const image = postImage.value.trim();
+        if (!title && !body && !link && !image) {
+          setStatus("タイトル・本文・リンク・画像のいずれかを入力してください");
+          return;
+        }
+        const now = new Date().toISOString();
+        const items = getPosts();
+        const id = postId.value || `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
+        const index = items.findIndex((item) => item.id === id);
+        const nextItem = {
+          id,
+          kind: postKind.value,
+          title,
+          body,
+          link,
+          image,
+          status: postStatus.value,
+          createdAt: index >= 0 ? items[index].createdAt : now,
+          updatedAt: now,
+        };
+        if (index >= 0) {
+          items[index] = nextItem;
+        } else {
+          items.push(nextItem);
+        }
+        savePosts(items);
+        postId.value = id;
+        render();
+        setStatus("保存して反映しました");
+      });
+
+      resetPost.addEventListener("click", () => {
+        clearEditor();
+        setStatus("入力をクリアしました");
+      });
+
+      window.addEventListener("storage", (event) => {
+        if (event.key === KEY) render();
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>

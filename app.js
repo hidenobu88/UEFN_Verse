@@ -466,6 +466,11 @@ const getPosts = () => {
 const saveToStorage = (key, value) => {
   try {
     localStorage.setItem(key, JSON.stringify(value));
+    window.dispatchEvent(
+      new CustomEvent("codex:storage-updated", {
+        detail: { key },
+      })
+    );
     return true;
   } catch (error) {
     console.error("Failed to save to storage.", error);
@@ -1336,14 +1341,12 @@ const createTagElement = (tag) => {
 const updateHeroCounts = () => {
   if (uefnCount) {
     const posts = getPosts();
-    const count = posts.filter(
-      (post) => post.status === "published" && post.createdViaNew === true
-    ).length;
+    const count = posts.filter((post) => post.createdViaNew === true).length;
     uefnCount.textContent = count.toString();
   }
   if (verseCount) {
     const items = getArticles(VERSE_KEY);
-    const count = items.filter((item) => item.status === "published").length;
+    const count = items.length;
     verseCount.textContent = count.toString();
   }
 };
@@ -3385,6 +3388,7 @@ const getProfileData = () => {
 const saveProfileData = (data) => {
   try {
     localStorage.setItem(PROFILE_KEY, JSON.stringify(data));
+    window.dispatchEvent(new CustomEvent("codex:profile-updated"));
     return true;
   } catch (error) {
     console.warn("profile data save failed", error);
@@ -3411,24 +3415,80 @@ const applyProfileText = (el, value) => {
   el.innerHTML = textToHtml(value);
 };
 
+const applyProfileTags = (el, tags) => {
+  if (!el || !Array.isArray(tags)) return;
+  el.innerHTML = "";
+  tags.forEach((tag) => {
+    const span = document.createElement("span");
+    span.textContent = tag;
+    el.appendChild(span);
+  });
+};
+
+const applyProfileImage = async (imgEl, value) => {
+  if (!(imgEl instanceof HTMLImageElement)) return;
+  if (!imgEl.dataset.defaultSrc) {
+    imgEl.dataset.defaultSrc = imgEl.getAttribute("src") || "";
+  }
+  const fallback = imgEl.dataset.defaultSrc || "";
+  const raw = String(value || "").trim();
+  if (!raw) {
+    if (fallback) imgEl.src = fallback;
+    return;
+  }
+
+  let imageSrc = raw;
+  if (raw.startsWith("idb:image:")) {
+    const key = getIdbKey(raw);
+    const blob = await loadMediaBlob(key);
+    if (!blob) {
+      if (fallback) imgEl.src = fallback;
+      return;
+    }
+    imageSrc = URL.createObjectURL(blob);
+  }
+  imgEl.src = imageSrc;
+};
+
 const applyProfileData = (data) => {
   if (!data) return;
+  const profileName = document.getElementById("profileName");
+  const profileCreatorCode = document.getElementById("profileCreatorCode");
+  const profileLocation = document.getElementById("profileLocation");
+  const profileFocus = document.getElementById("profileFocus");
+  if (profileName && typeof data.name === "string" && data.name.trim()) {
+    profileName.textContent = data.name;
+  }
+  if (profileCreatorCode && typeof data.creatorCode === "string" && data.creatorCode.trim()) {
+    profileCreatorCode.textContent = data.creatorCode;
+  }
+  if (profileLocation && typeof data.location === "string" && data.location.trim()) {
+    profileLocation.textContent = data.location;
+  }
+  if (profileFocus && typeof data.focus === "string" && data.focus.trim()) {
+    profileFocus.textContent = data.focus;
+  }
+  applyProfileText(document.getElementById("profileHeroBio"), data.heroBio);
+  applyProfileTags(document.getElementById("profileTags"), data.tags);
   applyProfileText(document.getElementById("profileIntro"), data.intro);
   applyProfileText(document.getElementById("profileContent"), data.content);
   applyProfileList(document.getElementById("profileHistory"), data.history);
   applyProfileList(document.getElementById("profileWorks"), data.works);
   applyProfileList(document.getElementById("profileSkills"), data.skills);
   applyProfileList(document.getElementById("profileHobbies"), data.hobbies);
+  applyProfileImage(document.getElementById("profileAvatar"), data.avatarImage);
+  applyProfileImage(document.getElementById("profileSlotImage"), data.slotImage);
 
+  const normalizedUefnLabel = data.uefnLabel === "UEFN（公開中記事）" ? "UEFN" : data.uefnLabel;
+  const normalizedVerseLabel = data.verseLabel === "Verse（公開中記事）" ? "Verse" : data.verseLabel;
   const uefnLabel = document.getElementById("uefnLabel");
   const verseLabel = document.getElementById("verseLabel");
-  if (uefnLabel && data.uefnLabel) uefnLabel.textContent = data.uefnLabel;
-  if (verseLabel && data.verseLabel) verseLabel.textContent = data.verseLabel;
+  if (uefnLabel && normalizedUefnLabel) uefnLabel.textContent = normalizedUefnLabel;
+  if (verseLabel && normalizedVerseLabel) verseLabel.textContent = normalizedVerseLabel;
 
   const cards = document.querySelectorAll("[data-sns-card]");
   cards.forEach((card, index) => {
-    const cfg = data.sns?.[index];
-    if (!cfg) return;
+    const cfg = data.sns?.[index] || {};
     const title = card.querySelector(".sns-title");
     if (title && cfg.title) title.textContent = cfg.title;
 
@@ -3490,8 +3550,7 @@ const applyProfileData = (data) => {
 };
 
 const initProfilePage = () => {
-  const data = getProfileData();
-  if (!data) return;
+  const data = getProfileData() || { sns: [] };
   applyProfileData(data);
 };
 
@@ -3499,6 +3558,14 @@ const initProfileAdmin = () => {
   if (!document.body?.classList.contains("profile-admin-page")) return;
 
   const inputs = {
+    name: document.getElementById("profileNameInput"),
+    heroBio: document.getElementById("profileHeroBioInput"),
+    tags: document.getElementById("profileTagsInput"),
+    creatorCode: document.getElementById("profileCreatorCodeInput"),
+    location: document.getElementById("profileLocationInput"),
+    focus: document.getElementById("profileFocusInput"),
+    avatarImage: document.getElementById("profileAvatarInput"),
+    slotImage: document.getElementById("profileSlotImageInput"),
     intro: document.getElementById("profileIntroInput"),
     history: document.getElementById("profileHistoryInput"),
     content: document.getElementById("profileContentInput"),
@@ -3516,6 +3583,14 @@ const initProfileAdmin = () => {
   };
 
   const collect = () => ({
+    name: inputs.name?.value || "",
+    heroBio: inputs.heroBio?.value || "",
+    tags: parseLines(inputs.tags?.value || ""),
+    creatorCode: inputs.creatorCode?.value || "",
+    location: inputs.location?.value || "",
+    focus: inputs.focus?.value || "",
+    avatarImage: inputs.avatarImage?.value || "",
+    slotImage: inputs.slotImage?.value || "",
     intro: inputs.intro?.value || "",
     history: parseLines(inputs.history?.value || ""),
     content: inputs.content?.value || "",
@@ -3534,11 +3609,21 @@ const initProfileAdmin = () => {
 
   const fill = (data) => {
     if (!data) return;
+    const normalizedUefnLabel = data.uefnLabel === "UEFN（公開中記事）" ? "UEFN" : data.uefnLabel;
+    const normalizedVerseLabel = data.verseLabel === "Verse（公開中記事）" ? "Verse" : data.verseLabel;
+    if (inputs.name) inputs.name.value = data.name || "TORANOBU_GAME";
+    if (inputs.heroBio) inputs.heroBio.value = data.heroBio || "UEFN / Verse の実体験をもとに、再現できる技術記事を販売しています。";
+    if (inputs.tags) inputs.tags.value = (data.tags || ["UEFN", "Verse", "技術記事", "簡単実装"]).join("\n");
+    if (inputs.creatorCode) inputs.creatorCode.value = data.creatorCode || "toranobu_game";
+    if (inputs.location) inputs.location.value = data.location || "Japan";
+    if (inputs.focus) inputs.focus.value = data.focus || "UEFN / Verse";
+    if (inputs.avatarImage) inputs.avatarImage.value = data.avatarImage || "../Downloads/TORANOBU_Icon_X.jpg";
+    if (inputs.slotImage) inputs.slotImage.value = data.slotImage || "Image/SpongeBob.jpg";
     if (inputs.intro) inputs.intro.value = data.intro || "";
     if (inputs.history) inputs.history.value = (data.history || []).join("\n");
     if (inputs.content) inputs.content.value = data.content || "";
-    if (inputs.uefnLabel) inputs.uefnLabel.value = data.uefnLabel || "";
-    if (inputs.verseLabel) inputs.verseLabel.value = data.verseLabel || "";
+    if (inputs.uefnLabel) inputs.uefnLabel.value = normalizedUefnLabel || "UEFN";
+    if (inputs.verseLabel) inputs.verseLabel.value = normalizedVerseLabel || "Verse";
     if (inputs.works) inputs.works.value = (data.works || []).join("\n");
     if (inputs.skills) inputs.skills.value = (data.skills || []).join("\n");
     if (inputs.hobbies) inputs.hobbies.value = (data.hobbies || []).join("\n");
@@ -3562,6 +3647,7 @@ const initProfileAdmin = () => {
     btn.addEventListener("click", () => {
       const data = collect();
       if (saveProfileData(data)) {
+        applyProfileData(data);
         alert("保存しました");
       }
     });
@@ -3616,11 +3702,24 @@ window.addEventListener("storage", (event) => {
   if (event.key === SHORTS_ARCHIVE_KEY) {
     renderShortArchiveIndex();
   }
+  if (event.key === STORAGE_KEY || event.key === UEFN_KEY || event.key === VERSE_KEY) {
+    updateHeroCounts();
+  }
   if (event.key === PROFILE_KEY) {
-    const data = getProfileData();
-    if (data) {
-      applyProfileData(data);
-    }
+    const data = getProfileData() || { sns: [] };
+    applyProfileData(data);
+  }
+});
+
+window.addEventListener("codex:profile-updated", () => {
+  const data = getProfileData() || { sns: [] };
+  applyProfileData(data);
+});
+
+window.addEventListener("codex:storage-updated", (event) => {
+  const key = event?.detail?.key;
+  if (key === STORAGE_KEY || key === UEFN_KEY || key === VERSE_KEY) {
+    updateHeroCounts();
   }
 });
 

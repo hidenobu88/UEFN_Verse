@@ -56,14 +56,69 @@ UEFNで島を制作しながら、技術を言語化して公開しています�
       </article>
 
       <article class="profile-admin-card">
+        <h2>ヒーロー情報</h2>
+        <label>
+          <span>表示名</span>
+          <input id="profileNameInput" type="text" value="TORANOBU_GAME" />
+        </label>
+        <label>
+          <span>サブ説明（改行OK）</span>
+          <textarea id="profileHeroBioInput" rows="3">UEFN / Verse の実体験をもとに、再現できる技術記事を販売しています。</textarea>
+        </label>
+        <label>
+          <span>タグ（1行1つ）</span>
+          <textarea id="profileTagsInput" rows="4">UEFN
+Verse
+技術記事
+簡単実装</textarea>
+        </label>
+        <label>
+          <span>Creator Code</span>
+          <input id="profileCreatorCodeInput" type="text" value="toranobu_game" />
+        </label>
+        <label>
+          <span>Location</span>
+          <input id="profileLocationInput" type="text" value="Japan" />
+        </label>
+        <label>
+          <span>Focus</span>
+          <input id="profileFocusInput" type="text" value="UEFN / Verse" />
+        </label>
+        <div class="profile-admin-actions">
+          <button class="cta profile-save" type="button">保存</button>
+          <button class="ghost profile-cancel" type="button">キャンセル</button>
+        </div>
+      </article>
+
+      <article class="profile-admin-card">
+        <h2>画像（ドラッグ&ドロップ）</h2>
+        <label>
+          <span>プロフィール画像</span>
+          <input id="profileAvatarInput" type="text" placeholder="画像URL（任意）" value="../Downloads/TORANOBU_Icon_X.jpg" />
+        </label>
+        <div class="thumb-drop" data-input="profileAvatarInput" data-accept="image/">ここに画像をドラッグ&ドロップ（プロフィール画像）</div>
+        <img id="profileAvatarInputPreview" class="thumb-preview" alt="プロフィール画像プレビュー" />
+        <label>
+          <span>空きカード画像</span>
+          <input id="profileSlotImageInput" type="text" placeholder="画像URL（任意）" value="Image/SpongeBob.jpg" />
+        </label>
+        <div class="thumb-drop" data-input="profileSlotImageInput" data-accept="image/">ここに画像をドラッグ&ドロップ（空きカード画像）</div>
+        <img id="profileSlotImageInputPreview" class="thumb-preview" alt="空きカード画像プレビュー" />
+        <div class="profile-admin-actions">
+          <button class="cta profile-save" type="button">保存</button>
+          <button class="ghost profile-cancel" type="button">キャンセル</button>
+        </div>
+      </article>
+
+      <article class="profile-admin-card">
         <h2>公開中記事ラベル</h2>
         <label>
           <span>タイトル（左）</span>
-          <input id="uefnLabelInput" type="text" value="UEFN（公開中記事）" />
+          <input id="uefnLabelInput" type="text" value="UEFN" />
         </label>
         <label>
           <span>タイトル（右）</span>
-          <input id="verseLabelInput" type="text" value="Verse（公開中記事）" />
+          <input id="verseLabelInput" type="text" value="Verse" />
         </label>
         <div class="profile-admin-actions">
           <button class="cta profile-save" type="button">保存</button>
@@ -100,9 +155,6 @@ Cute Galaxy〜キュートギャラクシー〜&lt;br&gt;島コード→【3326-
           <button class="cta profile-save" type="button">保存</button>
           <button class="ghost profile-cancel" type="button">キャンセル</button>
         </div>
-      </article>
-
-      <article class="profile-admin-card profile-admin-card-empty">
       </article>
 
       <article class="profile-admin-card">
