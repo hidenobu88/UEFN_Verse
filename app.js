@@ -779,10 +779,6 @@ const hasPurchased = (type, id) => {
 };
 
 const openPurchaseModal = (type, target, id) => {
-  if (!purchaseModal) return;
-  purchaseModal.dataset.type = type || "";
-  purchaseModal.dataset.target = target || "";
-  purchaseModal.dataset.id = id || "";
   let price = "";
   let title = "";
   if (type === "uefn") {
@@ -794,6 +790,29 @@ const openPurchaseModal = (type, target, id) => {
     price = item?.listPrice || "";
     title = item?.title || "";
   }
+  if (!purchaseModal) {
+    const value = Number(price);
+    const priceLabel =
+      price && Number.isFinite(value)
+        ? `¥${value.toLocaleString()}`
+        : price
+          ? `¥${price}`
+          : "未設定";
+    const info = [
+      "この内容を確認して次へ進みますか？",
+      title ? `タイトル: ${title}` : "",
+      `価格: ${priceLabel}`,
+    ]
+      .filter(Boolean)
+      .join("\n");
+    if (!window.confirm(info)) return;
+    const mockUrl = buildMockStripeUrl(type, id, target, price, title);
+    location.href = mockUrl;
+    return;
+  }
+  purchaseModal.dataset.type = type || "";
+  purchaseModal.dataset.target = target || "";
+  purchaseModal.dataset.id = id || "";
   purchaseModal.dataset.price = price || "";
   purchaseModal.dataset.title = title || "";
   purchaseModal.classList.remove("is-hidden");

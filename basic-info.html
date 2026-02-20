@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>基本情報 | UEFN &amp; Verse Studio</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      max-width: 100%;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    body.sns-page {
+      min-height: 100vh;
+      color: #eef4ff;
+      background:
+        radial-gradient(1000px 380px at 0% 0%, rgba(255, 82, 82, 0.24), transparent 62%),
+        radial-gradient(900px 380px at 100% 0%, rgba(78, 205, 255, 0.22), transparent 62%),
+        linear-gradient(140deg, #0b1320, #1a1230 52%, #2f1322);
+      font-family: "Avenir Next", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+    }
+
+    .sns-header {
+      position: relative;
+      z-index: 5;
+      background: rgba(10, 14, 24, 0.94);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .nav {
+      width: min(1200px, calc(100% - 24px));
+      margin: 0 auto;
+      display: grid;
+      gap: 8px;
+      padding: 12px 0;
+    }
+
+    .nav-brand {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      min-width: 0;
+    }
+
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .logo-image {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .logo-text {
+      font-size: 1.34rem;
+      letter-spacing: 0.06em;
+      font-weight: 800;
+      color: #f4f8ff;
+      white-space: nowrap;
+      line-height: 1;
+    }
+
+    .nav-toggle {
+      display: none;
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(11, 20, 33, 0.88);
+      color: #fff;
+      padding: 0;
+    }
+
+    .nav-toggle span {
+      display: block;
+      width: 18px;
+      height: 2px;
+      margin: 4px auto;
+      background: #f3f8ff;
+    }
+
+    .nav-links {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+      width: 100%;
+    }
+
+    .nav-group {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .nav-links a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 34px;
+      min-width: 156px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(15, 25, 38, 0.78);
+      color: #eaf2ff;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 700;
+      line-height: 1;
+      cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease, background-color 0.16s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      transform: translateY(-1px);
+      border-color: rgba(255, 255, 255, 0.72);
+      background: rgba(46, 78, 120, 0.82);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.28), 0 0 0 2px rgba(122, 190, 255, 0.2);
+      outline: none;
+    }
+
+    .nav-links a:active {
+      transform: translateY(0);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.24);
+    }
+
+    .sns-main {
+      width: min(1200px, calc(100% - 24px));
+      margin: 20px auto 36px;
+      display: grid;
+      gap: 16px;
+    }
+
+    .panel {
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 16px;
+      background: rgba(8, 15, 27, 0.82);
+      padding: 16px;
+      min-width: 0;
+      overflow: hidden;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 380px;
+      gap: 14px;
+      align-items: stretch;
+    }
+
+    .hero-panel-card {
+      position: relative;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background:
+        linear-gradient(122deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02)),
+        repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.04) 0 10px, rgba(255, 255, 255, 0.01) 10px 20px),
+        rgba(8, 15, 27, 0.86);
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    .hero-panel-card::before {
+      content: "";
+      position: absolute;
+      inset: -26% auto auto -18%;
+      width: 220px;
+      height: 220px;
+      border-radius: 24% 76% 62% 38% / 42% 25% 75% 58%;
+      background: linear-gradient(160deg, #ff3d7a, #ffa600);
+      opacity: 0.3;
+      filter: blur(12px);
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .hero-panel-card::after {
+      content: "";
+      position: absolute;
+      inset: auto -14% -28% auto;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0, 247, 255, 0.58) 0%, rgba(0, 247, 255, 0) 66%);
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .hero h1 {
+      margin: 6px 0 10px;
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      line-height: 1.1;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #ffffff;
+    }
+
+    .hero-kicker {
+      margin: 0;
+      font-size: 0.76rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #9ccfff;
+      font-weight: 800;
+    }
+
+    .hero-lead {
+      margin: 0;
+      font-size: 1.06rem;
+      line-height: 1.88;
+      color: #dceaff;
+    }
+
+    .hero-impact {
+      margin: 10px 0 0;
+      padding: 10px 12px;
+      border: 1px solid rgba(255, 195, 121, 0.42);
+      border-radius: 10px;
+      background: rgba(36, 20, 18, 0.45);
+      color: #ffe8bd;
+      font-size: 1rem;
+      line-height: 1.78;
+      font-weight: 700;
+    }
+
+    .hero-jump {
+      margin: 10px 0 0;
+      color: #cfe0ff;
+      font-size: 0.96rem;
+      line-height: 1.75;
+    }
+
+    .quick-nav {
+      border: 1.5px solid transparent;
+      border-radius: 14px;
+      background:
+        linear-gradient(145deg, rgba(10, 18, 32, 0.96), rgba(19, 12, 32, 0.96)) padding-box,
+        linear-gradient(145deg, #ff5fa2 0%, #ffb347 26%, #59d8ff 62%, #7a6bff 100%) border-box;
+      padding: 12px;
+      display: grid;
+      grid-template-rows: auto 1fr;
+      gap: 10px;
+      height: 100%;
+      min-height: 100%;
+    }
+
+    .quick-nav h2 {
+      margin: 0;
+      font-size: 1.5rem;
+      letter-spacing: 0.04em;
+      text-align: center;
+    }
+
+    .quick-links {
+      display: grid;
+      grid-template-rows: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      min-height: 0;
+    }
+
+    .quick-link {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      min-height: 0;
+      height: 100%;
+      padding: 0 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      background: linear-gradient(135deg, rgba(17, 52, 96, 0.88), rgba(10, 74, 88, 0.88));
+      color: #f2f7ff;
+      text-decoration: none;
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .quick-link::after {
+      content: "↓";
+      font-weight: 800;
+      opacity: 0.9;
+    }
+
+    .quick-link:hover,
+    .quick-link:focus-visible {
+      background: rgba(44, 112, 246, 0.34);
+      outline: none;
+    }
+
+    .topics {
+      display: grid;
+      gap: 14px;
+    }
+
+    .feature-gallery {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .feature-card {
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 12px;
+      overflow: hidden;
+      background: rgba(8, 16, 28, 0.84);
+    }
+
+    .feature-card img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .feature-graphic {
+      width: 100%;
+      height: auto;
+      display: block;
+      background: rgba(7, 14, 24, 0.92);
+    }
+
+    .feature-card p {
+      margin: 0;
+      padding: 8px 10px;
+      font-size: 0.84rem;
+      color: #dce8ff;
+      line-height: 1.5;
+      text-align: center;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(8, 14, 24, 0.9);
+    }
+
+    .topic {
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 16px;
+      background:
+        radial-gradient(800px 220px at -8% -20%, rgba(255, 116, 168, 0.16), transparent 65%),
+        radial-gradient(900px 240px at 108% 120%, rgba(90, 216, 255, 0.14), transparent 68%),
+        linear-gradient(145deg, rgba(10, 20, 34, 0.9), rgba(21, 12, 31, 0.92));
+      padding: 14px;
+      display: grid;
+      gap: 12px;
+      scroll-margin-top: 90px;
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.26);
+    }
+
+    .topic-head {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .topic-image {
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 12px;
+      overflow: hidden;
+      background: rgba(6, 12, 20, 0.9);
+    }
+
+    .topic-image img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .topic h3 {
+      margin: 0;
+      font-size: 1.5rem;
+      letter-spacing: 0.03em;
+      color: #ffffff;
+    }
+
+    .topic-sub {
+      margin: 8px 0 0;
+      color: #cde2ff;
+      font-size: 0.98rem;
+      line-height: 1.74;
+    }
+
+    .topic ul {
+      margin: 0;
+      padding-left: 20px;
+      color: #e7f0ff;
+      line-height: 1.84;
+      font-size: 1.02rem;
+    }
+
+    .topic li + li { margin-top: 8px; }
+
+    .roadmap {
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 16px;
+      background: rgba(8, 15, 27, 0.82);
+      padding: 16px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .roadmap h2 {
+      margin: 0;
+      font-size: 1.5rem;
+      letter-spacing: 0.04em;
+    }
+
+    .roadmap-lead {
+      margin: 0;
+      color: #cfe1ff;
+      font-size: 0.98rem;
+      line-height: 1.78;
+    }
+
+    .micro-steps {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .micro-step {
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 12px;
+      overflow: hidden;
+      background: rgba(10, 19, 33, 0.88);
+    }
+
+    .micro-step img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .micro-body {
+      padding: 10px;
+      display: grid;
+      gap: 6px;
+    }
+
+    .micro-body h4 {
+      margin: 0;
+      font-size: 1rem;
+      color: #ffe5aa;
+    }
+
+    .micro-body p {
+      margin: 0;
+      color: #d7e8ff;
+      font-size: 0.92rem;
+      line-height: 1.7;
+    }
+
+    .hanging-quote {
+      position: relative;
+      border: 1px solid rgba(255, 247, 196, 0.8);
+      border-radius: 16px;
+      background:
+        linear-gradient(180deg, #f8e1a9 0%, #f3d092 52%, #e8bc73 100%);
+      padding: 44px 24px 36px;
+      text-align: center;
+      box-shadow:
+        0 14px 28px rgba(119, 68, 18, 0.32),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+    }
+
+    .hanging-quote::before {
+      content: "";
+      position: absolute;
+      top: 10px;
+      left: 12px;
+      right: 12px;
+      height: 10px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #5b300f, #9a5c22, #5b300f);
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.22);
+    }
+
+    .hanging-quote::after {
+      content: "";
+      position: absolute;
+      bottom: 10px;
+      left: 12px;
+      right: 12px;
+      height: 10px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #5b300f, #9a5c22, #5b300f);
+      box-shadow: 0 -2px 4px rgba(0, 0, 0, 0.2);
+    }
+
+    .hanging-quote p {
+      margin: 0;
+      color: #4a1b00;
+      font-size: clamp(1.5rem, 3.7vw, 2.35rem);
+      line-height: 1.68;
+      letter-spacing: 0.09em;
+      font-weight: 700;
+      text-transform: uppercase;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
+
+    .hanging-quote .jp {
+      margin-top: 14px;
+      color: #5e2400;
+      font-size: clamp(1.22rem, 2.85vw, 1.7rem);
+      line-height: 1.7;
+      letter-spacing: 0.04em;
+      text-transform: none;
+      font-weight: 700;
+    }
+
+    @media (max-width: 980px) {
+      .hero { grid-template-columns: 1fr; }
+      .topic-head { grid-template-columns: 1fr; }
+      .micro-steps { grid-template-columns: 1fr 1fr; }
+      .feature-gallery { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 700px) {
+      .logo-image {
+        width: 48px;
+        height: 48px;
+      }
+
+      .logo-text {
+        font-size: 1.12rem;
+      }
+
+      .nav-toggle { display: inline-block; }
+
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .nav-links.open { display: flex; }
+
+      .nav-group {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .nav-links a {
+        width: min(420px, 100%);
+        justify-content: center;
+      }
+
+      .sns-main {
+        width: min(1200px, calc(100% - 16px));
+        margin-top: 14px;
+      }
+      .panel,
+      .topic,
+      .roadmap { border-radius: 12px; }
+      .micro-steps { grid-template-columns: 1fr; }
+      .feature-gallery { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body class="sns-page">
+  <header class="sns-header">
+    <nav class="nav nav-center">
+      <div class="nav-brand">
+        <div class="logo">
+          <img class="logo-image" src="../Downloads/TORANOBU_Icon_X.jpg" alt="UEFN &amp; Verse Studio ロゴ" />
+          <span class="logo-text">TORANOBU_GAME</span>
+        </div>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="navLinks">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+      <div id="navLinks" class="nav-links">
+        <div class="nav-group nav-group-top">
+          <a href="index.html">ホーム（TOP）</a>
+          <a href="profile.html">プロフィール</a>
+          <a href="temp-3.html">お知らせ</a>
+        </div>
+        <div class="nav-group nav-group-bottom">
+          <a href="new-infomation.html">最新情報</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="sns-main">
+    <section class="hero">
+      <article class="panel hero-panel-card">
+        <p class="hero-kicker">Fortnite / UEFN / Verse</p>
+        <h1>島制作スタートガイド</h1>
+        <p class="hero-lead">まずはフォートナイト（Fortnite）とUEFNをインストールしましょう！<br />そして全体像をつかみ、最初の1島を完成させることに集中しましょう。</p>
+        <p class="hero-impact">完成は才能ではなく、順番です。<br />小さく作る → 試す → 直す。<br />このサイクルを回した人から、確実に前へ進みます。</p>
+        <p class="hero-jump">右側の <strong>Quick Navigator</strong> をクリックすると、見たい項目へそのまま下にジャンプできます。</p>
+      </article>
+
+      <aside class="quick-nav">
+        <h2>Quick Navigator</h2>
+        <div class="quick-links">
+          <a class="quick-link" href="#basic-fortnite">フォートナイトとは？</a>
+          <a class="quick-link" href="#basic-uefn">UEFNとは？</a>
+          <a class="quick-link" href="#basic-verse">Verseとは？</a>
+        </div>
+      </aside>
+    </section>
+
+    <section class="topics">
+      <section class="feature-gallery">
+        <article class="feature-card">
+          <svg class="feature-graphic" viewBox="0 0 360 210" role="img" aria-label="コードエディタ風ビジュアル 1">
+            <rect x="10" y="10" width="340" height="190" rx="14" fill="#0c1a2b" stroke="#2cc6ff" stroke-opacity="0.7" />
+            <rect x="28" y="30" width="80" height="14" rx="7" fill="#ff5f8f" />
+            <rect x="28" y="56" width="190" height="8" rx="4" fill="#8cd8ff" />
+            <rect x="28" y="72" width="160" height="8" rx="4" fill="#6fb8ff" />
+            <rect x="28" y="88" width="210" height="8" rx="4" fill="#9ce7ff" />
+            <rect x="28" y="116" width="120" height="8" rx="4" fill="#ffd17c" />
+            <rect x="28" y="132" width="180" height="8" rx="4" fill="#8cd8ff" />
+            <rect x="28" y="148" width="144" height="8" rx="4" fill="#6fb8ff" />
+          </svg>
+          <p>Logic Layout</p>
+        </article>
+        <article class="feature-card">
+          <svg class="feature-graphic" viewBox="0 0 360 210" role="img" aria-label="ノード接続風ビジュアル 2">
+            <rect x="10" y="10" width="340" height="190" rx="14" fill="#10182a" stroke="#7ad6ff" stroke-opacity="0.65" />
+            <circle cx="74" cy="72" r="14" fill="#ff6f91" />
+            <circle cx="182" cy="58" r="14" fill="#61d8ff" />
+            <circle cx="290" cy="88" r="14" fill="#ffd07a" />
+            <circle cx="126" cy="142" r="14" fill="#61d8ff" />
+            <circle cx="236" cy="144" r="14" fill="#ff6f91" />
+            <path d="M88 72h80M196 60l80 24M90 80l28 52M140 142h82M190 66l36 66" stroke="#dff4ff" stroke-opacity="0.75" stroke-width="4" stroke-linecap="round" />
+          </svg>
+          <p>Node Flow</p>
+        </article>
+        <article class="feature-card">
+          <svg class="feature-graphic" viewBox="0 0 360 210" role="img" aria-label="デバッグ風ビジュアル 3">
+            <rect x="10" y="10" width="340" height="190" rx="14" fill="#0f1726" stroke="#a4dcff" stroke-opacity="0.6" />
+            <rect x="30" y="34" width="300" height="22" rx="8" fill="#1f2a3c" />
+            <rect x="40" y="40" width="44" height="10" rx="5" fill="#ff6f91" />
+            <rect x="96" y="40" width="44" height="10" rx="5" fill="#61d8ff" />
+            <rect x="152" y="40" width="44" height="10" rx="5" fill="#ffd07a" />
+            <rect x="30" y="74" width="110" height="108" rx="10" fill="#142338" />
+            <rect x="150" y="74" width="180" height="26" rx="8" fill="#17314d" />
+            <rect x="150" y="110" width="180" height="12" rx="6" fill="#8cd8ff" />
+            <rect x="150" y="130" width="150" height="12" rx="6" fill="#61d8ff" />
+            <rect x="150" y="150" width="120" height="12" rx="6" fill="#ffd07a" />
+          </svg>
+          <p>Debug View</p>
+        </article>
+        <article class="feature-card">
+          <svg class="feature-graphic" viewBox="0 0 360 210" role="img" aria-label="リリース管理風ビジュアル 4">
+            <rect x="10" y="10" width="340" height="190" rx="14" fill="#0d1828" stroke="#8fd5ff" stroke-opacity="0.65" />
+            <rect x="30" y="38" width="92" height="26" rx="10" fill="#ff6f91" />
+            <rect x="132" y="38" width="92" height="26" rx="10" fill="#61d8ff" />
+            <rect x="234" y="38" width="96" height="26" rx="10" fill="#ffd07a" />
+            <rect x="30" y="84" width="300" height="18" rx="9" fill="#1d3048" />
+            <rect x="30" y="112" width="260" height="18" rx="9" fill="#27486e" />
+            <rect x="30" y="140" width="220" height="18" rx="9" fill="#356397" />
+            <rect x="30" y="168" width="180" height="18" rx="9" fill="#3f76b5" />
+          </svg>
+          <p>Release Steps</p>
+        </article>
+      </section>
+
+      <article id="basic-fortnite" class="topic">
+        <div class="topic-head">
+          <figure class="topic-image"><img src="Image/Fortnite_Logo_A.jpg" alt="フォートナイトの説明イメージ" loading="lazy" /></figure>
+          <div>
+            <h3>フォートナイトとは？</h3>
+            <p class="topic-sub">遊ぶだけでなく、島を公開してプレイヤー体験を作れるプラットフォームです。</p>
+          </div>
+        </div>
+        <ul>
+          <li>フォートナイトは、遊ぶだけでなく「自分の島を作って公開できる」ゲームです。</li>
+          <li>作った島は実際にプレイしてもらえるので、反応を見ながら改善できます。</li>
+          <li>初心者は「短時間で遊べる1つの体験」を作ると、完成までたどり着きやすいです。</li>
+        </ul>
+      </article>
+
+      <article id="basic-uefn" class="topic">
+        <div class="topic-head">
+          <figure class="topic-image"><img src="Image/Fortnite_UEFN_Logo.jpg" alt="UEFNの説明イメージ" loading="lazy" /></figure>
+          <div>
+            <h3>UEFNとは？</h3>
+            <p class="topic-sub">地形・建物・導線・演出を具体的に組み立てる、島制作の中心ツールです。</p>
+          </div>
+        </div>
+        <ul>
+          <li>UEFNは、地形・建物・アイテムを配置して島を作るための公式制作ツールです。</li>
+          <li>最初は複雑なことをせず、配置と見た目の調整だけでも十分学習になります。</li>
+          <li>「1エリアを作る→テストする→直す」を繰り返すと、自然に操作に慣れていけます。</li>
+        </ul>
+      </article>
+
+      <article id="basic-verse" class="topic">
+        <div class="topic-head">
+          <figure class="topic-image"><img src="Image/Verse_Logo.jpg" alt="Verseの説明イメージ" loading="lazy" /></figure>
+          <div>
+            <h3>Verseとは？</h3>
+            <p class="topic-sub">島に条件分岐やイベントを追加し、遊びを仕組み化するための言語です。</p>
+          </div>
+        </div>
+        <ul>
+          <li>Verseは、島の仕組みやルールを作るためのプログラミング言語です。</li>
+          <li>たとえば「ボタンで扉を開く」「条件を満たしたらクリア」などを実装できます。</li>
+          <li>最初は短い処理を1つずつ書いて確認すると、エラーで止まりにくく進めやすいです。</li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="roadmap">
+      <h2>公開前の最終チェック</h2>
+      <p class="roadmap-lead">この3項目は「プレイヤーが迷わないか」「遊んでいて気持ちいいか」「クリア時に満足できるか」を確認するためのチェックです。公開前にここだけ見直せば、島の完成度を安定して上げられます。</p>
+      <div class="micro-steps">
+        <article class="micro-step">
+          <img src="Image/Fort_9.jpg" alt="小ステップ画像 1" loading="lazy" />
+          <div class="micro-body">
+            <h4>1. 導線チェック</h4>
+            <p>スタートからゴールまで、初見でも迷わず進める配置になっているかを確認します。</p>
+          </div>
+        </article>
+        <article class="micro-step">
+          <img src="Image/Fort_10.jpg" alt="小ステップ画像 2" loading="lazy" />
+          <div class="micro-body">
+            <h4>2. テンポチェック</h4>
+            <p>待ち時間や移動の間延びを減らし、リズムよく遊び続けられるかを確認します。</p>
+          </div>
+        </article>
+        <article class="micro-step">
+          <img src="Image/Fort_14.jpg" alt="小ステップ画像 3" loading="lazy" />
+          <div class="micro-body">
+            <h4>3. 達成感チェック</h4>
+            <p>クリア時に「やり切った」と感じられる演出やごほうびがあるかを確認します。</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="hanging-quote" aria-label="格言">
+      <p>Small Wins Build Big Islands.</p>
+      <p class="jp">小さな積み重ねが、大きな島をつくる。</p>
+    </section>
+  </main>
+
+  <script>
+    (() => {
+      const toggle = document.querySelector('.nav-toggle');
+      const links = document.getElementById('navLinks');
+      if (!toggle || !links) return;
+      toggle.addEventListener('click', () => {
+        const expanded = toggle.getAttribute('aria-expanded') === 'true';
+        toggle.setAttribute('aria-expanded', String(!expanded));
+        links.classList.toggle('open');
+      });
+    })();
+  </script>
+</body>
+</html>

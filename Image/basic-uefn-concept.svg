@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-label="UEFNのコンセプトビジュアル">
+  <defs>
+    <linearGradient id="bg2" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0%" stop-color="#0b1728"/>
+      <stop offset="50%" stop-color="#1a2b45"/>
+      <stop offset="100%" stop-color="#1b1636"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg2)"/>
+
+  <rect x="80" y="70" width="1040" height="540" rx="28" fill="#0d1829" stroke="#7fd6ff" stroke-opacity="0.55"/>
+  <rect x="110" y="110" width="210" height="470" rx="18" fill="#142239"/>
+  <rect x="340" y="110" width="540" height="470" rx="18" fill="#101d32" stroke="#6bcaff" stroke-opacity="0.35"/>
+  <rect x="900" y="110" width="190" height="470" rx="18" fill="#1c1636"/>
+
+  <path d="M360 150h500M360 210h500M360 270h500M360 330h500M360 390h500M360 450h500M360 510h500" stroke="#6ecfff" stroke-opacity="0.2"/>
+  <path d="M400 130v430M460 130v430M520 130v430M580 130v430M640 130v430M700 130v430M760 130v430M820 130v430" stroke="#6ecfff" stroke-opacity="0.2"/>
+
+  <rect x="470" y="260" width="180" height="120" rx="14" fill="#2f8fff" fill-opacity="0.45" stroke="#9edfff"/>
+  <circle cx="560" cy="320" r="34" fill="#ffd27d" fill-opacity="0.9"/>
+
+  <text x="120" y="150" fill="#dff4ff" font-size="28" font-family="'Avenir Next', 'Yu Gothic', sans-serif" font-weight="700">Scene</text>
+  <text x="925" y="150" fill="#f3e8ff" font-size="28" font-family="'Avenir Next', 'Yu Gothic', sans-serif" font-weight="700">Details</text>
+  <text x="120" y="640" fill="#eef8ff" font-size="50" font-family="'Avenir Next', 'Yu Gothic', sans-serif" font-weight="800">UEFN: Build the island in editor</text>
+</svg>

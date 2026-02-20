@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-label="フォートナイトのコンセプトビジュアル">
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0%" stop-color="#102038"/>
+      <stop offset="55%" stop-color="#1a2f56"/>
+      <stop offset="100%" stop-color="#2e1a42"/>
+    </linearGradient>
+    <radialGradient id="flare" cx="50%" cy="30%" r="55%">
+      <stop offset="0%" stop-color="#6df2ff" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#6df2ff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <rect width="1200" height="675" fill="url(#flare)"/>
+
+  <rect x="90" y="120" width="1020" height="430" rx="36" fill="#0e1a2c" fill-opacity="0.7" stroke="#86d7ff" stroke-opacity="0.55"/>
+  <path d="M140 470 L330 330 L520 430 L710 280 L900 380 L1060 260" fill="none" stroke="#8ce3ff" stroke-width="12" stroke-linecap="round"/>
+  <circle cx="330" cy="330" r="16" fill="#ffd37b"/>
+  <circle cx="520" cy="430" r="16" fill="#ff7aa8"/>
+  <circle cx="710" cy="280" r="16" fill="#7ff0ff"/>
+  <circle cx="900" cy="380" r="16" fill="#ffd37b"/>
+
+  <rect x="160" y="180" width="250" height="120" rx="20" fill="#132945" stroke="#5fcfff" stroke-opacity="0.7"/>
+  <text x="185" y="238" fill="#dff6ff" font-size="38" font-family="'Avenir Next', 'Yu Gothic', sans-serif" font-weight="700">PLAY</text>
+
+  <rect x="790" y="170" width="250" height="120" rx="20" fill="#2a1739" stroke="#ff8cc2" stroke-opacity="0.7"/>
+  <text x="816" y="238" fill="#ffe4f2" font-size="38" font-family="'Avenir Next', 'Yu Gothic', sans-serif" font-weight="700">CREATE</text>
+
+  <text x="120" y="600" fill="#eef8ff" font-size="52" font-family="'Avenir Next', 'Yu Gothic', sans-serif" font-weight="800">Fortnite: Play + Create + Publish</text>
+</svg>
