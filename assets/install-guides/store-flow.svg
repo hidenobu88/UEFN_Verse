@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" role="img" aria-label="ストア操作の流れ">
+  <defs>
+    <linearGradient id="bg2" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#20143f"/>
+      <stop offset="1" stop-color="#0f172a"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="700" fill="url(#bg2)" rx="28"/>
+  <text x="70" y="110" fill="#c4b5fd" font-family="Arial, sans-serif" font-size="54" font-weight="700">STEP 2: ストアでインストール</text>
+  <g>
+    <rect x="90" y="180" width="220" height="140" rx="20" fill="#312e81"/>
+    <text x="130" y="260" fill="#fff" font-family="Arial, sans-serif" font-size="38">検索</text>
+    <rect x="360" y="180" width="220" height="140" rx="20" fill="#3730a3"/>
+    <text x="400" y="260" fill="#fff" font-family="Arial, sans-serif" font-size="38">選択</text>
+    <rect x="630" y="180" width="220" height="140" rx="20" fill="#4338ca"/>
+    <text x="670" y="260" fill="#fff" font-family="Arial, sans-serif" font-size="38">入手</text>
+    <rect x="900" y="180" width="220" height="140" rx="20" fill="#4f46e5"/>
+    <text x="938" y="260" fill="#fff" font-family="Arial, sans-serif" font-size="38">起動</text>
+    <path d="M320 250h30m240 0h30m240 0h30" stroke="#a5b4fc" stroke-width="8" stroke-linecap="round"/>
+  </g>
+  <g fill="#e2e8f0" font-family="Arial, sans-serif" font-size="32">
+    <text x="90" y="430">・Fortnite を正しい表記で検索</text>
+    <text x="90" y="490">・開発元が Epic Games か確認</text>
+    <text x="90" y="550">・「無料」「入手」「GET」を押して開始</text>
+  </g>
+</svg>

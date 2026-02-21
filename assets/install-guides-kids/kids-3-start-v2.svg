@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" role="img" aria-label="起動してチェック">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2a1f72"/>
+      <stop offset="1" stop-color="#1c1a4f"/>
+    </linearGradient>
+    <linearGradient id="badge" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8b5cf6"/>
+      <stop offset="1" stop-color="#6366f1"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="700" rx="26" fill="url(#bg)"/>
+
+  <text x="600" y="100" text-anchor="middle" fill="#d8b4fe" font-family="Arial, sans-serif" font-size="56" font-weight="700">3. 起動してチェック</text>
+
+  <g fill="#ede9fe" font-family="Arial, sans-serif" font-size="36" text-anchor="middle">
+    <text x="600" y="220">・ログインできた</text>
+    <text x="600" y="300">・更新が終わった</text>
+    <text x="600" y="380">・ホーム画面まで進めた</text>
+    <text x="600" y="460">・ここまでできたら完了！</text>
+  </g>
+
+  <g transform="translate(0,0)">
+    <rect x="470" y="505" width="260" height="140" rx="22" fill="#15133d" stroke="#c4b5fd" stroke-width="4"/>
+    <rect x="480" y="515" width="240" height="120" rx="16" fill="url(#badge)" opacity="0.35"/>
+    <text x="600" y="575" text-anchor="middle" dominant-baseline="middle" fill="#ffffff" font-family="Arial Black, Arial, sans-serif" font-size="72" letter-spacing="3">OK</text>
+  </g>
+</svg>

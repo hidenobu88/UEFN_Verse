@@ -2657,6 +2657,14 @@ purchaseConfirm?.addEventListener("click", () => {
 });
 
 purchaseCancel?.addEventListener("click", () => closePurchaseModal());
+purchaseModal?.addEventListener("click", (event) => {
+  if (event.target === purchaseModal) closePurchaseModal();
+});
+document.addEventListener("keydown", (event) => {
+  if (event.key !== "Escape") return;
+  if (!purchaseModal || purchaseModal.classList.contains("is-hidden")) return;
+  closePurchaseModal();
+});
 
 postListSave?.addEventListener("click", () => {
   if (!isAdmin() || !editorFieldsReady()) return;

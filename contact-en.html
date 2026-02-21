@@ -6,48 +6,247 @@
   <title>Contact | UEFN & Verse Studio</title>
   <link rel="stylesheet" href="styles.css" />
   <style>
-    .contact-page .legal-main { max-width: 980px; }
-    .contact-note-strong { margin: 0; line-height: 1.85; }
-    .contact-note-small { margin: 10px 0 0; font-size: 0.85rem; opacity: 0.88; line-height: 1.7; }
-    .contact-form-grid { display: grid; gap: 12px; margin-top: 14px; }
-    .contact-form-grid label { display: grid; gap: 6px; font-size: 0.92rem; color: #d5e6ff; text-align: left; }
-    .contact-form-grid input,
-    .contact-form-grid textarea {
-      width: 100%;
-      min-height: 42px;
-      border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      background: rgba(8, 14, 24, 0.74);
-      color: #f4f8ff;
-      padding: 10px 12px;
-      font: inherit;
+    *, *::before, *::after {
       box-sizing: border-box;
     }
-    .contact-form-grid textarea { min-height: 120px; resize: vertical; }
-    .contact-form-grid input:focus,
-    .contact-form-grid textarea:focus {
-      outline: none;
-      border-color: #66c4ff;
-      box-shadow: 0 0 0 3px rgba(102, 196, 255, 0.2);
+
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
     }
-    .contact-actions { display: flex; gap: 10px; justify-content: flex-start; flex-wrap: wrap; margin-top: 2px; }
-    .contact-actions button {
-      min-height: 42px;
-      padding: 0 18px;
-      border-radius: 999px;
-      border: 1px solid transparent;
+
+    .contact-page {
+      background: #ffffff !important;
+      color: #1b2430 !important;
+    }
+
+    .contact-page .legal-main {
+      position: relative;
+      z-index: 2;
+      max-width: 1240px;
+      width: min(1240px, calc(100% - 24px));
+      --contact-block-width: 1100px;
+      min-width: 0;
+    }
+    .contact-page .legal-hero,
+    .contact-page .legal-card,
+    .contact-page .legal-toplink { text-align: center; }
+
+    .contact-page .legal-hero h1 { font-size: clamp(2rem, 4vw, 2.8rem); }
+
+    .contact-page::before,
+    .contact-page::after {
+      display: none !important;
+    }
+
+    .contact-page .legal-card {
+      position: relative;
+      z-index: 3;
+    }
+
+    .contact-notice {
+      background-color: #1a0f14 !important;
+      color: #ffffff !important;
+      margin: 8px auto 0;
+      width: min(var(--contact-block-width), 100%);
+      padding: 18px 16px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 110, 110, 0.72);
+      background: linear-gradient(145deg, rgba(78, 13, 23, 0.64), rgba(34, 10, 16, 0.72));
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.28), 0 0 0 1px rgba(255, 255, 255, 0.06) inset;
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .contact-notice h2 {
+      margin: 0 0 10px;
+      font-size: clamp(1.25rem, 2.3vw, 1.6rem);
+      color: #ff6f6f;
+      letter-spacing: 0.03em;
+    }
+
+    .contact-notice p {
+      margin: 0;
+      line-height: 1.9;
+      color: #ffe7e7;
+      font-size: 1rem;
+    }
+
+    .contact-notice .warn {
+      display: block;
+      margin-top: 8px;
+      color: #ff9b9b;
       font-weight: 700;
-      letter-spacing: 0.04em;
-      cursor: pointer;
+      font-size: 0.98rem;
     }
-    .contact-actions .send { background: linear-gradient(135deg, #6ad0ff, #ffd27d); color: #0b1526; }
-    .contact-actions .clear {
-      background: #2c3f62;
+
+    .contact-form {
+      background-color: #ffffff !important;
+      color: #1b2430 !important;
+      margin: 12px auto 0;
+      width: min(var(--contact-block-width), 100%);
+      display: grid;
+      gap: 22px;
+      text-align: left;
+      border: 1px solid rgba(28, 41, 61, 0.16);
+      border-radius: 14px;
+      box-shadow: 0 8px 20px rgba(20, 30, 46, 0.08);
+      padding: 18px 16px;
+      min-width: 0;
+    }
+
+    .contact-form form {
+      width: 100%;
+      min-width: 0;
+    }
+
+    .contact-form h2 {
+      text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+      margin: 0;
+      text-align: center;
+      font-size: clamp(1.5rem, 2.4vw, 1.95rem);
+      color: #1b2430 !important;
+      letter-spacing: 0.03em;
+      opacity: 1 !important;
+    }
+
+    .field {
+      display: grid;
+      gap: 10px;
+    }
+
+    .field-label {
+      display: block !important;
+      color: #1f2a3a !important;
+      font-size: 1.12rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      text-shadow: none;
+      opacity: 1 !important;
+    }
+
+    .field-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 10px;
+      align-items: start;
+      min-width: 0;
+    }
+
+    .field input,
+    .field textarea {
+      background-color: #ffffff !important;
+      border-color: rgba(40, 58, 84, 0.34) !important;
+      width: 100%;
+      min-height: 50px;
+      border-radius: 12px;
+      border: 1px solid rgba(145, 187, 255, 0.42);
+      background: #ffffff;
+      color: #1b2430 !important;
+      padding: 12px 14px;
+      font: inherit;
+      font-size: 1.03rem;
+      font-weight: 600;
+      box-sizing: border-box;
+      opacity: 1 !important;
+      min-width: 0;
+    }
+
+    .field textarea {
+      min-height: 170px;
+      resize: vertical;
+      line-height: 1.75;
+    }
+
+    .field input::placeholder,
+    .field textarea::placeholder {
+      color: rgba(27, 36, 48, 0.18);
+      font-weight: 400;
+      opacity: 1 !important;
+    }
+
+    .field input,
+    .field textarea {
+      -webkit-text-fill-color: #1b2430 !important;
+      caret-color: #1b2430 !important;
+    }
+
+    .field input:-webkit-autofill,
+    .field input:-webkit-autofill:hover,
+    .field input:-webkit-autofill:focus,
+    .field textarea:-webkit-autofill,
+    .field textarea:-webkit-autofill:hover,
+    .field textarea:-webkit-autofill:focus {
+      -webkit-text-fill-color: #1b2430 !important;
+      box-shadow: 0 0 0 1000px #ffffff inset !important;
+      transition: background-color 99999s ease-out 0s;
+    }
+
+    .field input:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: #7fd0ff;
+      box-shadow: 0 0 0 3px rgba(127, 208, 255, 0.22);
+    }
+
+    .field-error {
+      margin: 0;
+      min-height: 1.3em;
+      color: #ff6565;
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+
+    .field-clear {
+      min-height: 50px;
+      padding: 0 18px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      background: linear-gradient(135deg, #3d4f77, #2a3b5f);
       color: #ffffff;
-      border-color: #7da4e0;
-      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12) inset;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      align-self: start;
     }
-    .contact-status { margin: 0; min-height: 1.4em; font-size: 0.88rem; color: #d7e9ff; text-align: left; }
+
+    .send-row {
+      margin-top: -4px;
+      display: grid;
+      justify-items: center;
+    }
+
+    .send-btn {
+      min-height: 58px;
+      width: min(520px, 100%);
+      border-radius: 999px;
+      border: 1px solid rgba(255, 161, 161, 0.46);
+      background: linear-gradient(135deg, #c63f56, #ff6b57);
+      color: #fff;
+      font-weight: 900;
+      font-size: 1.08rem;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      box-shadow: 0 16px 30px rgba(196, 63, 86, 0.32);
+    }
+
+    .send-btn:hover,
+    .send-btn:focus-visible {
+      filter: brightness(1.05);
+      transform: translateY(-1px);
+      outline: none;
+    }
+
+    @media (max-width: 680px) {
+      .field-row {
+        grid-template-columns: 1fr;
+      }
+
+      .field-clear,
+      .send-btn {
+        width: 100%;
+      }
+    }
   </style>
 </head>
 <body class="legal-page contact-page">
@@ -65,8 +264,8 @@
           <a href="temp-3.html">News</a>
         </div>
         <div class="nav-group nav-group-bottom">
-          <a href="basic-info.html">基本情報</a>
-          <a href="new-infomation.html">Latest Info</a>
+          <a href="basic-info.html">Basic Info</a>
+          <a href="temp-5.html">Latest Info</a>
         </div>
       </div>
     </nav>
@@ -76,78 +275,154 @@
     <section class="legal-hero">
       <p class="legal-kicker">Contact</p>
       <h1>Contact</h1>
-      <p class="legal-lead">Please use this form only if contacting us is truly necessary as a final step.</p>
-      <p class="legal-meta">We generally do not accept direct requests or consultations.</p>
-    </section>
-    <div class="legal-toplink"><a href="index.html">Home (TOP)</a></div>
-
-    <section class="legal-card">
-      <h2>Before You Contact Us</h2>
-      <p class="contact-note-strong">This service is primarily not intended for individual requests or consultations. Please use this form only when contact is truly necessary.</p>
-      <p class="contact-note-small">For nuisance behavior, malicious messages, or abusive language, appropriate measures may be taken when necessary.</p>
     </section>
 
-    <section id="contact-en-form" class="legal-card">
+    <section class="legal-card contact-notice">
+      <h2>[Notice Before Use]</h2>
+      <p>We generally do not accept requests or consultations. Please use this form only when it is absolutely necessary to contact us.</p>
+      <span class="warn">* For malicious messages or abusive language, we may take action including legal measures when necessary.</span>
+      <span class="warn">* Please note that we cannot guarantee a reply to every message.</span>
+    </section>
+
+    <section class="legal-card contact-form">
       <h2>English Form</h2>
-      <form id="contactFormEn" class="contact-form-grid" novalidate>
-        <label>Phone Number (Required)
-          <input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+1 234 567 8901" required />
-        </label>
-        <label>Email Address (Required)
-          <input name="email" type="email" autocomplete="email" placeholder="example@email.com" required />
-        </label>
-        <label>Message (Required)
-          <textarea name="message" placeholder="Please write your message briefly." required></textarea>
-        </label>
-        <p class="contact-status" id="statusEn"></p>
-        <div class="contact-actions">
-          <button class="send" type="submit">Send</button>
-          <button class="clear" type="reset">Clear</button>
+      <form id="contactFormEn" novalidate>
+        <div class="field">
+          <label class="field-label" for="enPhone">Phone Number (Required)</label>
+          <div class="field-row">
+            <input id="enPhone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="09012345678" required />
+            <button class="field-clear" type="button" data-clear="enPhone">Clear</button>
+          </div>
+          <p class="field-error" id="enPhoneError"></p>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="enEmail">Email Address (Required)</label>
+          <div class="field-row">
+            <input id="enEmail" name="email" type="email" autocomplete="email" placeholder="example@gmail.com" required />
+            <button class="field-clear" type="button" data-clear="enEmail">Clear</button>
+          </div>
+          <p class="field-error" id="enEmailError"></p>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="enMessage">Message (Required)</label>
+          <div class="field-row">
+            <textarea id="enMessage" name="message" placeholder="Please enter your message." required></textarea>
+            <button class="field-clear" type="button" data-clear="enMessage">Clear</button>
+          </div>
+          <p class="field-error" id="enMessageError"></p>
+        </div>
+
+        <div class="send-row">
+          <button class="send-btn" type="submit">Send</button>
         </div>
       </form>
     </section>
-
-    <div class="legal-toplink is-bottom"><a href="index.html">Home (TOP)</a></div>
   </main>
+
   <script>
-    (function () {
+    (() => {
       const form = document.getElementById("contactFormEn");
-      const status = document.getElementById("statusEn");
-      if (!form || !status) return;
-      form.addEventListener("submit", async function (event) {
+      if (!form) return;
+
+      const phone = document.getElementById("enPhone");
+      const email = document.getElementById("enEmail");
+      const message = document.getElementById("enMessage");
+
+      const phoneError = document.getElementById("enPhoneError");
+      const emailError = document.getElementById("enEmailError");
+      const messageError = document.getElementById("enMessageError");
+
+      const allowedEmailDomains = [
+        "gmail.com", "yahoo.co.jp", "yahoo.com", "icloud.com", "outlook.com", "hotmail.com", "live.com",
+        "me.com", "aol.com", "proton.me", "protonmail.com", "docomo.ne.jp", "softbank.ne.jp", "ezweb.ne.jp"
+      ];
+
+      const normalizePhone = (value) => value.replace(/[^0-9]/g, "");
+      const isValidPhone = (value) => /^0[789]0\d{8}$/.test(normalizePhone(value));
+      const isValidEmail = (value) => {
+        const v = (value || "").trim();
+        const m = v.match(/^([^\s@]+)@([^\s@]+)$/);
+        if (!m) return false;
+        return allowedEmailDomains.includes(m[2].toLowerCase());
+      };
+      const isValidMessage = (value) => (value || "").trim().length > 0;
+
+      const validatePhone = () => {
+        if (isValidPhone(phone.value)) {
+          phoneError.textContent = "";
+          return true;
+        }
+        phoneError.textContent = "Please enter a valid mobile number (11 digits starting with 090/080/070).";
+        return false;
+      };
+
+      const validateEmail = () => {
+        if (isValidEmail(email.value)) {
+          emailError.textContent = "";
+          return true;
+        }
+        emailError.textContent = "Please enter a valid email domain (ex: gmail.com / yahoo.com / outlook.com).";
+        return false;
+      };
+
+      const validateMessage = () => {
+        if (isValidMessage(message.value)) {
+          messageError.textContent = "";
+          return true;
+        }
+        messageError.textContent = "Please enter your message.";
+        return false;
+      };
+
+      phone.addEventListener("input", () => {
+        phone.value = normalizePhone(phone.value).slice(0, 11);
+        validatePhone();
+      });
+      email.addEventListener("input", validateEmail);
+      message.addEventListener("input", validateMessage);
+
+      document.querySelectorAll("[data-clear]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.getAttribute("data-clear");
+          const target = document.getElementById(id);
+          if (!target) return;
+          target.value = "";
+          target.focus();
+          if (id === "enPhone") phoneError.textContent = "";
+          if (id === "enEmail") emailError.textContent = "";
+          if (id === "enMessage") messageError.textContent = "";
+        });
+      });
+
+      form.addEventListener("submit", (event) => {
         event.preventDefault();
-        if (!form.checkValidity()) {
-          status.textContent = "Please complete all required fields before sending.";
-          form.reportValidity();
+
+        const okPhone = validatePhone();
+        const okEmail = validateEmail();
+        const okMessage = validateMessage();
+        if (!(okPhone && okEmail && okMessage)) {
+          window.alert("There are errors in your input. Please check the red messages.");
           return;
         }
+
         if (!window.confirm("Send this message?")) return;
-        const payload = {
-          language: "en",
-          phone: form.elements.phone.value,
-          email: form.elements.email.value,
-          message: form.elements.message.value
-        };
-        try {
-          const res = await fetch("/api/contact", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(payload)
-          });
-          const data = await res.json();
-          if (!res.ok || !data.ok) {
-            throw new Error(data.error || "Failed to send.");
-          }
-          status.textContent = "Sent successfully.";
-          window.alert("Sent successfully.");
-          form.reset();
-        } catch (err) {
-          status.textContent = err.message || "Failed to send.";
-          window.alert(status.textContent);
-        }
-      });
-      form.addEventListener("reset", function () {
-        status.textContent = "";
+
+        const to = "kaneki.toranobu@gmail.com";
+        const subject = "[Contact] UEFN & Verse Studio";
+        const body = [
+          "I am sending the following inquiry:",
+          "",
+          `Phone: ${phone.value}`,
+          `Email: ${email.value}`,
+          "",
+          "Message:",
+          message.value
+        ].join("\n");
+
+        window.location.href = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        window.alert("Sent successfully.");
       });
     })();
   </script>

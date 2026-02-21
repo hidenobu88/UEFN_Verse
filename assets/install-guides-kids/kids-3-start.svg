@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" role="img" aria-label="起動チェック">
+  <style>
+    .ok-center {
+      text-anchor: middle;
+      dominant-baseline: middle;
+    }
+  </style>
+  <rect width="1200" height="700" fill="#312e81" rx="26"/>
+  <text x="600" y="104" fill="#c4b5fd" font-size="56" font-family="Arial, sans-serif" font-weight="700" text-anchor="middle">3. 起動してチェック</text>
+
+  <g fill="#ede9fe" font-size="36" font-family="Arial, sans-serif" text-anchor="middle">
+    <text x="600" y="220">・ログインできた</text>
+    <text x="600" y="300">・更新が終わった</text>
+    <text x="600" y="380">・ホーム画面まで進めた</text>
+    <text x="600" y="460">・ここまでできたら完了！</text>
+  </g>
+
+  <rect x="500" y="515" width="200" height="120" rx="20" fill="#1e1b4b" stroke="#a78bfa" stroke-width="4"/>
+  <text x="600" y="575" class="ok-center" fill="#fff" font-size="64" font-family="Arial" font-weight="700" letter-spacing="2">OK</text>
+</svg>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" role="img" aria-label="Step 3 Start Point">
+  <defs>
+    <linearGradient id="bg3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#132642"/>
+      <stop offset="1" stop-color="#244a78"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="700" fill="url(#bg3)"/>
+  <rect x="70" y="70" width="1060" height="560" rx="28" fill="#10233a" stroke="#92e3ff" stroke-width="6"/>
+  <text x="110" y="140" fill="#cbf3ff" font-size="48" font-family="Arial" font-weight="700">STEP 3 / BUILD START POINT</text>
+  <rect x="130" y="210" width="940" height="320" rx="22" fill="#1b3556"/>
+  <circle cx="260" cy="370" r="90" fill="#89d8ff"/>
+  <rect x="248" y="290" width="24" height="160" fill="#f2f8ff"/>
+  <polygon points="272,300 380,336 272,372" fill="#ff7e6d"/>
+  <path d="M420 370 C520 290, 680 290, 780 370" fill="none" stroke="#a6e4ff" stroke-width="16" stroke-linecap="round"/>
+  <circle cx="860" cy="370" r="60" fill="#ffd38d"/>
+  <text x="810" y="382" fill="#2f4057" font-size="36" font-family="Arial" font-weight="700">GOAL</text>
+</svg>

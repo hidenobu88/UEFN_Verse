@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" role="img" aria-label="Step 2 Template Island">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#14273c"/>
+      <stop offset="1" stop-color="#355a78"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="700" fill="url(#bg2)"/>
+  <rect x="70" y="70" width="1060" height="560" rx="28" fill="#102235" stroke="#8fe0ff" stroke-width="6"/>
+  <text x="110" y="140" fill="#c8f1ff" font-size="48" font-family="Arial" font-weight="700">STEP 2 / PICK TEMPLATE ISLAND</text>
+  <g transform="translate(120,200)">
+    <rect width="300" height="320" rx="20" fill="#264f79"/>
+    <rect x="24" y="24" width="252" height="160" rx="14" fill="#7fcfff"/>
+    <rect x="24" y="204" width="170" height="22" rx="10" fill="#d7f2ff"/>
+    <rect x="24" y="240" width="210" height="22" rx="10" fill="#acdfff"/>
+  </g>
+  <g transform="translate(450,200)">
+    <rect width="300" height="320" rx="20" fill="#2d5a85"/>
+    <rect x="24" y="24" width="252" height="160" rx="14" fill="#8ed8b4"/>
+    <rect x="24" y="204" width="170" height="22" rx="10" fill="#d7f2ff"/>
+    <rect x="24" y="240" width="210" height="22" rx="10" fill="#acdfff"/>
+  </g>
+  <g transform="translate(780,200)">
+    <rect width="300" height="320" rx="20" fill="#3a6a97" stroke="#ffe28d" stroke-width="8"/>
+    <rect x="24" y="24" width="252" height="160" rx="14" fill="#ffd79e"/>
+    <rect x="24" y="204" width="170" height="22" rx="10" fill="#fff0c8"/>
+    <rect x="24" y="240" width="210" height="22" rx="10" fill="#ffe3a7"/>
+  </g>
+</svg>

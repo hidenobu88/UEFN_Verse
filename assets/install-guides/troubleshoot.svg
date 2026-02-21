@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" role="img" aria-label="トラブル時の確認">
+  <defs>
+    <linearGradient id="bg4" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#3f1212"/>
+      <stop offset="1" stop-color="#1f2937"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="700" fill="url(#bg4)" rx="28"/>
+  <text x="70" y="110" fill="#fda4af" font-family="Arial, sans-serif" font-size="54" font-weight="700">うまくいかないとき</text>
+  <g fill="#fee2e2" font-family="Arial, sans-serif" font-size="31">
+    <text x="90" y="210">1) ストア側の検索で見つからない → 地域・年齢設定を確認</text>
+    <text x="90" y="280">2) ダウンロード停止 → 空き容量・再起動・回線切替を実施</text>
+    <text x="90" y="350">3) 起動失敗 → アップデート完了まで待機して再実行</text>
+    <text x="90" y="420">4) アカウント問題 → Epic連携状態を公式サポートで確認</text>
+    <text x="90" y="490">5) 最終手段 → 機種別サポート窓口へ問い合わせ</text>
+  </g>
+</svg>

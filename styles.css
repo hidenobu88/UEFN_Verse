@@ -10454,3 +10454,763 @@ details[open] summary {
   line-height: 1.95;
   color: #3f4f6e;
 }
+
+/* Platform install guide v2 */
+.platform-page {
+  --platform-accent: #7dd3fc;
+  --platform-accent-strong: #38bdf8;
+  --platform-tint: rgba(56, 189, 248, 0.16);
+  --platform-strong-text: #fef08a;
+  --platform-surface: rgba(15, 23, 42, 0.82);
+  background:
+    radial-gradient(900px 560px at 8% -14%, rgba(125, 211, 252, 0.28), transparent 72%),
+    radial-gradient(760px 480px at 94% 4%, rgba(56, 189, 248, 0.24), transparent 68%),
+    linear-gradient(140deg, #031425 0%, #071426 44%, #0b1a30 100%);
+}
+
+.platform-page.platform-ps5 {
+  --platform-accent: #60a5fa;
+  --platform-accent-strong: #2563eb;
+  --platform-tint: rgba(37, 99, 235, 0.2);
+  --platform-strong-text: #dbeafe;
+}
+
+.platform-page.platform-ps5 {
+  --platform-surface: rgba(10, 28, 66, 0.84);
+  background:
+    radial-gradient(930px 560px at 12% -14%, rgba(37, 99, 235, 0.45), transparent 72%),
+    radial-gradient(820px 520px at 88% 8%, rgba(96, 165, 250, 0.34), transparent 70%),
+    linear-gradient(140deg, #020f29 0%, #05224f 46%, #0a2d6c 100%);
+}
+
+.platform-page.platform-ps4 {
+  --platform-accent: #a78bfa;
+  --platform-accent-strong: #7c3aed;
+  --platform-tint: rgba(124, 58, 237, 0.2);
+  --platform-strong-text: #ede9fe;
+  --platform-surface: rgba(33, 15, 63, 0.84);
+  background:
+    radial-gradient(920px 560px at 10% -12%, rgba(109, 40, 217, 0.48), transparent 72%),
+    radial-gradient(820px 520px at 88% 6%, rgba(167, 139, 250, 0.35), transparent 70%),
+    linear-gradient(140deg, #120623 0%, #2a0f4d 46%, #4a1888 100%);
+}
+
+.platform-page.platform-xbox {
+  --platform-accent: #10b981;
+  --platform-accent-strong: #047857;
+  --platform-tint: rgba(16, 185, 129, 0.22);
+  --platform-strong-text: #d1fae5;
+  --platform-surface: rgba(6, 52, 41, 0.84);
+  background:
+    radial-gradient(900px 560px at 8% -14%, rgba(16, 185, 129, 0.46), transparent 72%),
+    radial-gradient(800px 500px at 92% 4%, rgba(52, 211, 153, 0.34), transparent 70%),
+    linear-gradient(140deg, #032018 0%, #064737 46%, #0a6a53 100%);
+}
+
+.platform-page.platform-switch {
+  --platform-accent: #f87171;
+  --platform-accent-strong: #dc2626;
+  --platform-tint: rgba(220, 38, 38, 0.18);
+  --platform-strong-text: #fee2e2;
+  --platform-surface: rgba(61, 12, 18, 0.84);
+  background:
+    radial-gradient(900px 560px at 10% -14%, rgba(239, 68, 68, 0.44), transparent 72%),
+    radial-gradient(780px 470px at 90% 2%, rgba(220, 38, 38, 0.34), transparent 70%),
+    linear-gradient(140deg, #28070b 0%, #551015 46%, #8c1c26 100%);
+}
+
+.platform-page.platform-pc {
+  --platform-accent: #fbbf24;
+  --platform-accent-strong: #d97706;
+  --platform-tint: rgba(217, 119, 6, 0.2);
+  --platform-strong-text: #fef3c7;
+  --platform-surface: rgba(71, 40, 8, 0.84);
+  background:
+    radial-gradient(900px 560px at 8% -14%, rgba(251, 191, 36, 0.44), transparent 72%),
+    radial-gradient(760px 470px at 88% 4%, rgba(245, 158, 11, 0.34), transparent 70%),
+    linear-gradient(140deg, #1f1303 0%, #4a2a05 46%, #7d490a 100%);
+}
+
+.platform-page.platform-android {
+  --platform-accent: #22d3ee;
+  --platform-accent-strong: #0e7490;
+  --platform-tint: rgba(14, 165, 233, 0.22);
+  --platform-strong-text: #cffafe;
+  --platform-surface: rgba(7, 44, 59, 0.84);
+  background:
+    radial-gradient(900px 560px at 8% -14%, rgba(14, 165, 233, 0.44), transparent 72%),
+    radial-gradient(760px 470px at 90% 4%, rgba(34, 211, 238, 0.34), transparent 70%),
+    linear-gradient(140deg, #04202a 0%, #0a4358 46%, #0f6f8f 100%);
+}
+
+.platform-page.platform-ios {
+  --platform-accent: #a5b4fc;
+  --platform-accent-strong: #6366f1;
+  --platform-tint: rgba(99, 102, 241, 0.2);
+  --platform-strong-text: #e0e7ff;
+  --platform-surface: rgba(24, 22, 78, 0.84);
+  background:
+    radial-gradient(900px 560px at 10% -14%, rgba(129, 140, 248, 0.44), transparent 72%),
+    radial-gradient(780px 480px at 90% 4%, rgba(99, 102, 241, 0.34), transparent 70%),
+    linear-gradient(140deg, #0a0f32 0%, #1a1f62 46%, #2c3298 100%);
+}
+
+.platform-page .section-frame {
+  border-color: color-mix(in srgb, var(--platform-accent-strong) 55%, #ffffff);
+  background: color-mix(in srgb, var(--platform-tint) 36%, var(--platform-surface));
+}
+
+.platform-page .platform-guide-wrap {
+  max-width: 1180px;
+  margin: 26px auto;
+  padding: 30px 26px 36px;
+}
+
+.platform-page .platform-guide-hero {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  justify-items: center;
+  text-align: center;
+  margin-bottom: 18px;
+}
+
+.platform-page .platform-guide-hero.platform-guide-hero-solo {
+  grid-template-columns: 1fr;
+  justify-items: center;
+  margin-bottom: 8px;
+}
+
+.platform-page .platform-hero-icon {
+  width: 100%;
+  max-width: 110px;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  border-radius: 20px;
+  padding: 12px;
+  background: linear-gradient(145deg, rgba(15, 23, 42, 0.88), var(--platform-tint));
+  border: 1px solid var(--platform-accent);
+}
+
+.platform-page .platform-hero-kicker {
+  margin: 0 0 6px;
+  font-size: 1rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #cbd5e1;
+}
+
+.platform-page .platform-kicker-center {
+  text-align: center;
+  margin: 2px 0 8px;
+}
+
+.platform-page .platform-title-center {
+  margin: 0;
+  text-align: center;
+  font-size: clamp(1.72rem, 3.2vw, 2.55rem);
+  line-height: 1.3;
+  letter-spacing: 0.01em;
+  color: #f8fafc;
+}
+
+.platform-page .platform-guide-intro-box {
+  margin: 10px 0 18px;
+  padding: 16px 18px;
+  border-radius: 14px;
+  border: 1px solid rgba(148, 163, 184, 0.52);
+  background: rgba(15, 23, 42, 0.82);
+  text-align: center;
+}
+
+.platform-page .platform-guide-intro-box .platform-hero-lead {
+  margin: 0;
+  text-align: center;
+}
+
+.platform-page .platform-guide-hero h1 {
+  margin: 0;
+  font-size: clamp(1.72rem, 3.2vw, 2.55rem);
+  line-height: 1.3;
+  letter-spacing: 0.01em;
+  color: #f8fafc;
+  text-align: center;
+}
+
+.platform-page .platform-hero-lead {
+  margin: 10px 0 0;
+  font-size: clamp(1.08rem, 1.95vw, 1.28rem);
+  line-height: 1.82;
+  letter-spacing: 0.015em;
+  color: #e2e8f0;
+  text-align: center;
+  max-width: 920px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.platform-page .platform-guide-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin: 0 0 18px;
+}
+
+.platform-page .platform-links-note {
+  width: 100%;
+  margin: 0 0 4px;
+  font-size: 0.98rem;
+  line-height: 1.72;
+  letter-spacing: 0.01em;
+  color: #dbeafe;
+  text-align: center;
+}
+
+.platform-page .platform-links-guide {
+  width: 100%;
+  margin: 0 0 6px;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 2px;
+  justify-items: center;
+}
+
+.platform-page .platform-links-guide li {
+  font-size: 0.94rem;
+  line-height: 1.62;
+  letter-spacing: 0.01em;
+  color: #bfdbfe;
+  width: min(760px, 100%);
+  margin-inline: auto;
+  text-align: center;
+}
+
+.platform-page > .platform-guide-links {
+  max-width: 1180px;
+  margin: 8px auto 14px;
+  padding: 0 26px;
+}
+
+.platform-page .guide-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 16px;
+  max-width: 100%;
+  border-radius: 999px;
+  border: 1px solid var(--platform-accent);
+  background: color-mix(in srgb, var(--platform-tint) 60%, rgba(15, 23, 42, 0.82));
+  color: #f8fafc;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: 0.01em;
+  text-align: center;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.platform-page .guide-link:hover {
+  background: color-mix(in srgb, var(--platform-tint) 70%, rgba(30, 41, 59, 0.92));
+  color: #ffffff;
+}
+
+.platform-page .platform-guide-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.platform-page .platform-guide-card {
+  border: 1px solid color-mix(in srgb, var(--platform-accent) 50%, rgba(148, 163, 184, 0.5));
+  background: rgba(15, 23, 42, 0.82);
+  border-radius: 16px;
+  padding: 18px 18px 16px;
+  min-height: 100%;
+}
+
+.platform-page .platform-guide-card h2 {
+  margin: 0 0 10px;
+  font-size: clamp(1.2rem, 2.4vw, 1.45rem);
+  line-height: 1.45;
+  letter-spacing: 0.01em;
+  color: var(--platform-accent);
+}
+
+.platform-page .platform-guide-card ul,
+.platform-page .platform-guide-card ol {
+  margin: 0;
+  padding-left: 1.2rem;
+  color: #e2e8f0;
+}
+
+.platform-page .platform-guide-card li {
+  padding-left: 0;
+  margin: 0 0 0.65rem;
+  font-size: clamp(1.03rem, 1.45vw, 1.12rem);
+  line-height: 1.8;
+  letter-spacing: 0.012em;
+}
+
+/* Centered boxed steps for Preparation (1st card) and Initial Check (3rd card) */
+.platform-page .platform-guide-grid > .platform-guide-card:nth-child(1) ul,
+.platform-page .platform-guide-grid > .platform-guide-card:nth-child(3) ul {
+  list-style: none;
+  padding-left: 0;
+  text-align: center;
+}
+
+.platform-page .platform-guide-grid > .platform-guide-card:nth-child(1) ul li,
+.platform-page .platform-guide-grid > .platform-guide-card:nth-child(3) ul li {
+  margin: 0 0 0.4rem;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid color-mix(in srgb, var(--platform-accent) 45%, rgba(148, 163, 184, 0.45));
+  background: color-mix(in srgb, var(--platform-tint) 46%, rgba(15, 23, 42, 0.78));
+  text-align: center;
+}
+
+.platform-page .platform-guide-grid > .platform-guide-card:nth-child(1) ul li:not(:last-child)::after,
+.platform-page .platform-guide-grid > .platform-guide-card:nth-child(3) ul li:not(:last-child)::after {
+  content: "↓";
+  display: block;
+  margin-top: 8px;
+  font-size: 1.05rem;
+  color: var(--platform-accent);
+  line-height: 1;
+}
+
+.platform-page .platform-guide-card:nth-child(2) .platform-steps-detailed {
+  display: block;
+  max-width: 100%;
+  margin: 0 auto;
+  padding-left: 0;
+  text-align: center;
+  list-style: none;
+}
+
+.platform-page .platform-guide-card:nth-child(2) .platform-steps-detailed li:not(:last-child)::after {
+  content: "↓";
+  display: block;
+  margin-top: 8px;
+  font-size: 1.05rem;
+  color: var(--platform-accent);
+  line-height: 1;
+}
+
+.platform-page .platform-guide-card:nth-child(2) {
+  text-align: center;
+}
+
+.platform-page .platform-steps-detailed li span,
+.platform-page .platform-steps-detailed li strong {
+  color: var(--platform-strong-text);
+}
+
+.platform-page .platform-guide-card .note {
+  margin: 12px 0 0;
+  color: #fecaca;
+  font-size: 1rem;
+  line-height: 1.72;
+  letter-spacing: 0.01em;
+}
+
+.platform-page .platform-guide-card .note::before {
+  content: "＊";
+  margin-right: 0.25em;
+  color: currentColor;
+}
+
+@media (min-width: 981px) {
+  .platform-page .platform-guide-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .platform-page .platform-guide-card:nth-child(2) .platform-steps-detailed li {
+    margin-bottom: 1.12rem;
+  }
+
+  .platform-page .platform-guide-card:nth-child(2) .platform-steps-detailed li:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.platform-page .platform-visual-grid {
+  margin-top: 16px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.platform-page .platform-visual-grid figure {
+  margin: 0;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  background: rgba(2, 6, 23, 0.58);
+}
+
+.platform-page .platform-visual-grid img {
+  display: block;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+}
+
+.platform-page .platform-guide-wrap *,
+.platform-page > .platform-guide-links * {
+  min-width: 0;
+}
+
+.platform-page .platform-guide-wrap h1,
+.platform-page .platform-guide-wrap h2,
+.platform-page .platform-guide-wrap h3,
+.platform-page .platform-guide-wrap p,
+.platform-page .platform-guide-wrap li,
+.platform-page .platform-links-note,
+.platform-page .platform-links-guide li {
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+
+.platform-page .platform-guide-wrap,
+.platform-page .platform-guide-wrap h1,
+.platform-page .platform-guide-wrap h2,
+.platform-page .platform-guide-wrap p,
+.platform-page .platform-guide-wrap li,
+.platform-page .platform-guide-wrap a {
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+.platform-page .platform-hero-icon,
+.platform-page .platform-visual-grid img {
+  -webkit-user-drag: none;
+  user-drag: none;
+}
+
+.platform-page .platform-visual-grid figcaption {
+  padding: 12px 14px 14px;
+  font-size: 1rem;
+  color: #e2e8f0;
+  line-height: 1.72;
+  letter-spacing: 0.01em;
+  text-align: center;
+  border-top: 1px solid rgba(148, 163, 184, 0.28);
+  background: rgba(15, 23, 42, 0.9);
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+/* Ensure copy selection works reliably on install pages */
+.platform-page,
+.platform-page * {
+  -webkit-user-select: text !important;
+  user-select: text !important;
+}
+
+.platform-page img,
+.platform-page svg {
+  -webkit-user-drag: none !important;
+  user-drag: none !important;
+}
+
+.platform-page .nav-toggle,
+.platform-page button {
+  -webkit-user-select: none !important;
+  user-select: none !important;
+}
+
+@media (max-width: 980px) {
+  .platform-page .platform-guide-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .platform-page .platform-guide-hero {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .platform-page .platform-hero-icon {
+    max-width: 78px;
+    padding: 8px;
+    border-radius: 14px;
+  }
+
+  .platform-page .platform-guide-card li {
+    font-size: 1rem;
+    line-height: 1.74;
+  }
+}
+
+@media (max-width: 720px) {
+  .platform-page .platform-guide-wrap {
+    margin: 16px auto;
+    padding: 18px 12px 22px;
+  }
+
+  .platform-page .platform-visual-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .platform-page .platform-guide-links {
+    gap: 8px;
+  }
+
+  .platform-page > .platform-guide-links {
+    padding: 0 12px;
+    margin: 8px auto 12px;
+  }
+
+  .platform-page .guide-link {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* Beginner-friendly expansion for platform pages */
+.platform-page .platform-beginner-pack {
+  margin-top: 18px;
+  display: grid;
+  gap: 14px;
+}
+
+.platform-page .beginner-title {
+  margin: 0;
+  text-align: center;
+  font-size: clamp(1.28rem, 2.3vw, 1.72rem);
+  color: var(--platform-accent);
+  letter-spacing: 0.01em;
+}
+
+.platform-page .beginner-lead {
+  margin: 0;
+  text-align: center;
+  font-size: clamp(1rem, 1.5vw, 1.08rem);
+  color: #e2e8f0;
+  line-height: 1.8;
+}
+
+.platform-page .beginner-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.platform-page .beginner-card {
+  border: 1px solid color-mix(in srgb, var(--platform-accent) 48%, rgba(148, 163, 184, 0.5));
+  background: color-mix(in srgb, var(--platform-tint) 42%, rgba(15, 23, 42, 0.82));
+  border-radius: 14px;
+  padding: 14px 14px 12px;
+}
+
+.platform-page .beginner-card h3 {
+  margin: 0 0 8px;
+  font-size: clamp(1.04rem, 1.8vw, 1.2rem);
+  color: #f8fafc;
+  letter-spacing: 0.01em;
+}
+
+.platform-page .beginner-card p {
+  margin: 0;
+  color: #e2e8f0;
+  line-height: 1.78;
+  font-size: clamp(0.98rem, 1.35vw, 1.05rem);
+}
+
+.platform-page .beginner-card ul,
+.platform-page .beginner-card ol {
+  margin: 0;
+  padding-left: 1.2rem;
+  color: #e2e8f0;
+}
+
+.platform-page .beginner-card li {
+  padding-left: 0;
+  margin: 0 0 0.46rem;
+  line-height: 1.72;
+  font-size: clamp(0.97rem, 1.3vw, 1.03rem);
+}
+
+.platform-page .beginner-faq {
+  border: 1px solid color-mix(in srgb, var(--platform-accent) 42%, rgba(148, 163, 184, 0.5));
+  background: rgba(15, 23, 42, 0.84);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.platform-page .beginner-faq h3 {
+  margin: 0;
+  padding: 12px 14px;
+  font-size: 1.08rem;
+  color: #f8fafc;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.28);
+}
+
+.platform-page .beginner-faq details {
+  border-top: 1px solid rgba(148, 163, 184, 0.2);
+}
+
+.platform-page .beginner-faq details:first-of-type {
+  border-top: 0;
+}
+
+.platform-page .beginner-faq summary {
+  cursor: pointer;
+  list-style: none;
+  padding: 11px 14px;
+  font-weight: 700;
+  color: #e2e8f0;
+}
+
+.platform-page .beginner-faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.platform-page .beginner-faq p {
+  margin: 0;
+  padding: 0 14px 12px;
+  color: #cbd5e1;
+  line-height: 1.74;
+}
+
+@media (max-width: 900px) {
+  .platform-page .beginner-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Platform full redesign (safe override) */
+.platform-page .site-header.section-frame {
+  border-radius: 0;
+  margin: 0;
+  border-left: 0;
+  border-right: 0;
+  border-top: 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--platform-accent) 52%, rgba(255, 255, 255, 0.2));
+  background:
+    linear-gradient(120deg, color-mix(in srgb, var(--platform-tint) 48%, rgba(15, 23, 42, 0.86)), rgba(15, 23, 42, 0.88));
+  backdrop-filter: blur(4px);
+}
+
+.platform-page .nav {
+  min-height: 82px;
+}
+
+.platform-page .nav-links a {
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--platform-accent) 36%, rgba(255, 255, 255, 0.18));
+  background: color-mix(in srgb, var(--platform-tint) 24%, rgba(15, 23, 42, 0.48));
+  padding: 8px 14px;
+}
+
+.platform-page .platform-guide-wrap.section.section-frame {
+  border-radius: 24px;
+  margin-top: 18px;
+  box-shadow: 0 26px 60px rgba(0, 0, 0, 0.32);
+}
+
+.platform-page .platform-guide-hero {
+  padding: 14px;
+  border: 1px solid color-mix(in srgb, var(--platform-accent) 42%, rgba(255, 255, 255, 0.2));
+  border-radius: 18px;
+  background:
+    linear-gradient(125deg, color-mix(in srgb, var(--platform-tint) 52%, rgba(2, 6, 23, 0.68)), rgba(15, 23, 42, 0.45));
+}
+
+.platform-page .platform-guide-links {
+  border: 1px solid color-mix(in srgb, var(--platform-accent) 40%, rgba(255, 255, 255, 0.2));
+  border-radius: 16px;
+  padding: 12px 14px;
+  background: color-mix(in srgb, var(--platform-tint) 28%, rgba(15, 23, 42, 0.6));
+}
+
+.platform-page .platform-guide-grid {
+  gap: 14px;
+}
+
+.platform-page .platform-guide-card {
+  border-radius: 14px;
+  border: 1px solid color-mix(in srgb, var(--platform-accent) 38%, rgba(148, 163, 184, 0.45));
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+}
+
+.platform-page .platform-guide-card h2 {
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--platform-tint) 38%, rgba(15, 23, 42, 0.44));
+}
+
+.platform-page .platform-beginner-pack {
+  padding: 16px;
+  border-radius: 18px;
+  border: 1px solid color-mix(in srgb, var(--platform-accent) 42%, rgba(255, 255, 255, 0.2));
+  background:
+    linear-gradient(160deg, color-mix(in srgb, var(--platform-tint) 42%, rgba(15, 23, 42, 0.74)), rgba(15, 23, 42, 0.45));
+}
+
+.platform-page .beginner-title {
+  text-transform: none;
+  letter-spacing: 0.02em;
+}
+
+.platform-page .beginner-card {
+  border-radius: 12px;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.03);
+}
+
+.platform-page .beginner-faq {
+  border-radius: 12px;
+}
+
+.platform-page .platform-visual-grid figure {
+  border-radius: 14px;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.28);
+}
+
+.platform-page .article-footer-back.platform-back {
+  margin-top: 12px;
+  margin-bottom: 18px;
+}
+
+.platform-page > .article-footer-back.platform-back:first-of-type {
+  margin-top: 44px;
+}
+
+.platform-page .platform-guide-links + .article-footer-back.platform-back {
+  margin-top: 44px;
+}
+
+.platform-page .back-link,
+.platform-page .back-link.secondary {
+  color: #f8fafc;
+  background:
+    linear-gradient(
+      120deg,
+      color-mix(in srgb, var(--platform-accent) 78%, #ffffff 22%),
+      color-mix(in srgb, var(--platform-accent-strong) 90%, #111827 10%)
+    );
+  border: 1px solid color-mix(in srgb, var(--platform-accent) 55%, rgba(14, 20, 27, 0.22));
+  box-shadow: 0 12px 24px color-mix(in srgb, var(--platform-accent-strong) 45%, rgba(0, 0, 0, 0.35));
+}
+
+.platform-page .back-link:hover,
+.platform-page .back-link.secondary:hover {
+  box-shadow: 0 14px 28px color-mix(in srgb, var(--platform-accent-strong) 50%, rgba(0, 0, 0, 0.35));
+}
+
+@media (max-width: 720px) {
+  .platform-page .platform-guide-hero {
+    padding: 10px;
+  }
+
+  .platform-page .platform-guide-links {
+    padding: 10px;
+  }
+
+  .platform-page .platform-beginner-pack {
+    padding: 12px;
+  }
+}

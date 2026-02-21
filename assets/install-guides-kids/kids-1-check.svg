@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" role="img" aria-label="準備のチェック">
+  <rect width="1200" height="700" fill="#14213d" rx="26"/>
+  <text x="600" y="104" fill="#93c5fd" font-size="56" font-family="Arial, sans-serif" font-weight="700" text-anchor="middle">1. はじめる前にチェック</text>
+
+  <g fill="#e2e8f0" font-size="36" font-family="Arial, sans-serif" text-anchor="middle">
+    <text x="600" y="220">・インターネットはつながってる？</text>
+    <text x="600" y="300">・本体の空きは足りてる？</text>
+    <text x="600" y="380">・アカウントにログインできる？</text>
+    <text x="600" y="460">・ここがOKなら次に進もう</text>
+  </g>
+
+  <circle cx="600" cy="575" r="62" fill="#22c55e"/>
+  <path d="M570 578l22 20 42-44" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
