@@ -57,7 +57,7 @@
             <rect x="54" y="114" width="52" height="8" rx="4" fill="url(#codeGlowAlt2)"/>
           </svg>
         </div>
-        <div class="creator-cover-menu split">
+        <div id="creatorCoverMenu" class="creator-cover-menu split">
           <div class="creator-menu-col">
             <a class="menu-3" href="index.html">ホーム（TOP）</a>
           </div>
@@ -69,7 +69,15 @@
             <a class="menu-5" href="temp-5.html">最新情報</a>
           </div>
         </div>
-        <div class="creator-cover-title">Creator<span class="creator-cover-title-star" aria-hidden="true">✦</span>Profile</div>
+        <div class="creator-cover-title">CREATOR PROFILE</div>
+        <div class="creator-mobile-title" aria-hidden="true">
+          <span class="creator-mobile-left">CREATOR</span>
+          <span class="creator-mobile-star">✦</span>
+          <span class="creator-mobile-right">PROFILE</span>
+        </div>
+        <button class="creator-mobile-toggle" type="button" aria-expanded="false" aria-controls="creatorCoverMenu">
+          <span></span><span></span><span></span>
+        </button>
       </div>
       <div class="creator-hero-inner">
         <img id="profileAvatar" class="creator-avatar" src="../Downloads/TORANOBU_Icon_X.jpg" alt="TORANOBU" />

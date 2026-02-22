@@ -20,9 +20,142 @@ buttons.forEach((button) => {
 
 navToggle?.addEventListener("click", () => {
   if (!navLinks) return;
-  const isOpen = navLinks.classList.toggle("is-open");
+  const isOpen = !(
+    navLinks.classList.contains("is-open") ||
+    navLinks.classList.contains("open") ||
+    navLinks.classList.contains("show")
+  );
+  navLinks.classList.toggle("is-open", isOpen);
+  navLinks.classList.toggle("open", isOpen);
+  navLinks.classList.toggle("show", isOpen);
   navToggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
 });
+
+const closeNavMenu = () => {
+  if (!navLinks || !navToggle) return;
+  navLinks.classList.remove("is-open");
+  navLinks.classList.remove("open");
+  navLinks.classList.remove("show");
+  navToggle.setAttribute("aria-expanded", "false");
+};
+
+window.addEventListener("resize", () => {
+  if (window.innerWidth > 1100) {
+    closeNavMenu();
+  }
+});
+
+navLinks?.addEventListener("click", (event) => {
+  const target = event.target;
+  if (!(target instanceof Element)) return;
+  if (target.closest("a")) {
+    closeNavMenu();
+  }
+});
+
+const injectResponsiveSafetyCss = () => {
+  if (document.getElementById("responsive-safety-css")) return;
+  const style = document.createElement("style");
+  style.id = "responsive-safety-css";
+  style.textContent = `
+    @media (max-width: 1366px) {
+      html, body { overflow-x: clip !important; }
+      img, video, canvas, iframe, svg { max-width: 100% !important; height: auto !important; }
+      .latest-wrap, .news-blog-main, .sns-experimental-main, .creator-main,
+      .legal-main, .paid-main, .purchase-main, .article-main,
+      .install-main, .install-admin-main, .profile-admin-main, .notice-admin-main {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+        padding-left: 8px !important;
+        padding-right: 8px !important;
+        box-sizing: border-box !important;
+      }
+      .latest-wrap *, .news-blog-main *, .sns-experimental-main *, .creator-main *,
+      .legal-main *, .paid-main *, .purchase-main *, .article-main *,
+      .install-main *, .install-admin-main *, .profile-admin-main *, .notice-admin-main * {
+        min-width: 0 !important;
+        overflow-wrap: break-word !important;
+      }
+    }
+
+    @media (max-width: 1100px) {
+      .hero, .sns-hero-x, .sns-grid-x, .creator-stats-layout,
+      .creator-island-grid, .board-grid, .top-gallery-grid,
+      .install-grid, .install-two-column, .install-admin-grid, .notice-admin-grid {
+        grid-template-columns: 1fr !important;
+      }
+      .article-main { grid-template-columns: 1fr !important; }
+    }
+
+    .platform-page .beginner-grid {
+      display: grid !important;
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+
+    @media (max-width: 1100px) {
+      .nav-toggle { display: inline-flex !important; }
+      .nav-links {
+        display: none !important;
+        width: 100% !important;
+        flex-direction: column !important;
+        grid-template-columns: 1fr !important;
+        gap: 8px !important;
+        white-space: normal !important;
+      }
+      .nav-links.is-open, .nav-links.show, .nav-links.open { display: flex !important; }
+      .nav-links a {
+        width: 100% !important;
+        justify-content: center !important;
+        text-align: center !important;
+        white-space: normal !important;
+      }
+      .latest-header .nav-brand, .news-blog-header .nav-brand, .sns-header .nav-brand {
+        display: flex !important;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .platform-page .beginner-grid {
+        grid-template-columns: 1fr !important;
+      }
+    }
+
+    @media (max-width: 820px) {
+      .compact-grid, .grid.faq, .legal-link-grid, .feature-gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .compact-grid, .grid.faq, .legal-link-grid, .feature-gallery, .micro-steps {
+        grid-template-columns: 1fr !important;
+      }
+      h1 { font-size: clamp(1.2rem, 6vw, 1.8rem) !important; line-height: 1.42 !important; }
+      p, li { line-height: 1.7 !important; }
+      .hero-brand-logos { position: static !important; margin: 10px 0 !important; flex-wrap: wrap !important; }
+    }
+  `;
+  document.head.appendChild(style);
+};
+
+injectResponsiveSafetyCss();
+
+const enforcePlatformBeginnerGrid = () => {
+  const grids = document.querySelectorAll(".platform-page .beginner-grid");
+  if (!grids.length) return;
+  const oneColumn = window.matchMedia("(max-width: 700px)").matches;
+  grids.forEach((grid) => {
+    grid.style.display = "grid";
+    grid.style.gridTemplateColumns = oneColumn
+      ? "1fr"
+      : "repeat(2, minmax(0, 1fr))";
+  });
+};
+
+enforcePlatformBeginnerGrid();
+window.addEventListener("resize", enforcePlatformBeginnerGrid);
 
 const purchaseButton = document.getElementById("purchaseButton");
 if (purchaseButton) {
@@ -33,6 +166,14 @@ if (purchaseButton) {
 
 const filterButtons = document.querySelectorAll("[data-filter]");
 const filterCards = document.querySelectorAll("[data-level][data-type]");
+const creatorMobileToggle = document.querySelector(".creator-mobile-toggle");
+const creatorCoverMenu = document.getElementById("creatorCoverMenu");
+
+creatorMobileToggle?.addEventListener("click", () => {
+  if (!creatorCoverMenu) return;
+  const isOpen = creatorCoverMenu.classList.toggle("is-open");
+  creatorMobileToggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
+});
 
 filterButtons.forEach((button) => {
   button.addEventListener("click", () => {

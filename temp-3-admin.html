@@ -299,8 +299,6 @@
   <script>
     (function () {
       const KEY = "jsls_notice_blog_posts_v1";
-      const navToggle = document.querySelector(".nav-toggle");
-      const navLinks = document.getElementById("navLinks");
       const postId = document.getElementById("postId");
       const postKind = document.getElementById("postKind");
       const postTitle = document.getElementById("postTitle");
@@ -312,12 +310,6 @@
       const resetPost = document.getElementById("resetPost");
       const postStatusText = document.getElementById("postStatusText");
       const postList = document.getElementById("postList");
-
-      navToggle?.addEventListener("click", () => {
-        if (!navLinks) return;
-        const isOpen = navLinks.classList.toggle("is-open");
-        navToggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
-      });
 
       const getPosts = () => {
         try {
@@ -510,5 +502,6 @@
       render();
     })();
   </script>
+  <script src="app.js"></script>
 </body>
 </html>

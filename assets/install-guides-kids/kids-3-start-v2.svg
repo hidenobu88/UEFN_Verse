@@ -22,8 +22,8 @@
   </g>
 
   <g transform="translate(0,0)">
-    <rect x="470" y="505" width="260" height="140" rx="22" fill="#15133d" stroke="#c4b5fd" stroke-width="4"/>
-    <rect x="480" y="515" width="240" height="120" rx="16" fill="url(#badge)" opacity="0.35"/>
-    <text x="600" y="575" text-anchor="middle" dominant-baseline="middle" fill="#ffffff" font-family="Arial Black, Arial, sans-serif" font-size="72" letter-spacing="3">OK</text>
+    <rect x="500" y="520" width="200" height="110" rx="18" fill="#15133d" stroke="#c4b5fd" stroke-width="4"/>
+    <rect x="508" y="528" width="184" height="94" rx="14" fill="url(#badge)" opacity="0.35"/>
+    <text x="600" y="579" text-anchor="middle" dominant-baseline="middle" fill="#ffffff" font-family="Arial Black, Arial, sans-serif" font-size="56" letter-spacing="2">OK</text>
   </g>
 </svg>

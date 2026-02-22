@@ -7629,6 +7629,33 @@ details[open] summary {
   box-shadow: 0 0 16px rgba(180, 120, 255, 0.45);
 }
 
+.creator-mobile-toggle {
+  display: none;
+  position: absolute;
+  right: 12px;
+  top: 10px;
+  z-index: 30;
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.38);
+  background: rgba(10, 20, 36, 0.84);
+  padding: 8px;
+}
+
+.creator-mobile-toggle span {
+  display: block;
+  width: 20px;
+  height: 2px;
+  margin: 4px auto;
+  background: #f4f8ff;
+  border-radius: 999px;
+}
+
+.creator-mobile-title {
+  display: none;
+}
+
 .creator-hero-inner {
   display: grid;
   grid-template-columns: minmax(180px, 240px) 1fr;
@@ -7968,6 +7995,7 @@ details[open] summary {
   }
 
   .creator-cover-menu {
+    display: none;
     height: auto;
     grid-template-columns: 1fr;
     justify-items: center;
@@ -7975,6 +8003,14 @@ details[open] summary {
     gap: 8px;
     padding: 8px 0 0;
     transform: none;
+  }
+
+  .creator-cover-menu.is-open {
+    display: grid;
+  }
+
+  .creator-mobile-toggle {
+    display: inline-block;
   }
 
   .creator-cover-menu.split .creator-menu-col,
@@ -7992,21 +8028,20 @@ details[open] summary {
   }
 
   .creator-cover-title {
-    left: 50%;
-    top: 18px;
-    transform: translateX(-50%);
+    position: static;
+    transform: none;
+    margin: 0 auto 10px;
+    justify-content: center;
+    text-align: center;
+    width: 100%;
   }
 
   .creator-cover-title::before {
-    left: 50%;
-    top: -74px;
-    font-size: 64px;
+    display: none;
   }
 
   .creator-cover-title::after {
-    left: 36%;
-    top: -58px;
-    font-size: 40px;
+    display: none;
   }
 
   .creator-hero-inner {
@@ -11212,5 +11247,1690 @@ details[open] summary {
 
   .platform-page .platform-beginner-pack {
     padding: 12px;
+  }
+}
+
+/* Platform responsive stabilization (safe-first) */
+.platform-page {
+  overflow-x: clip;
+}
+
+.platform-page .site-header.section-frame,
+.platform-page .platform-guide-wrap.section.section-frame,
+.platform-page > .platform-guide-links,
+.platform-page .article-footer-back.platform-back {
+  width: min(1240px, calc(100% - 32px));
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.platform-page .platform-guide-wrap {
+  margin-top: clamp(14px, 2.4vw, 28px);
+  margin-bottom: clamp(14px, 2.4vw, 28px);
+  padding: clamp(14px, 2vw, 26px);
+}
+
+.platform-page .platform-title-center,
+.platform-page .platform-guide-hero h1 {
+  font-size: clamp(1.34rem, 2.8vw, 2.5rem);
+  line-height: 1.45;
+}
+
+.platform-page .platform-hero-lead {
+  font-size: clamp(0.98rem, 1.5vw, 1.18rem);
+  line-height: 1.78;
+}
+
+.platform-page .platform-guide-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+}
+
+.platform-page .platform-guide-card {
+  padding: clamp(14px, 1.7vw, 20px);
+  min-height: 100%;
+}
+
+.platform-page .platform-guide-card h2 {
+  font-size: clamp(1.06rem, 1.6vw, 1.36rem);
+}
+
+.platform-page .platform-guide-card li,
+.platform-page .beginner-card li,
+.platform-page .beginner-card p,
+.platform-page .platform-links-note,
+.platform-page .platform-links-guide li {
+  font-size: clamp(0.96rem, 1.35vw, 1.08rem);
+  line-height: 1.76;
+}
+
+.platform-page .platform-guide-card .note {
+  text-align: center;
+  font-size: clamp(0.96rem, 1.35vw, 1.05rem);
+}
+
+.platform-page .platform-steps-detailed li {
+  margin-left: auto;
+  margin-right: auto;
+  width: min(980px, 100%);
+}
+
+.platform-page .platform-visual-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(10px, 1.4vw, 14px);
+}
+
+.platform-page .platform-visual-grid figure {
+  display: flex;
+  flex-direction: column;
+}
+
+.platform-page .platform-visual-grid img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: contain;
+  background: rgba(2, 6, 23, 0.46);
+}
+
+.platform-page .platform-visual-grid figcaption {
+  margin-top: auto;
+}
+
+.platform-page .beginner-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (max-width: 1100px) {
+  .platform-page .platform-guide-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 900px) {
+  .platform-page .site-header.section-frame,
+  .platform-page .platform-guide-wrap.section.section-frame,
+  .platform-page > .platform-guide-links,
+  .platform-page .article-footer-back.platform-back {
+    width: min(980px, calc(100% - 24px));
+  }
+
+  .platform-page .platform-visual-grid,
+  .platform-page .beginner-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .platform-page .guide-link {
+    width: min(720px, 100%);
+  }
+}
+
+@media (max-width: 600px) {
+  .platform-page .site-header.section-frame,
+  .platform-page .platform-guide-wrap.section.section-frame,
+  .platform-page > .platform-guide-links,
+  .platform-page .article-footer-back.platform-back {
+    width: min(860px, calc(100% - 16px));
+  }
+
+  .platform-page .platform-guide-wrap {
+    padding: 12px;
+    border-radius: 16px;
+  }
+
+  .platform-page .platform-guide-card,
+  .platform-page .beginner-card,
+  .platform-page .beginner-faq {
+    border-radius: 12px;
+  }
+
+  .platform-page .platform-guide-card li,
+  .platform-page .beginner-card li,
+  .platform-page .beginner-card p {
+    line-height: 1.72;
+  }
+}
+
+/* Device-targeted tuning (DevTools presets: SE / XR / Pixel / Galaxy / iPad / Duo / Fold / Nest Hub) */
+@media (max-width: 1366px) {
+  .platform-page .platform-guide-wrap {
+    max-width: 1180px;
+  }
+}
+
+@media (max-width: 1280px) {
+  .platform-page .platform-title-center,
+  .platform-page .platform-guide-hero h1 {
+    font-size: clamp(1.3rem, 2.7vw, 2.25rem);
+  }
+}
+
+@media (max-width: 1024px) {
+  .platform-page .platform-guide-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .platform-page .beginner-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 820px) {
+  .platform-page .beginner-grid,
+  .platform-page .platform-visual-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .platform-page .platform-links-note,
+  .platform-page .platform-links-guide li {
+    text-align: center;
+  }
+}
+
+@media (max-width: 768px) {
+  .platform-page .platform-guide-wrap {
+    padding: 14px 12px 18px;
+  }
+
+  .platform-page .platform-guide-card {
+    padding: 14px 12px;
+  }
+}
+
+@media (max-width: 540px) {
+  .platform-page .platform-title-center,
+  .platform-page .platform-guide-hero h1 {
+    font-size: clamp(1.2rem, 5.2vw, 1.5rem);
+    line-height: 1.52;
+  }
+
+  .platform-page .platform-hero-lead {
+    font-size: clamp(0.92rem, 3.7vw, 1.02rem);
+    line-height: 1.7;
+  }
+}
+
+@media (max-width: 430px) {
+  .platform-page .site-header.section-frame,
+  .platform-page .platform-guide-wrap.section.section-frame,
+  .platform-page > .platform-guide-links,
+  .platform-page .article-footer-back.platform-back {
+    width: calc(100% - 12px);
+  }
+
+  .platform-page .platform-guide-wrap {
+    padding: 11px 10px 14px;
+  }
+
+  .platform-page .platform-guide-card {
+    padding: 12px 10px;
+  }
+
+  .platform-page .platform-guide-card h2 {
+    font-size: 1.04rem;
+  }
+
+  .platform-page .platform-guide-card li,
+  .platform-page .beginner-card li,
+  .platform-page .beginner-card p,
+  .platform-page .platform-links-note,
+  .platform-page .platform-links-guide li,
+  .platform-page .platform-guide-card .note {
+    font-size: 0.94rem;
+    line-height: 1.66;
+  }
+}
+
+@media (max-width: 390px) {
+  .platform-page .guide-link {
+    padding: 10px 12px;
+    font-size: 0.92rem;
+  }
+
+  .platform-page .platform-title-center,
+  .platform-page .platform-guide-hero h1 {
+    font-size: clamp(1.12rem, 5.6vw, 1.34rem);
+  }
+}
+
+@media (max-width: 360px) {
+  .platform-page .platform-guide-wrap {
+    padding: 10px 8px 12px;
+  }
+
+  .platform-page .platform-guide-card,
+  .platform-page .beginner-card {
+    padding: 10px 8px;
+  }
+
+  .platform-page .platform-guide-card li,
+  .platform-page .beginner-card li,
+  .platform-page .beginner-card p {
+    font-size: 0.9rem;
+    line-height: 1.62;
+  }
+}
+
+@media (max-width: 320px) {
+  .platform-page .platform-title-center,
+  .platform-page .platform-guide-hero h1 {
+    font-size: 1.02rem;
+  }
+
+  .platform-page .platform-hero-lead {
+    font-size: 0.88rem;
+  }
+}
+
+@media (max-height: 720px) and (orientation: landscape) {
+  .platform-page .platform-guide-wrap {
+    margin-top: 10px;
+    margin-bottom: 12px;
+  }
+
+  .platform-page .platform-guide-hero {
+    padding: 10px;
+  }
+}
+
+/* =========================================================
+   Global Responsive Guard (mobile/tablet-first, PC-safe)
+   Target devices:
+   iPhone SE / XR / 12 Pro / 14 Pro Max
+   Pixel 5 / Pixel 7
+   Galaxy S8+ / S20 Ultra
+   iPad Mini / Air / Pro
+   Surface Duo / Galaxy Fold
+   Nest Hub / Nest Hub Max
+   ========================================================= */
+
+@media (max-width: 1024px) {
+  html,
+  body {
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
+  img,
+  video,
+  canvas,
+  svg,
+  iframe {
+    max-width: 100%;
+    height: auto;
+  }
+
+  .site-header,
+  .section-frame,
+  .legal-main,
+  .creator-main,
+  .purchase-main,
+  .article-main,
+  .install-main,
+  .install-admin-main {
+    min-width: 0;
+  }
+
+  .hero,
+  .hero-stage,
+  .featured-grid,
+  .compact-grid,
+  .grid,
+  .creator-stats-layout,
+  .creator-island-grid,
+  .legal-link-grid,
+  .install-grid,
+  .install-two-column,
+  .install-platform-card {
+    min-width: 0;
+  }
+
+  .section-frame {
+    margin-left: 12px;
+    margin-right: 12px;
+  }
+
+  .section.section-frame {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+}
+
+@media (max-width: 900px) {
+  .nav {
+    align-items: center;
+    gap: 10px;
+  }
+
+  .nav-toggle {
+    display: inline-flex !important;
+    margin-left: auto;
+    margin-right: 0;
+  }
+
+  .nav-links {
+    display: none !important;
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    padding: 10px 0 0;
+  }
+
+  .nav-links.is-open {
+    display: flex !important;
+  }
+
+  .nav-links.show {
+    display: flex !important;
+  }
+
+  .nav-links a {
+    width: 100%;
+    text-align: center;
+    justify-content: center;
+    font-size: clamp(0.95rem, 2.5vw, 1.02rem);
+    line-height: 1.4;
+    padding: 10px 12px;
+  }
+
+  .nav-links .nav-group {
+    width: 100%;
+    display: grid;
+    gap: 8px;
+  }
+
+  .logo {
+    min-width: 0;
+    gap: 8px;
+  }
+
+  .logo-image {
+    width: clamp(54px, 8vw, 70px);
+    height: clamp(54px, 8vw, 70px);
+  }
+
+  .logo-text {
+    font-size: clamp(0.95rem, 2.4vw, 1.12rem);
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
+
+  .hero,
+  .featured-grid,
+  .creator-stats-layout,
+  .creator-island-grid,
+  .install-platform-card,
+  .install-two-column {
+    grid-template-columns: 1fr !important;
+  }
+
+  .hero-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .contact-page .legal-main,
+  .latest-live-page .latest-wrap,
+  .latest-admin-page .latest-wrap {
+    width: min(100%, calc(100% - 16px));
+  }
+}
+
+@media (max-width: 820px) {
+  .compact-grid,
+  .grid,
+  .creator-stats-layout,
+  .creator-island-grid,
+  .legal-link-grid,
+  .install-grid,
+  .install-faq .faq-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .compact-grid,
+  .grid,
+  .creator-stats-layout,
+  .creator-island-grid,
+  .legal-link-grid,
+  .install-grid,
+  .install-faq .faq-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero h1,
+  .section-title h2,
+  .creator-cover-title,
+  .latest-live-page .hero-main h1,
+  .latest-admin-page .hero-main h1 {
+    font-size: clamp(1.3rem, 6vw, 1.9rem);
+    line-height: 1.4;
+  }
+
+  .hero .lead,
+  .section-title p,
+  .creator-bio,
+  .legal-lead,
+  .install-callout li,
+  .install-card li {
+    font-size: clamp(0.93rem, 3.4vw, 1rem);
+    line-height: 1.7;
+  }
+
+  .creator-cover-menu.split {
+    width: 100%;
+    max-width: 100%;
+    gap: 8px;
+  }
+}
+
+@media (max-width: 430px) {
+  .section-frame {
+    margin-left: 8px;
+    margin-right: 8px;
+  }
+
+  .section.section-frame {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+
+  .hero-actions {
+    width: 100%;
+  }
+
+  .cta,
+  .ghost,
+  .back-link,
+  .guide-link {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .contact-page .field-row {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-page .field-clear {
+    width: 100%;
+    min-height: 46px;
+  }
+
+  .contact-page .send-btn {
+    width: 100%;
+    min-height: 54px;
+  }
+}
+
+@media (max-width: 390px) {
+  .logo-text {
+    font-size: 0.92rem;
+  }
+
+  .nav-links a {
+    font-size: 0.92rem;
+    padding: 9px 10px;
+  }
+}
+
+@media (max-width: 360px) {
+  .hero h1,
+  .section-title h2,
+  .creator-cover-title {
+    font-size: clamp(1.18rem, 6.2vw, 1.4rem);
+  }
+
+  .hero .lead,
+  .section-title p,
+  .creator-bio {
+    font-size: 0.9rem;
+    line-height: 1.66;
+  }
+}
+
+/* Page-level responsive hardening */
+@media (max-width: 1024px) {
+  .profile-page .creator-main,
+  .latest-live-page .latest-wrap,
+  .latest-admin-page .latest-wrap,
+  .news-blog-page .news-shell,
+  .legal-page .legal-main,
+  .paid-page .paid-main,
+  .purchase-page .purchase-main,
+  .article-page .article-main,
+  .install-page .install-main,
+  .install-admin-page .install-admin-main,
+  .notice-admin-page .notice-admin-main {
+    width: min(100%, calc(100% - 16px)) !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    min-width: 0 !important;
+  }
+
+  .profile-page .creator-hero-inner,
+  .profile-page .creator-meta,
+  .profile-page .creator-stats-layout,
+  .profile-page .creator-island-grid,
+  .latest-live-page .board-grid,
+  .latest-live-page .latest-grid,
+  .latest-admin-page .editor-grid,
+  .news-blog-page .news-grid,
+  .paid-page .paid-grid,
+  .purchase-page .purchase-grid,
+  .legal-page .legal-link-grid,
+  .install-page .install-grid,
+  .install-page .install-two-column,
+  .install-page .install-platforms,
+  .install-admin-page .install-admin-grid,
+  .article-page .article-main {
+    min-width: 0 !important;
+  }
+}
+
+@media (max-width: 900px) {
+  .profile-page .creator-hero-inner,
+  .profile-page .creator-meta,
+  .profile-page .creator-stats-layout,
+  .profile-page .creator-island-grid,
+  .latest-live-page .board-grid,
+  .latest-live-page .latest-grid,
+  .latest-admin-page .editor-grid,
+  .news-blog-page .news-grid,
+  .paid-page .paid-grid,
+  .purchase-page .purchase-grid,
+  .legal-page .legal-link-grid,
+  .install-page .install-grid,
+  .install-page .install-two-column,
+  .install-page .install-platforms,
+  .install-admin-page .install-admin-grid {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
+  }
+
+  .profile-page .creator-cover-menu,
+  .profile-page .creator-cover-menu.split {
+    width: 100% !important;
+    max-width: 100% !important;
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 14px !important;
+    justify-items: stretch !important;
+  }
+
+  .profile-page .creator-menu-col {
+    width: 100% !important;
+    display: grid !important;
+    gap: 8px !important;
+  }
+
+  .profile-page .creator-cover-menu a {
+    width: 100% !important;
+    justify-content: center !important;
+  }
+
+  .article-page .article-nav {
+    position: static !important;
+    top: auto !important;
+  }
+
+  .article-page .article-main {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
+  }
+}
+
+@media (max-width: 720px) {
+  .profile-page .creator-cover-title,
+  .latest-live-page .hero-main h1,
+  .latest-admin-page .hero-main h1,
+  .news-blog-page .news-title,
+  .legal-page .legal-hero h1,
+  .contact-page .legal-hero h1,
+  .paid-page .paid-hero h1,
+  .purchase-page .purchase-main h1,
+  .install-page .install-hero h1,
+  .install-admin-page .install-admin-hero h1 {
+    font-size: clamp(1.24rem, 5.5vw, 1.72rem) !important;
+    line-height: 1.42 !important;
+  }
+
+  .profile-page p,
+  .latest-live-page p,
+  .latest-admin-page p,
+  .news-blog-page p,
+  .legal-page p,
+  .contact-page p,
+  .paid-page p,
+  .purchase-page p,
+  .article-page p,
+  .install-page p,
+  .install-admin-page p {
+    font-size: clamp(0.92rem, 3.4vw, 1rem) !important;
+    line-height: 1.7 !important;
+  }
+
+  .profile-page .creator-card,
+  .latest-live-page .card,
+  .latest-admin-page .admin-panel,
+  .news-blog-page .news-card,
+  .legal-page .legal-card,
+  .contact-page .legal-card,
+  .paid-page .card,
+  .purchase-page .card,
+  .article-page .card,
+  .install-page .install-card,
+  .install-admin-page .install-admin-card {
+    border-radius: 12px !important;
+    padding: 12px !important;
+  }
+}
+
+@media (max-width: 430px) {
+  .profile-page .creator-main,
+  .latest-live-page .latest-wrap,
+  .latest-admin-page .latest-wrap,
+  .news-blog-page .news-shell,
+  .legal-page .legal-main,
+  .paid-page .paid-main,
+  .purchase-page .purchase-main,
+  .article-page .article-main,
+  .install-page .install-main,
+  .install-admin-page .install-admin-main,
+  .notice-admin-page .notice-admin-main {
+    width: calc(100% - 10px) !important;
+  }
+
+  .profile-page .creator-avatar {
+    width: clamp(98px, 36vw, 126px) !important;
+    height: clamp(98px, 36vw, 126px) !important;
+  }
+
+  .contact-page .contact-form,
+  .contact-page .contact-notice {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  .latest-live-page .pager,
+  .latest-admin-page .pager,
+  .news-blog-page .pager {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    gap: 6px !important;
+  }
+}
+
+/* Cross-page responsive quality pass (mobile/tablet only) */
+@media (max-width: 1366px) {
+  .latest-live-page,
+  .latest-admin-page,
+  .news-blog-page,
+  .sns-page,
+  .profile-page,
+  .legal-page,
+  .contact-page,
+  .paid-page,
+  .purchase-page,
+  .article-page,
+  .install-page,
+  .install-admin-page,
+  .profile-admin-page,
+  .notice-admin-page {
+    overflow-x: clip;
+  }
+
+  .latest-live-page * ,
+  .latest-admin-page * ,
+  .news-blog-page * ,
+  .sns-page * ,
+  .profile-page * ,
+  .legal-page * ,
+  .contact-page * ,
+  .paid-page * ,
+  .purchase-page * ,
+  .article-page * ,
+  .install-page * ,
+  .install-admin-page * ,
+  .profile-admin-page * ,
+  .notice-admin-page * {
+    min-width: 0;
+  }
+
+  .latest-live-page img,
+  .latest-admin-page img,
+  .news-blog-page img,
+  .sns-page img,
+  .profile-page img,
+  .legal-page img,
+  .contact-page img,
+  .paid-page img,
+  .purchase-page img,
+  .article-page img,
+  .install-page img,
+  .install-admin-page img,
+  .profile-admin-page img,
+  .notice-admin-page img {
+    max-width: 100%;
+    height: auto;
+  }
+}
+
+@media (max-width: 1100px) {
+  .latest-live-page .latest-wrap,
+  .latest-admin-page .latest-wrap,
+  .news-blog-page .news-blog-main,
+  .sns-page .sns-experimental-main,
+  .profile-page .creator-main,
+  .legal-page .legal-main,
+  .contact-page .legal-main,
+  .paid-page .paid-main,
+  .purchase-page .purchase-main,
+  .article-page .article-main,
+  .install-page .install-main,
+  .install-admin-page .install-admin-main,
+  .profile-admin-page .profile-admin-main,
+  .notice-admin-page .notice-admin-main {
+    width: min(100%, calc(100% - 16px)) !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  .latest-live-page .board-grid,
+  .latest-live-page .top-gallery-grid,
+  .latest-admin-page .top-image-grid,
+  .news-blog-page .news-blog-grid,
+  .sns-page .sns-hero-x,
+  .sns-page .sns-grid-x,
+  .sns-page .creator-island-grid,
+  .profile-page .creator-hero-inner,
+  .profile-page .creator-stats-layout,
+  .profile-page .creator-island-grid,
+  .paid-page .compact-grid,
+  .article-page .article-main,
+  .install-page .install-grid,
+  .install-page .install-two-column,
+  .install-admin-page .install-admin-grid,
+  .notice-admin-page .notice-admin-grid {
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
+  }
+}
+
+@media (max-width: 1100px) {
+  .latest-live-page .latest-header .nav-toggle,
+  .latest-admin-page .latest-header .nav-toggle,
+  .news-blog-page .news-blog-header .nav-toggle,
+  .sns-page .sns-header .nav-toggle,
+  .profile-page .nav-toggle,
+  .legal-page .nav-toggle,
+  .contact-page .nav-toggle,
+  .paid-page .nav-toggle,
+  .purchase-page .nav-toggle,
+  .article-page .nav-toggle,
+  .install-page .nav-toggle,
+  .install-admin-page .nav-toggle,
+  .profile-admin-page .nav-toggle,
+  .notice-admin-page .nav-toggle {
+    display: inline-flex !important;
+  }
+
+  .latest-live-page .latest-header .nav-links,
+  .latest-admin-page .latest-header .nav-links,
+  .news-blog-page .news-blog-header .nav-links,
+  .sns-page .sns-header .nav-links,
+  .profile-page .nav-links,
+  .legal-page .nav-links,
+  .contact-page .nav-links,
+  .paid-page .nav-links,
+  .purchase-page .nav-links,
+  .article-page .nav-links,
+  .install-page .nav-links,
+  .install-admin-page .nav-links,
+  .profile-admin-page .nav-links,
+  .notice-admin-page .nav-links {
+    width: 100% !important;
+    display: none !important;
+    grid-template-columns: 1fr !important;
+    flex-direction: column !important;
+    gap: 8px !important;
+    white-space: normal !important;
+  }
+
+  .latest-live-page .latest-header .nav-links.is-open,
+  .latest-admin-page .latest-header .nav-links.is-open,
+  .news-blog-page .news-blog-header .nav-links.is-open,
+  .sns-page .sns-header .nav-links.is-open,
+  .profile-page .nav-links.is-open,
+  .legal-page .nav-links.is-open,
+  .contact-page .nav-links.is-open,
+  .paid-page .nav-links.is-open,
+  .purchase-page .nav-links.is-open,
+  .article-page .nav-links.is-open,
+  .install-page .nav-links.is-open,
+  .install-admin-page .nav-links.is-open,
+  .profile-admin-page .nav-links.is-open,
+  .notice-admin-page .nav-links.is-open,
+  .latest-live-page .latest-header .nav-links.show,
+  .latest-admin-page .latest-header .nav-links.show,
+  .news-blog-page .news-blog-header .nav-links.show,
+  .sns-page .sns-header .nav-links.show,
+  .profile-page .nav-links.show,
+  .legal-page .nav-links.show,
+  .contact-page .nav-links.show,
+  .paid-page .nav-links.show,
+  .purchase-page .nav-links.show,
+  .article-page .nav-links.show,
+  .install-page .nav-links.show,
+  .install-admin-page .nav-links.show,
+  .profile-admin-page .nav-links.show,
+  .notice-admin-page .nav-links.show {
+    display: flex !important;
+  }
+
+  .latest-live-page .latest-header .nav-links a,
+  .latest-admin-page .latest-header .nav-links a,
+  .news-blog-page .news-blog-header .nav-links a,
+  .sns-page .sns-header .nav-links a,
+  .profile-page .nav-links a,
+  .legal-page .nav-links a,
+  .contact-page .nav-links a,
+  .paid-page .nav-links a,
+  .purchase-page .nav-links a,
+  .article-page .nav-links a,
+  .install-page .nav-links a,
+  .install-admin-page .nav-links a,
+  .profile-admin-page .nav-links a,
+  .notice-admin-page .nav-links a {
+    width: 100% !important;
+    text-align: center !important;
+    justify-content: center !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (max-width: 700px) {
+  .latest-live-page .hero-main h1,
+  .latest-admin-page .hero-main h1,
+  .news-blog-page h1,
+  .sns-page h1,
+  .profile-page h1,
+  .legal-page h1,
+  .contact-page h1,
+  .paid-page h1,
+  .purchase-page h1,
+  .article-page h1,
+  .install-page h1,
+  .install-admin-page h1,
+  .profile-admin-page h1,
+  .notice-admin-page h1 {
+    font-size: clamp(1.2rem, 6vw, 1.8rem) !important;
+    line-height: 1.42 !important;
+  }
+
+  .latest-live-page p,
+  .latest-admin-page p,
+  .news-blog-page p,
+  .sns-page p,
+  .profile-page p,
+  .legal-page p,
+  .contact-page p,
+  .paid-page p,
+  .purchase-page p,
+  .article-page p,
+  .install-page p,
+  .install-admin-page p,
+  .profile-admin-page p,
+  .notice-admin-page p {
+    line-height: 1.7 !important;
+  }
+}
+
+/* Fix: "かんたんガイド" layout stability on platform pages */
+.platform-page .beginner-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+}
+
+@media (max-width: 700px) {
+  .platform-page .beginner-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* Final lock: platform "かんたんガイド" */
+.platform-page .platform-beginner-pack > .beginner-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 12px !important;
+}
+
+@media (max-width: 700px) {
+  .platform-page .platform-beginner-pack > .beginner-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* Outer-side blank space guard (mobile/tablet) */
+@media (max-width: 1024px) {
+  html,
+  body {
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow-x: hidden !important;
+  }
+
+  .latest-wrap,
+  .news-blog-main,
+  .sns-main,
+  .sns-experimental-main,
+  .creator-main,
+  .legal-main,
+  .paid-main,
+  .purchase-main,
+  .article-main,
+  .install-main,
+  .install-admin-main,
+  .profile-admin-main,
+  .notice-admin-main,
+  .platform-guide-wrap,
+  .platform-page > .platform-guide-links,
+  .platform-page .article-footer-back.platform-back {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    box-sizing: border-box !important;
+    padding-left: 8px !important;
+    padding-right: 8px !important;
+  }
+}
+
+/* Profile mobile/tablet: keep title/star away from menu */
+@media (max-width: 980px) {
+  .profile-page .creator-hero-cover {
+    position: relative !important;
+    padding-top: 72px !important;
+  }
+
+  .profile-page .creator-cover-title {
+    position: absolute !important;
+    top: 30px !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    margin: 0 !important;
+    width: auto !important;
+    z-index: 20 !important;
+    text-align: center !important;
+    justify-content: center !important;
+    white-space: nowrap;
+  }
+
+  .profile-page .creator-cover-title::before {
+    display: none !important;
+  }
+
+  .profile-page .creator-cover-title::after {
+    display: none !important;
+  }
+
+  .profile-page .creator-cover-title-star {
+    display: inline-block !important;
+    width: 0.5em !important;
+    visibility: hidden !important;
+    margin-left: 0 !important;
+  }
+
+  .profile-page .creator-cover-menu,
+  .profile-page .creator-cover-menu.split {
+    padding-top: 6px !important;
+  }
+}
+
+/* Final responsive guard: no overlap, readable stacking, hamburger on small screens */
+@media (max-width: 1100px) {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html,
+  body {
+    overflow-x: hidden !important;
+  }
+
+  img,
+  video,
+  svg,
+  canvas,
+  iframe {
+    max-width: 100% !important;
+    height: auto !important;
+  }
+
+  .nav-toggle {
+    display: inline-flex !important;
+  }
+
+  .nav-links {
+    width: 100% !important;
+    display: none !important;
+    grid-template-columns: 1fr !important;
+    flex-direction: column !important;
+    gap: 8px !important;
+    white-space: normal !important;
+  }
+
+  .nav-links.is-open,
+  .nav-links.open,
+  .nav-links.show {
+    display: flex !important;
+  }
+
+  .nav-links a {
+    width: 100% !important;
+    min-width: 0 !important;
+    text-align: center !important;
+    justify-content: center !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+  }
+
+  .hero,
+  .topic-head,
+  .roadmap-ui,
+  .feature-gallery,
+  .micro-steps,
+  .latest-grid,
+  .board-grid,
+  .install-grid,
+  .install-two-column,
+  .creator-stats-layout,
+  .creator-island-grid,
+  .sns-grid-x,
+  .sns-hero-x {
+    grid-template-columns: 1fr !important;
+  }
+
+  .roadmap,
+  .topic,
+  .panel,
+  .feature-card,
+  .micro-step,
+  .board-item,
+  .creator-card,
+  .creator-card-wide {
+    min-width: 0 !important;
+    overflow: hidden !important;
+  }
+}
+
+@media (max-width: 900px) {
+  .platform-page .beginner-grid,
+  .platform-page .platform-beginner-pack > .beginner-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .platform-page .step-row,
+  .platform-page .check-row,
+  .platform-page .install-flow {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+@media (max-width: 700px) {
+  .hanging-quote p,
+  .hanging-quote .jp {
+    white-space: nowrap !important;
+    letter-spacing: 0.005em !important;
+    font-size: clamp(0.88rem, 3.4vw, 1.08rem) !important;
+  }
+}
+
+/* Profile final mobile/tablet fix: hamburger + title overlap */
+@media (max-width: 1100px) {
+  .profile-page .creator-hero-cover {
+    position: relative !important;
+    height: auto !important;
+    min-height: 0 !important;
+    clip-path: none !important;
+    padding: 12px 10px 14px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 8px !important;
+  }
+
+  .profile-page .creator-cover-illust,
+  .profile-page .creator-cover-illust-alt,
+  .profile-page .creator-cover-illust-alt2 {
+    display: none !important;
+  }
+
+  .profile-page .creator-cover-title {
+    order: 1 !important;
+    position: static !important;
+    transform: none !important;
+    margin: 10px auto 2px !important;
+    width: 100% !important;
+    text-align: center !important;
+    justify-content: center !important;
+    z-index: 55 !important;
+    font-size: clamp(1.5rem, 3.8vw, 2rem) !important;
+    line-height: 1.15 !important;
+    white-space: nowrap !important;
+    display: none !important;
+  }
+
+  .profile-page .creator-mobile-title {
+    order: 2 !important;
+    display: grid !important;
+    grid-template-columns: 1fr auto 1fr !important;
+    align-items: center !important;
+    justify-items: center !important;
+    width: min(96%, 560px) !important;
+    gap: 0 !important;
+    margin: 0 auto -2px !important;
+    font-size: clamp(1.05rem, 2.6vw, 1.28rem) !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.08em !important;
+    color: #e6eeff !important;
+    text-shadow: 0 0 10px rgba(230, 238, 255, 0.55) !important;
+    white-space: nowrap !important;
+    z-index: 56 !important;
+    pointer-events: none !important;
+  }
+
+  .profile-page .creator-mobile-left {
+    justify-self: end !important;
+    padding-right: 0.45em !important;
+    white-space: nowrap !important;
+  }
+
+  .profile-page .creator-mobile-right {
+    justify-self: start !important;
+    padding-left: 0.45em !important;
+    white-space: nowrap !important;
+  }
+
+  .profile-page .creator-mobile-star {
+    margin: 0 !important;
+    font-size: 1.08em !important;
+    line-height: 1 !important;
+    text-shadow: 0 0 10px rgba(230, 238, 255, 0.9) !important;
+    justify-self: center !important;
+  }
+
+  .profile-page .creator-mobile-toggle {
+    order: 3 !important;
+    display: inline-flex !important;
+    position: static !important;
+    margin: 0 auto !important;
+    z-index: 60 !important;
+  }
+
+  .profile-page .creator-cover-menu,
+  .profile-page .creator-cover-menu.split {
+    order: 4 !important;
+    display: none !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    grid-template-columns: 1fr !important;
+    gap: 8px !important;
+    transform: none !important;
+    padding-top: 8px !important;
+    margin-top: 8px !important;
+    z-index: 50 !important;
+  }
+
+  .profile-page .creator-cover-menu.is-open,
+  .profile-page .creator-cover-menu.split.is-open {
+    display: grid !important;
+  }
+
+  .profile-page .creator-cover-menu .creator-menu-col,
+  .profile-page .creator-cover-menu.split .creator-menu-col,
+  .profile-page .creator-cover-menu.split .creator-menu-col:first-child,
+  .profile-page .creator-cover-menu.split .creator-menu-col:last-child {
+    width: 100% !important;
+    justify-self: center !important;
+    justify-items: center !important;
+    text-align: center !important;
+    grid-template-columns: 1fr !important;
+    gap: 14px !important;
+  }
+
+  .profile-page .creator-cover-menu a {
+    font-size: clamp(1.1rem, 2.8vw, 1.3rem) !important;
+    line-height: 1.2 !important;
+    padding: 12px 16px !important;
+    white-space: nowrap !important;
+  }
+
+}
+
+@media (max-width: 1100px) {
+  .profile-page .creator-hero-inner {
+    margin-top: 0 !important;
+    padding: 14px !important;
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
+  }
+
+  .profile-page .creator-avatar {
+    top: 0 !important;
+    max-width: 220px !important;
+    margin: 0 auto !important;
+  }
+
+  .profile-page .creator-hero-text {
+    top: 0 !important;
+  }
+
+  .profile-page .creator-island-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+    align-items: stretch !important;
+  }
+
+  .profile-page .island-card {
+    min-width: 0 !important;
+    min-height: 0 !important;
+    padding: 10px !important;
+    gap: 8px !important;
+  }
+
+  .profile-page .island-thumb {
+    margin: 0 0 8px !important;
+    height: clamp(160px, 26vw, 220px) !important;
+    border-radius: 10px !important;
+    overflow: hidden !important;
+  }
+
+  .profile-page .island-thumb svg,
+  .profile-page .island-thumb img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    display: block !important;
+  }
+
+  .profile-page .island-card h3 {
+    font-size: clamp(1rem, 2.1vw, 1.2rem) !important;
+    line-height: 1.28 !important;
+    margin: 0 !important;
+    overflow-wrap: anywhere !important;
+  }
+
+  .profile-page .island-links {
+    gap: 8px !important;
+  }
+
+  .profile-page .island-links a {
+    font-size: clamp(0.92rem, 1.8vw, 1rem) !important;
+    line-height: 1.35 !important;
+    padding: 8px 10px !important;
+  }
+}
+
+@media (max-width: 700px) {
+  .profile-page .creator-island-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .profile-page .island-thumb {
+    height: clamp(180px, 46vw, 260px) !important;
+  }
+}
+
+@media (max-height: 700px) and (max-width: 1100px) {
+  .profile-page .creator-main {
+    padding-top: 10px !important;
+  }
+
+  .profile-page .creator-cover-title {
+    font-size: clamp(1.28rem, 3vw, 1.6rem) !important;
+  }
+
+  .profile-page .creator-cover-menu a {
+    font-size: clamp(1rem, 2.2vw, 1.15rem) !important;
+    padding: 10px 14px !important;
+  }
+}
+
+/* Targeted tablet/fold/hub pass:
+   iPad Mini / Air / Pro / Surface Duo / Galaxy Fold / Nest Hub / Nest Hub Max */
+@media (pointer: coarse) and (max-width: 1366px) {
+  .profile-page .creator-hero-cover {
+    height: auto !important;
+    min-height: 0 !important;
+    clip-path: none !important;
+  }
+
+  .profile-page .creator-mobile-toggle {
+    display: inline-flex !important;
+    position: static !important;
+    margin: 0 auto !important;
+    z-index: 60 !important;
+  }
+
+  .profile-page .creator-mobile-title {
+    display: grid !important;
+    grid-template-columns: 1fr auto 1fr !important;
+    justify-items: center !important;
+    justify-content: center !important;
+    width: min(96%, 560px) !important;
+    margin: 0 auto -2px !important;
+    text-align: center !important;
+  }
+
+  .profile-page .creator-cover-title {
+    position: static !important;
+    transform: none !important;
+    margin: 10px auto 6px !important;
+    text-align: center !important;
+    white-space: nowrap !important;
+  }
+
+  .profile-page .creator-cover-menu,
+  .profile-page .creator-cover-menu.split {
+    display: none !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
+    transform: none !important;
+    z-index: 50 !important;
+  }
+
+  .profile-page .creator-cover-menu.is-open,
+  .profile-page .creator-cover-menu.split.is-open {
+    display: grid !important;
+  }
+
+  .profile-page .creator-cover-menu .creator-menu-col,
+  .profile-page .creator-cover-menu.split .creator-menu-col,
+  .profile-page .creator-cover-menu.split .creator-menu-col:first-child,
+  .profile-page .creator-cover-menu.split .creator-menu-col:last-child {
+    width: 100% !important;
+    grid-template-columns: 1fr !important;
+    justify-items: center !important;
+    text-align: center !important;
+  }
+
+  .profile-page .creator-cover-menu a {
+    width: min(96%, 640px) !important;
+    white-space: nowrap !important;
+  }
+
+  .profile-page .creator-island-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 14px !important;
+  }
+
+  .profile-page .island-card {
+    min-width: 0 !important;
+    padding: 10px !important;
+    gap: 8px !important;
+    overflow: hidden !important;
+  }
+
+  .profile-page .island-thumb {
+    margin: 0 0 8px !important;
+    height: clamp(180px, 24vw, 240px) !important;
+    border-radius: 10px !important;
+    overflow: hidden !important;
+  }
+
+  .profile-page .island-thumb svg,
+  .profile-page .island-thumb img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+  }
+
+  .profile-page .island-card h3,
+  .profile-page .island-links a {
+    overflow-wrap: anywhere !important;
+    word-break: break-word !important;
+  }
+}
+
+@media (pointer: coarse) and (max-width: 900px) {
+  .profile-page .creator-island-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* Readability pass for device widths (iPhone SE -> Nest Hub Max)
+   Menu text stays unchanged; only non-menu text is scaled up. */
+@media (max-width: 1366px) {
+  .profile-page main,
+  .sns-page main,
+  .news-blog-page main,
+  .latest-live-page main,
+  .latest-admin-page main,
+  .legal-page main,
+  .contact-page main,
+  .purchase-page main,
+  .paid-page main,
+  .install-page main,
+  .install-admin-page main,
+  .platform-page main,
+  .article-page main,
+  .profile-admin-page main,
+  .notice-admin-page main {
+    font-size: clamp(16px, 1.18vw, 18px) !important;
+  }
+
+  .profile-page main h1,
+  .sns-page main h1,
+  .news-blog-page main h1,
+  .latest-live-page main h1,
+  .latest-admin-page main h1,
+  .legal-page main h1,
+  .contact-page main h1,
+  .purchase-page main h1,
+  .paid-page main h1,
+  .install-page main h1,
+  .install-admin-page main h1,
+  .platform-page main h1,
+  .article-page main h1,
+  .profile-admin-page main h1,
+  .notice-admin-page main h1 {
+    font-size: clamp(1.72rem, 3.2vw, 2.28rem) !important;
+    line-height: 1.28 !important;
+  }
+
+  .profile-page main h2,
+  .sns-page main h2,
+  .news-blog-page main h2,
+  .latest-live-page main h2,
+  .latest-admin-page main h2,
+  .legal-page main h2,
+  .contact-page main h2,
+  .purchase-page main h2,
+  .paid-page main h2,
+  .install-page main h2,
+  .install-admin-page main h2,
+  .platform-page main h2,
+  .article-page main h2,
+  .profile-admin-page main h2,
+  .notice-admin-page main h2 {
+    font-size: clamp(1.36rem, 2.42vw, 1.86rem) !important;
+    line-height: 1.34 !important;
+  }
+
+  .profile-page main h3,
+  .sns-page main h3,
+  .news-blog-page main h3,
+  .latest-live-page main h3,
+  .latest-admin-page main h3,
+  .legal-page main h3,
+  .contact-page main h3,
+  .purchase-page main h3,
+  .paid-page main h3,
+  .install-page main h3,
+  .install-admin-page main h3,
+  .platform-page main h3,
+  .article-page main h3,
+  .profile-admin-page main h3,
+  .notice-admin-page main h3 {
+    font-size: clamp(1.15rem, 2.02vw, 1.42rem) !important;
+    line-height: 1.38 !important;
+  }
+
+  .profile-page main p,
+  .profile-page main li,
+  .profile-page main label,
+  .sns-page main p,
+  .sns-page main li,
+  .sns-page main label,
+  .news-blog-page main p,
+  .news-blog-page main li,
+  .news-blog-page main label,
+  .latest-live-page main p,
+  .latest-live-page main li,
+  .latest-live-page main label,
+  .latest-admin-page main p,
+  .latest-admin-page main li,
+  .latest-admin-page main label,
+  .legal-page main p,
+  .legal-page main li,
+  .legal-page main label,
+  .contact-page main p,
+  .contact-page main li,
+  .contact-page main label,
+  .purchase-page main p,
+  .purchase-page main li,
+  .purchase-page main label,
+  .paid-page main p,
+  .paid-page main li,
+  .paid-page main label,
+  .install-page main p,
+  .install-page main li,
+  .install-page main label,
+  .install-admin-page main p,
+  .install-admin-page main li,
+  .install-admin-page main label,
+  .platform-page main p,
+  .platform-page main li,
+  .platform-page main label,
+  .article-page main p,
+  .article-page main li,
+  .article-page main label,
+  .profile-admin-page main p,
+  .profile-admin-page main li,
+  .profile-admin-page main label,
+  .notice-admin-page main p,
+  .notice-admin-page main li,
+  .notice-admin-page main label,
+  .profile-page main dt,
+  .profile-page main dd,
+  .sns-page main dt,
+  .sns-page main dd,
+  .news-blog-page main dt,
+  .news-blog-page main dd,
+  .latest-live-page main dt,
+  .latest-live-page main dd,
+  .latest-admin-page main dt,
+  .latest-admin-page main dd,
+  .legal-page main dt,
+  .legal-page main dd,
+  .contact-page main dt,
+  .contact-page main dd,
+  .purchase-page main dt,
+  .purchase-page main dd,
+  .paid-page main dt,
+  .paid-page main dd,
+  .install-page main dt,
+  .install-page main dd,
+  .install-admin-page main dt,
+  .install-admin-page main dd,
+  .platform-page main dt,
+  .platform-page main dd,
+  .article-page main dt,
+  .article-page main dd,
+  .profile-admin-page main dt,
+  .profile-admin-page main dd,
+  .notice-admin-page main dt,
+  .notice-admin-page main dd {
+    font-size: clamp(1rem, 1.34vw, 1.12rem) !important;
+    line-height: 1.72 !important;
+  }
+}
+
+@media (max-width: 700px) {
+  .profile-page main,
+  .sns-page main,
+  .news-blog-page main,
+  .latest-live-page main,
+  .latest-admin-page main,
+  .legal-page main,
+  .contact-page main,
+  .purchase-page main,
+  .paid-page main,
+  .install-page main,
+  .install-admin-page main,
+  .platform-page main,
+  .article-page main,
+  .profile-admin-page main,
+  .notice-admin-page main {
+    font-size: 16px !important;
+  }
+
+  .profile-page main p,
+  .profile-page main li,
+  .profile-page main label,
+  .sns-page main p,
+  .sns-page main li,
+  .sns-page main label,
+  .news-blog-page main p,
+  .news-blog-page main li,
+  .news-blog-page main label,
+  .latest-live-page main p,
+  .latest-live-page main li,
+  .latest-live-page main label,
+  .latest-admin-page main p,
+  .latest-admin-page main li,
+  .latest-admin-page main label,
+  .legal-page main p,
+  .legal-page main li,
+  .legal-page main label,
+  .contact-page main p,
+  .contact-page main li,
+  .contact-page main label,
+  .purchase-page main p,
+  .purchase-page main li,
+  .purchase-page main label,
+  .paid-page main p,
+  .paid-page main li,
+  .paid-page main label,
+  .install-page main p,
+  .install-page main li,
+  .install-page main label,
+  .install-admin-page main p,
+  .install-admin-page main li,
+  .install-admin-page main label,
+  .platform-page main p,
+  .platform-page main li,
+  .platform-page main label,
+  .article-page main p,
+  .article-page main li,
+  .article-page main label,
+  .profile-admin-page main p,
+  .profile-admin-page main li,
+  .profile-admin-page main label,
+  .notice-admin-page main p,
+  .notice-admin-page main li,
+  .notice-admin-page main label {
+    font-size: 1.04rem !important;
+    line-height: 1.74 !important;
   }
 }
