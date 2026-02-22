@@ -1179,7 +1179,7 @@
     <section class="topics">
       <section class="feature-gallery">
         <article class="feature-card fort14-white">
-          <img src="Image/Fort_14.jpg" alt="ステップ画像 1" loading="lazy" />
+          <img src="Image/Fort_33.jpg" alt="ステップ画像 1" loading="lazy" />
         </article>
         <article class="feature-card">
           <img src="Image/Fort_10.jpg" alt="ステップ画像 2" loading="lazy" />
@@ -1197,7 +1197,7 @@
           <img src="Image/Fort_25.jpg" alt="追加画像 1" loading="lazy" />
         </article>
         <article class="feature-card">
-          <img src="Image/Fort_30.jpg" alt="追加画像 2" loading="lazy" />
+          <img src="Image/Fort_32.jpg" alt="追加画像 2" loading="lazy" />
         </article>
         <article class="feature-card">
           <img src="Image/Fort_27.jpg" alt="追加画像 3" loading="lazy" />
@@ -1346,8 +1346,8 @@
 
   <script>
     (() => {
-      const fort14Image = document.querySelector('img[src$="Fort_14.jpg"]');
-      if (!fort14Image) return;
+      const fort33Image = document.querySelector('img[src$="Fort_33.jpg"]');
+      if (!fort33Image) return;
 
       const convertDarkBgToWhite = (img) => {
         const canvas = document.createElement('canvas');
@@ -1372,10 +1372,10 @@
         img.src = canvas.toDataURL('image/png');
       };
 
-      if (fort14Image.complete) {
-        convertDarkBgToWhite(fort14Image);
+      if (fort33Image.complete) {
+        convertDarkBgToWhite(fort33Image);
       } else {
-        fort14Image.addEventListener('load', () => convertDarkBgToWhite(fort14Image), { once: true });
+        fort33Image.addEventListener('load', () => convertDarkBgToWhite(fort33Image), { once: true });
       }
     })();
   </script>
