@@ -9,7 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600;700&amp;family=Space+Grotesk:wght@400;600;700&amp;display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
-<body>
+<body class="index-page">
   <div class="glow" aria-hidden="true"></div>
   <!-- === ヘッダー / ヒーロー ここから === -->
   <header class="site-header" data-frame="01">
@@ -23,7 +23,7 @@
     </div>
     <nav class="nav">
       <div class="logo">
-        <img class="logo-image" src="../Downloads/TORANOBU_Icon_X.jpg" alt="UEFN &amp; Verse Studio ロゴ" />
+        <img class="logo-image" src="Downloads/TORANOBU_Icon_X.jpg" alt="UEFN &amp; Verse Studio ロゴ" />
         <span class="logo-text">TORANOBU_GAME</span>
       </div>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="navLinks">
@@ -67,7 +67,7 @@
         <span class="ball ball-12"></span>
       </div>
       <div class="hero-text hero-spotlight">
-        <p class="hero-caption">島クリエイターのための専門サイト</p>
+        <p class="hero-caption">島クリエイター専門サイト</p>
         <div class="hero-icons">
           <div class="hero-chip">
             <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -92,7 +92,7 @@
             <span>Verse Coding</span>
           </div>
         </div>
-        <h1>初心者入門<span class="amp-spacer">&amp;</span>中級者への道<br><span>Fortniteで島を作るためのUEFN講座 or Verseプログラミング</span></h1>
+        <h1 class="hero-main-title">初心者入門<br><span class="amp-stack">&amp;</span><br>中級者入門<br><span class="hero-main-sub">Fortniteで島を作るためのUEFN講座 or Verse技術</span></h1>
         <p class="lead">
           UEFNのアセット同士の連携方法からVerseでの実装をコピペで実現など、簡単にゲーム内に取り込めます。
         </p>
@@ -127,34 +127,26 @@
         <p class="shorts-kicker">
           <span class="new-badge">NEW</span>
           <span class="shorts-kicker-text">最新作ショート動画</span>
-          <span class="new-badge">NEW</span>
         </p>
         <h2 id="shortsTitle">最新作ショート動画</h2>
         <p id="shortsDesc">制作した最新のゲームを、ショート動画と情報で大きく紹介します。</p>
       </div>
       <div class="featured-grid single">
         <div class="card featured-card">
-          <div id="shortsInfo" class="shorts-info">
-            <h3>公開前のタイトル</h3>
-            <p class="note">管理者ページから動画と情報を更新できます。</p>
-          </div>
-          <div class="featured-media-wrap">
-            <div id="shortsFeatured" class="featured-media placeholder">
-              <span>最新ショート動画を準備中</span>
+          <div class="shorts-focus-frame">
+            <div id="shortsInfo" class="shorts-info">
+              <h3>公開前のタイトル</h3>
+              <p class="note">管理者ページから動画と情報を更新できます。</p>
             </div>
-          </div>
-          <div class="shorts-main-thumb">
-            <img id="shortMainThumbView" alt="メインサムネイル" />
-          </div>
-          <div id="shortsExtras" class="shorts-extras"></div>
-          <div class="thumb-row-card">
-            <div class="thumb-row-title">〜ゲーム内ステージ一部〜</div>
-          <div class="thumb-row">
-            <img id="shortThumbTLView" class="short-corner" alt="左上サムネイル" />
-            <img id="shortThumbBRView" class="short-corner" alt="右下サムネイル" />
-            <img id="shortThumbBLView" class="short-corner" alt="左下サムネイル" />
-            <img id="shortThumbTRView" class="short-corner" alt="右上サムネイル" />
-          </div>
+            <div class="featured-media-wrap">
+              <div id="shortsFeatured" class="featured-media placeholder">
+                <span>最新ショート動画を準備中</span>
+              </div>
+            </div>
+            <div class="shorts-main-thumb">
+              <img id="shortMainThumbView" alt="メインサムネイル" />
+            </div>
+            <div id="shortsExtras" class="shorts-extras"></div>
           </div>
         </div>
       </div>
@@ -177,7 +169,7 @@
 
     <div class="section-space-gap">
       <div class="space-gap-title">
-        <span style="--h:0deg">フ</span><span style="--h:14deg">ォ</span><span style="--h:28deg">ー</span><span style="--h:42deg">ト</span><span style="--h:56deg">ナ</span><span style="--h:70deg">イ</span><span style="--h:84deg">ト</span><span style="--h:98deg">の</span><span style="--h:112deg">オ</span><span style="--h:126deg">リ</span><span style="--h:140deg">ジ</span><span style="--h:154deg">ナ</span><span style="--h:168deg">ル</span><span style="--h:182deg">の</span><span style="--h:196deg">島</span><span style="--h:210deg">で</span><span style="--h:224deg">す</span><span style="--h:238deg">ぐ</span><span style="--h:252deg">実</span><span style="--h:266deg">装</span><span style="--h:280deg">で</span><span style="--h:294deg">き</span><span style="--h:308deg">る</span><span style="--h:322deg">技</span><span style="--h:336deg">術</span>
+        <span style="--h:0deg">す</span><span style="--h:14deg">ぐ</span><span style="--h:28deg">に</span><span style="--h:42deg">実</span><span style="--h:56deg">装</span><span style="--h:70deg">で</span><span style="--h:84deg">き</span><span style="--h:98deg">る</span><span style="--h:112deg">技</span><span style="--h:126deg">術</span>
       </div>
       <div class="space-gap-arrows" aria-hidden="true">
         <span>↓</span>
@@ -190,7 +182,7 @@
     <section id="notes" class="section alt notes-section section-with-bg" data-frame="05">
       <div class="section-title center-title large-title">
         <h2>UEFN</h2>
-        <p>UEFN内のアセットを組み合わせてゲーム内に取り込める記事一覧です。</p>
+        <p>アセットの組み合わせの記事一覧です。</p>
       </div>
       <div id="uefnCompactList" class="grid compact-grid"></div>
       <p id="uefnCompactEmpty" class="note">UEFN記事はまだありません。</p>
@@ -208,7 +200,7 @@
     <section id="verse" class="section alt section-with-bg" data-frame="06">
       <div class="section-title center-title large-title">
         <h2>Verse</h2>
-        <p>Verseスクリプトの実装例や解説をまとめています。</p>
+        <p>実装例の記事一覧です。</p>
       </div>
       <div id="verseCompactList" class="grid compact-grid"></div>
       <p id="verseCompactEmpty" class="note">Verse記事はまだありません。</p>
@@ -292,7 +284,7 @@
           <section class="footer-424-col footer-424-center footer-logo-col">
             <div class="footer-logo-wrap">
               <div class="footer-logo-stack">
-                <img class="footer-logo-img" src="../Downloads/TORANOBU_Icon_X.jpg" alt="TORANOBU_GAME ロゴ" />
+                <img class="footer-logo-img" src="Downloads/TORANOBU_Icon_X.jpg" alt="TORANOBU_GAME ロゴ" />
                 <p class="footer-logo-text" aria-label="TORANOBU_GAME">
                   <span>T</span><span>O</span><span>R</span><span>A</span><span>N</span><span>O</span><span>B</span><span>U</span><span>_</span><span>G</span><span>A</span><span>M</span><span>E</span>
                 </p>

@@ -1126,7 +1126,7 @@
     <nav class="nav nav-center">
       <div class="nav-brand">
         <div class="logo">
-          <img class="logo-image" src="../Downloads/TORANOBU_Icon_X.jpg" alt="UEFN &amp; Verse Studio ロゴ" />
+          <img class="logo-image" src="Downloads/TORANOBU_Icon_X.jpg" alt="UEFN &amp; Verse Studio ロゴ" />
           <span class="logo-text">TORANOBU_GAME</span>
         </div>
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="navLinks">
@@ -1344,41 +1344,6 @@
     </section>
   </main>
 
-  <script>
-    (() => {
-      const fort33Image = document.querySelector('img[src$="Fort_33.jpg"]');
-      if (!fort33Image) return;
-
-      const convertDarkBgToWhite = (img) => {
-        const canvas = document.createElement('canvas');
-        const ctx = canvas.getContext('2d');
-        if (!ctx || !img.naturalWidth || !img.naturalHeight) return;
-        canvas.width = img.naturalWidth;
-        canvas.height = img.naturalHeight;
-        ctx.drawImage(img, 0, 0);
-        const frame = ctx.getImageData(0, 0, canvas.width, canvas.height);
-        const data = frame.data;
-        for (let i = 0; i < data.length; i += 4) {
-          const r = data[i];
-          const g = data[i + 1];
-          const b = data[i + 2];
-          if (r < 85 && g < 85 && b < 85) {
-            data[i] = 255;
-            data[i + 1] = 255;
-            data[i + 2] = 255;
-          }
-        }
-        ctx.putImageData(frame, 0, 0);
-        img.src = canvas.toDataURL('image/png');
-      };
-
-      if (fort33Image.complete) {
-        convertDarkBgToWhite(fort33Image);
-      } else {
-        fort33Image.addEventListener('load', () => convertDarkBgToWhite(fort33Image), { once: true });
-      }
-    })();
-  </script>
   <script src="app.js"></script>
 </body>
 </html>

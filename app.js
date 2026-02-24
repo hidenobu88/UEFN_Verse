@@ -140,7 +140,26 @@ const injectResponsiveSafetyCss = () => {
   document.head.appendChild(style);
 };
 
-injectResponsiveSafetyCss();
+// Disabled to prevent cross-device style bleed between PC/iPhone/iPad tuning.
+// injectResponsiveSafetyCss();
+
+const applyViewportProfile = () => {
+  const w = window.innerWidth;
+  const coarse = window.matchMedia("(pointer: coarse)").matches;
+  let profile = "desktop";
+  if (w <= 375) profile = "iphone-se";
+  else if (w <= 599) profile = "phone-wide";
+  else if (w <= 767) profile = "fold-duo";
+  else if (w <= 912) profile = "ipad-portrait";
+  else if (w <= 1024) profile = "nest-hub";
+  else if (w <= 1279 && !coarse) profile = "pc";
+  else if (w <= 1366 && coarse) profile = "nest-hub-max";
+  document.documentElement.setAttribute("data-vp", profile);
+  document.body?.setAttribute("data-vp", profile);
+};
+
+applyViewportProfile();
+window.addEventListener("resize", applyViewportProfile);
 
 const enforcePlatformBeginnerGrid = () => {
   const grids = document.querySelectorAll(".platform-page .beginner-grid");
@@ -401,10 +420,10 @@ const shortsArchiveAdminEmpty = document.getElementById("shortsArchiveAdminEmpty
 const shortsArchiveAdminPager = document.getElementById("shortsArchiveAdminPager");
 const thumbDrops = document.querySelectorAll(".thumb-drop");
 const thumbClearButtons = document.querySelectorAll("[data-clear]");
-const purchaseModal = document.getElementById("purchaseModal");
-const purchaseConfirm = document.getElementById("purchaseConfirm");
-const purchaseCancel = document.getElementById("purchaseCancel");
-const purchasePrice = document.getElementById("purchasePrice");
+let purchaseModal = document.getElementById("purchaseModal");
+let purchaseConfirm = document.getElementById("purchaseConfirm");
+let purchaseCancel = document.getElementById("purchaseCancel");
+let purchasePrice = document.getElementById("purchasePrice");
 const shortsTitle = document.getElementById("shortsTitle");
 const shortsDesc = document.getElementById("shortsDesc");
 const shortsInfo = document.getElementById("shortsInfo");
@@ -919,7 +938,50 @@ const hasPurchased = (type, id) => {
   return localStorage.getItem(key) === "true";
 };
 
+const ensurePurchaseModal = () => {
+  if (purchaseModal) return purchaseModal;
+  const modal = document.createElement("div");
+  modal.id = "purchaseModal";
+  modal.className = "modal is-hidden";
+  modal.setAttribute("role", "dialog");
+  modal.setAttribute("aria-modal", "true");
+  modal.setAttribute("aria-labelledby", "purchaseModalTitle");
+  modal.innerHTML = `
+    <div class="modal-card purchase-modal-card">
+      <p class="modal-kicker">PURCHASE CHECK</p>
+      <h3 id="purchaseModalTitle">内容を確認して次へ進みますか？</h3>
+      <p class="modal-copy">このあと決済ページへ移動します。タイトルと価格を確認してから進んでください。</p>
+      <p id="purchasePrice" class="modal-price is-hidden"></p>
+      <div class="modal-actions">
+        <button id="purchaseConfirm" class="cta" type="button">購入する</button>
+        <button id="purchaseCancel" class="ghost" type="button">キャンセル</button>
+      </div>
+    </div>
+  `;
+  document.body.appendChild(modal);
+  purchaseModal = modal;
+  purchaseConfirm = document.getElementById("purchaseConfirm");
+  purchaseCancel = document.getElementById("purchaseCancel");
+  purchasePrice = document.getElementById("purchasePrice");
+  purchaseConfirm?.addEventListener("click", () => {
+    const type = purchaseModal?.dataset.type || "";
+    const target = purchaseModal?.dataset.target || "";
+    const id = purchaseModal?.dataset.id || "";
+    const price = purchaseModal?.dataset.price || "";
+    const title = purchaseModal?.dataset.title || "";
+    closePurchaseModal();
+    const mockUrl = buildMockStripeUrl(type, id, target, price, title);
+    location.href = mockUrl;
+  });
+  purchaseCancel?.addEventListener("click", () => closePurchaseModal());
+  purchaseModal?.addEventListener("click", (event) => {
+    if (event.target === purchaseModal) closePurchaseModal();
+  });
+  return purchaseModal;
+};
+
 const openPurchaseModal = (type, target, id) => {
+  ensurePurchaseModal();
   let price = "";
   let title = "";
   if (type === "uefn") {
@@ -931,26 +993,7 @@ const openPurchaseModal = (type, target, id) => {
     price = item?.listPrice || "";
     title = item?.title || "";
   }
-  if (!purchaseModal) {
-    const value = Number(price);
-    const priceLabel =
-      price && Number.isFinite(value)
-        ? `¥${value.toLocaleString()}`
-        : price
-          ? `¥${price}`
-          : "未設定";
-    const info = [
-      "この内容を確認して次へ進みますか？",
-      title ? `タイトル: ${title}` : "",
-      `価格: ${priceLabel}`,
-    ]
-      .filter(Boolean)
-      .join("\n");
-    if (!window.confirm(info)) return;
-    const mockUrl = buildMockStripeUrl(type, id, target, price, title);
-    location.href = mockUrl;
-    return;
-  }
+  if (!purchaseModal) return;
   purchaseModal.dataset.type = type || "";
   purchaseModal.dataset.target = target || "";
   purchaseModal.dataset.id = id || "";
@@ -2036,22 +2079,73 @@ const renderShortsIndex = () => {
       shortsInfo.innerHTML = "";
       const title = document.createElement("h3");
       const rawTitle = featured.title || "";
-      const markers = ["あなた VS 悪者（クラブ編）", "あなた VS　悪者（クラブ編）"];
       let displayTitle = rawTitle;
-      markers.forEach((marker) => {
-        if (displayTitle.includes(marker) && !displayTitle.includes("\n")) {
-          displayTitle = displayTitle.replace(marker, `${marker}\n`);
+      if (rawTitle.includes("あなた") && rawTitle.includes("悪者") && rawTitle.includes("クラブ編")) {
+        displayTitle = displayTitle.replace(
+          /あなた\s*[Vv][Ss]?\s*悪者\s*[〜~\- ]*（?クラブ編）?/g,
+          "あなた vs 悪者\n（クラブ編）"
+        );
+        displayTitle = displayTitle.replace(
+          /(You\s*vs\.?\s*The[^\n〜~]*)(\s*[〜~]\s*Club Edition\s*[〜~])?/gi,
+          (_m, p1) => `${p1}\n〜Club Edition〜`
+        );
+      }
+      const lines = displayTitle
+        .split("\n")
+        .map((line) => line.trim())
+        .filter(Boolean);
+      const normalizedLines = [];
+      let hasClubEditionLine = false;
+      lines.forEach((line) => {
+        if (/^you\s*vs\.?/i.test(line)) return;
+        if (/club\s*edition/i.test(line)) {
+          if (hasClubEditionLine) return;
+          hasClubEditionLine = true;
+          normalizedLines.push("〜Club Edition〜");
+          return;
         }
+        normalizedLines.push(line);
       });
-      title.textContent = displayTitle;
-      if (featured.titleSize) {
+      if (normalizedLines.length > 1) {
+        title.textContent = "";
+        normalizedLines.forEach((line, idx) => {
+          const span = document.createElement("span");
+          span.className = "shorts-title-line";
+          if (idx === 0 && line.includes("あなた") && line.includes("悪者")) {
+            span.classList.add("shorts-title-line-nowrap");
+          }
+          span.textContent = line;
+          title.appendChild(span);
+          if (idx < normalizedLines.length - 1) {
+            title.appendChild(document.createElement("br"));
+          }
+        });
+      } else {
+        title.textContent = normalizedLines[0] || displayTitle;
+      }
+      const isIPhoneSEViewport = window.matchMedia("(max-width: 375px)").matches;
+      if (featured.titleSize && !isIPhoneSEViewport) {
         title.style.setProperty("font-size", `${featured.titleSize}px`, "important");
       }
       shortsInfo.appendChild(title);
       const summary = document.createElement("p");
       summary.className = "note";
-      summary.textContent = featured.summary;
-      if (featured.summarySize) {
+      const noWrapLead = "ある平和な一日。";
+      const summaryText = featured.summary || "";
+      if (summaryText.includes(noWrapLead)) {
+        const leadIndex = summaryText.indexOf(noWrapLead);
+        const beforeLead = summaryText.slice(0, leadIndex);
+        const afterLead = summaryText.slice(leadIndex + noWrapLead.length);
+        if (beforeLead) summary.appendChild(document.createTextNode(beforeLead));
+        const leadSpan = document.createElement("span");
+        leadSpan.className = "summary-nowrap";
+        leadSpan.textContent = noWrapLead;
+        summary.appendChild(leadSpan);
+        if (afterLead) summary.appendChild(document.createTextNode(afterLead));
+      } else {
+        summary.textContent = summaryText;
+      }
+      if (featured.summarySize && !isIPhoneSEViewport) {
         summary.style.setProperty("font-size", `${featured.summarySize}px`, "important");
       }
       shortsInfo.appendChild(summary);
@@ -2173,8 +2267,8 @@ const renderShortsMeta = () => {
   const meta = getShortsMeta();
   if (shortsTitle) {
     shortsTitle.textContent = meta?.title ?? "";
-    shortsTitle.style.fontSize = "88px";
-    shortsTitle.style.lineHeight = "1.05";
+    shortsTitle.style.removeProperty("font-size");
+    shortsTitle.style.removeProperty("line-height");
   }
   if (shortsDesc) {
     shortsDesc.textContent = meta?.desc ?? "";
@@ -3526,6 +3620,17 @@ renderShortArchiveAdmin();
 renderArticles("uefn");
 renderArticles("verse");
 
+let shortsResponsiveRerenderTimer = null;
+window.addEventListener("resize", () => {
+  if (!shortsFeatured) return;
+  if (shortsResponsiveRerenderTimer) {
+    clearTimeout(shortsResponsiveRerenderTimer);
+  }
+  shortsResponsiveRerenderTimer = setTimeout(() => {
+    renderShortsIndex();
+  }, 80);
+});
+
 const PROFILE_KEY = "jsls_profile_data";
 
 const escapeHtml = (value) =>
@@ -3785,7 +3890,7 @@ const initProfileAdmin = () => {
     if (inputs.creatorCode) inputs.creatorCode.value = data.creatorCode || "toranobu_game";
     if (inputs.location) inputs.location.value = data.location || "Japan";
     if (inputs.focus) inputs.focus.value = data.focus || "UEFN / Verse";
-    if (inputs.avatarImage) inputs.avatarImage.value = data.avatarImage || "../Downloads/TORANOBU_Icon_X.jpg";
+    if (inputs.avatarImage) inputs.avatarImage.value = data.avatarImage || "Downloads/TORANOBU_Icon_X.jpg";
     if (inputs.slotImage) inputs.slotImage.value = data.slotImage || "Image/SpongeBob.jpg";
     if (inputs.intro) inputs.intro.value = data.intro || "";
     if (inputs.history) inputs.history.value = (data.history || []).join("\n");

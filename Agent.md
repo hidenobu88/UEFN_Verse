@@ -21,6 +21,30 @@ HTMLはシンプルに書く
 - Tablet: 768x1024, 820x1180, 810x1080, 834x1194, 744x1133, 800x1280
 基準端末は「世界的によく使われている端末サイズ」を最優先にして対応すること。
 
+## Frequently Used Device List (DevTools Baseline)
+レスポンシブ対応時は次の端末サイズを基準にする。
+- iPhone SE: 375x667
+- iPhone XR: 414x896
+- iPhone 12 Pro: 390x844
+- iPhone 14 Pro Max: 430x932
+- Pixel 7: 412x915
+- Samsung Galaxy S8+: 360x740
+- Samsung Galaxy S20 Ultra: 412x915
+- Galaxy Fold: 280x653
+- Surface Duo: 540x720
+- iPad Mini: 768x1024
+- iPad Air: 820x1180
+- iPad Pro: 1024x1366
+- Nest Hub: 1024x600
+- Nest Hub Max: 1280x800
+
+## Device-Scoped Editing Rule
+レスポンシブ修正は「指定されたデバイス幅のみ」編集すること。
+- 指示が `iPhone SE` の場合: `max-width: 375px`（必要なら高さ条件を追加）だけ編集する。
+- 指示が `PC` の場合: PC用メディアクエリだけ編集し、モバイル/タブレット側は変更しない。
+- 指示されたデバイス以外のルールは、追加・修正・削除しない。
+- 共通スタイル（ベースセレクタ）を変更する場合は、事前確認を取る。
+
 ## Stability First Rule
 ページが崩れないことを最優先に作成してください。アニメーションや複雑な表現でも、ページが崩れる可能性があるなら採用しなくてよいです。基本的には安全な設計を心がけてください。
 

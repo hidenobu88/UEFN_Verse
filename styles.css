@@ -2419,12 +2419,12 @@ details[open] summary {
     radial-gradient(140% 120% at 10% 0%, rgba(76, 212, 198, 0.08), transparent 65%),
     radial-gradient(130% 120% at 90% 0%, rgba(255, 209, 102, 0.07), transparent 65%),
     rgba(16, 22, 30, 0.4);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  box-shadow: 0 20px 48px rgba(3, 10, 18, 0.35);
+  border: none;
+  box-shadow: none;
 }
 
 .featured-card::before {
-  content: "";
+  content: none;
   position: absolute;
   inset: 12px;
   border-radius: 20px;
@@ -2433,7 +2433,7 @@ details[open] summary {
 }
 
 .featured-card::after {
-  content: "";
+  content: none;
   position: absolute;
   inset: 0;
   border-radius: 26px;
@@ -11788,6 +11788,116 @@ details[open] summary {
   }
 }
 
+@media (min-width: 1200px) {
+  .index-page .hero-main-title > br:nth-of-type(1),
+  .index-page .hero-main-title > br:nth-of-type(2) {
+    display: none;
+  }
+
+  .index-page .hero-main-title .amp-stack {
+    display: inline;
+    margin: 0 0.28em;
+  }
+
+  .index-page .hero-main-title .hero-main-sub {
+    font-size: 0 !important;
+    line-height: 1.55;
+  }
+
+  .index-page .hero-main-title .hero-main-sub::before {
+    content: "Fortniteで島を作るためのUEFN講座 or Verseプログラミング";
+    font-size: 1.48rem;
+  }
+
+  #shortsInfo h3 {
+    white-space: nowrap;
+    max-width: min(100%, 920px);
+    margin-left: auto;
+    margin-right: auto;
+    font-size: clamp(22px, 2vw, 32px) !important;
+    line-height: 1.2 !important;
+    text-align: center;
+  }
+
+  #shortsInfo h3 .shorts-title-line {
+    display: inline;
+  }
+
+  #shortsInfo h3 br {
+    display: none;
+  }
+
+  .shorts-island {
+    font-size: 28px;
+    gap: 10px;
+    padding: 10px 20px;
+  }
+
+  .shorts-island-label,
+  .shorts-island-code {
+    font-size: 28px;
+  }
+
+  .space-gap-title span {
+    display: none;
+  }
+
+  .space-gap-title::before {
+    content: "フォートナイトのオリジナルの島で簡単に実装できる技術";
+    display: inline-block;
+    background: linear-gradient(90deg, #ff3b30, #ff9500, #ffcc00, #34c759, #00c7be, #007aff, #5856d6, #af52de);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .index-page .hero-caption {
+    font-size: 40px;
+  }
+
+  .index-page .hero-caption::before {
+    content: "島クリエイターのための専門サイト";
+  }
+
+  .index-page .hero-caption {
+    font-size: 0 !important;
+    line-height: 1.15;
+    margin-top: 40px !important;
+  }
+
+  .index-page .hero-caption::before {
+    font-size: 44px;
+  }
+
+  .index-page .hero-icons {
+    margin-top: 28px;
+  }
+
+  #notes .section-title p,
+  #verse .section-title p {
+    font-size: 1.3rem;
+    line-height: 1.75;
+  }
+
+  .shorts-info .note::before {
+    font-size: 16px;
+    padding: 8px 14px;
+  }
+
+  .shorts-kicker::after {
+    content: "NEW";
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #ffd166, #ff6fd8);
+    color: #0b0f1d;
+    font-weight: 800;
+    font-size: 16px;
+    letter-spacing: 0.2em;
+    animation: newPulse 1.6s ease-in-out infinite;
+  }
+}
+
 /* Page-level responsive hardening */
 @media (max-width: 1024px) {
   .profile-page .creator-main,
@@ -12280,7 +12390,9 @@ details[open] summary {
   }
 
   .profile-page .creator-cover-title-star {
-    display: inline-block !important;
+    display: block !important;
+    width: fit-content !important;
+    max-width: calc(100% - 12px) !important;
     width: 0.5em !important;
     visibility: hidden !important;
     margin-left: 0 !important;
@@ -12601,6 +12713,638 @@ details[open] summary {
   .profile-page .creator-cover-menu a {
     font-size: clamp(1rem, 2.2vw, 1.15rem) !important;
     padding: 10px 14px !important;
+  }
+}
+
+/* iPhone SE only */
+@media (max-width: 375px) {
+  .logo {
+    width: 100% !important;
+    justify-content: center !important;
+    margin: 0 auto !important;
+    transform: translateX(-14px) !important;
+  }
+
+  .logo-text {
+    font-size: 1.16rem !important;
+  }
+
+  .platform-accordion {
+    width: 100% !important;
+    margin: 18px auto 0 !important;
+    display: grid !important;
+    justify-items: center !important;
+  }
+
+  .platform-accordion summary {
+    margin-top: 10px !important;
+    text-align: center !important;
+  }
+
+  .platform-accordion .platform-list a {
+    font-size: 13px !important;
+  }
+
+  .shorts-kicker {
+    display: inline-flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 6px !important;
+    flex-wrap: nowrap !important;
+  }
+
+  .new-badge {
+    margin-bottom: 8px !important;
+  }
+
+  .shorts-kicker-text {
+    font-size: 30px !important;
+    line-height: 1.08 !important;
+    white-space: nowrap !important;
+    letter-spacing: 0.06em !important;
+  }
+
+  #shortsInfo h3 {
+    font-size: 20px !important;
+    line-height: 1.35 !important;
+    margin-bottom: 24px !important;
+    display: inline-block !important;
+    padding: 8px 16px !important;
+    border: 1px solid rgba(230, 238, 255, 0.45) !important;
+    border-radius: 12px !important;
+    background: rgba(10, 18, 38, 0.18) !important;
+    white-space: nowrap !important;
+    text-align: center !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  #shortsInfo h3 .shorts-title-line {
+    display: inline !important;
+    font-size: inherit !important;
+  }
+
+  #shortsInfo h3 .shorts-title-line:last-of-type {
+    display: block !important;
+    margin-top: 2px !important;
+  }
+
+  #shortsInfo h3 .shorts-title-line::after {
+    content: " " !important;
+  }
+
+  #shortsInfo h3 .shorts-title-line:last-of-type::after {
+    content: "" !important;
+  }
+
+  #shortsInfo h3 br {
+    display: none !important;
+  }
+
+  #shortsInfo h3 .shorts-title-line-nowrap {
+    white-space: nowrap !important;
+  }
+
+  .shorts-island {
+    white-space: nowrap !important;
+    flex-wrap: nowrap !important;
+  }
+
+  .shorts-island-label,
+  .shorts-island-code {
+    white-space: nowrap !important;
+  }
+
+  .featured-grid.single .featured-card {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    justify-items: center !important;
+  }
+
+  .shorts-info .note {
+    width: calc(100% - 12px) !important;
+    max-width: calc(100% - 12px) !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    margin-top: 46px !important;
+    font-size: 18px !important;
+    line-height: 1.75 !important;
+    padding-left: 14px !important;
+    padding-right: 14px !important;
+    text-align: center !important;
+  }
+
+  .shorts-info,
+  #shortsInfo,
+  #shortsInfo .note,
+  #shortsInfo .note::before {
+    text-align: center !important;
+  }
+
+  .shorts-info .note::before {
+    content: "あらすじ / ストーリー" !important;
+    white-space: nowrap !important;
+    line-height: 1 !important;
+    text-align: center !important;
+    padding: 7px 12px !important;
+    font-size: 14px !important;
+  }
+
+  #shortsInfo,
+  #shortsInfo h3,
+  .featured-media-wrap,
+  #shortsFeatured,
+  .shorts-main-thumb,
+  #shortMainThumbView,
+  #shortsExtras,
+  .shorts-extras {
+    text-align: center !important;
+    justify-self: center !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  #shortsInfo {
+    width: 100% !important;
+    display: grid !important;
+    justify-items: center !important;
+    place-items: center !important;
+    margin-top: 2px !important;
+    transform: translateY(-24px) !important;
+  }
+
+  #shortsInfo h3,
+  .shorts-info .note {
+    position: relative !important;
+    left: auto !important;
+    right: auto !important;
+    transform: none !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  .featured-card .featured-media-wrap {
+    width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    justify-self: center !important;
+  }
+
+  #shortsTitleBlock,
+  .featured-grid.single,
+  .featured-grid.single .featured-card,
+  #shortsInfo,
+  #shortsInfo h3,
+  .shorts-info .note,
+  .shorts-main-thumb,
+  #shortMainThumbView,
+  #shortsExtras {
+    margin-left: auto !important;
+    margin-right: auto !important;
+    justify-self: center !important;
+    text-align: center !important;
+  }
+
+  .shorts-main-thumb {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  .shorts-main-thumb img,
+  #shortMainThumbView,
+  #shortsFeatured,
+  .shorts-island {
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  /* iPhone SE center lock: prevent right-shift on first paint/reflow */
+  #tracks .featured-grid,
+  #tracks .featured-grid.single,
+  #tracks .featured-card,
+  #tracks .shorts-focus-frame,
+  #tracks #shortsInfo,
+  #tracks #shortsInfo h3,
+  #tracks .shorts-info .note,
+  #tracks .featured-media-wrap,
+  #tracks #shortsFeatured,
+  #tracks .shorts-main-thumb,
+  #tracks #shortMainThumbView,
+  #tracks #shortsExtras,
+  #tracks .shorts-island {
+    left: auto !important;
+    right: auto !important;
+    transform: translateX(0) !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    justify-self: center !important;
+    align-self: center !important;
+    text-align: center !important;
+  }
+
+  #tracks .featured-grid.single .featured-card,
+  #tracks .shorts-focus-frame,
+  #tracks .featured-media-wrap,
+  #tracks #shortsFeatured,
+  #tracks .shorts-main-thumb,
+  #tracks #shortMainThumbView,
+  #tracks #shortsInfo,
+  #tracks .shorts-info .note {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Final iPhone SE center lock (overrides any inherited offsets) */
+  #tracks,
+  #tracks * {
+    box-sizing: border-box !important;
+  }
+
+  #tracks {
+    padding-left: 8px !important;
+    padding-right: 8px !important;
+  }
+
+  #tracks .section-title,
+  #tracks #shortsTitleBlock,
+  #tracks .featured-grid.single {
+    display: grid !important;
+    justify-items: center !important;
+    text-align: center !important;
+  }
+
+  #tracks .shorts-focus-frame {
+    display: flex !important;
+    flex-direction: column !important;
+  }
+
+  #tracks .featured-media-wrap {
+    order: 1 !important;
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+  }
+
+  #tracks .featured-media,
+  #tracks #shortsFeatured {
+    margin-top: 0 !important;
+    top: 0 !important;
+  }
+
+  #tracks #shortsInfo {
+    order: 2 !important;
+  }
+
+  #tracks .shorts-main-thumb {
+    order: 3 !important;
+  }
+
+  #tracks #shortsExtras {
+    order: 4 !important;
+  }
+
+  #tracks .featured-grid.single {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: stretch !important;
+    width: 100% !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+  }
+
+  #tracks .featured-grid.single .featured-card {
+    width: 100% !important;
+    max-width: 100% !important;
+    flex: 0 1 100% !important;
+    margin: 0 auto !important;
+    padding-left: 10px !important;
+    padding-right: 10px !important;
+    box-sizing: border-box !important;
+  }
+
+  #tracks .featured-card {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+
+  #tracks .featured-card::before,
+  #tracks .featured-card::after {
+    content: none !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+
+  #tracks #shortsInfo {
+    width: 100% !important;
+    display: grid !important;
+    justify-items: center !important;
+    text-align: center !important;
+  }
+
+  #tracks #shortsInfo h3 {
+    display: table !important;
+    margin: 0 auto 24px !important;
+    text-align: center !important;
+  }
+
+  #tracks .shorts-info .note {
+    width: calc(100% - 8px) !important;
+    max-width: calc(100% - 8px) !important;
+    margin: 46px auto 0 !important;
+    text-align: center !important;
+    box-sizing: border-box !important;
+    padding-top: 54px !important;
+    padding-bottom: 6px !important;
+  }
+
+  #tracks .shorts-info .note::before {
+    position: absolute !important;
+    top: 0 !important;
+    left: 50% !important;
+    right: auto !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: max-content !important;
+    min-width: max-content !important;
+    margin: 0 !important;
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+    transform: translate(-50%, -50%) !important;
+    z-index: 3 !important;
+  }
+
+  #tracks .shorts-info .note .summary-nowrap {
+    white-space: nowrap !important;
+  }
+
+  #tracks #shortsFeatured,
+  #tracks .shorts-main-thumb,
+  #tracks #shortMainThumbView,
+  #tracks .shorts-island {
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  .shorts-island {
+    justify-content: center !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    text-align: center !important;
+  }
+
+  #shorts-archive .archive-title {
+    font-size: 22px !important;
+    letter-spacing: 0.04em !important;
+  }
+
+  #shorts-archive.section.section-frame {
+    margin-top: -8px !important;
+    padding-top: 20px !important;
+  }
+
+  #shorts-archive .short-info h4 {
+    white-space: nowrap !important;
+    word-break: keep-all !important;
+    overflow-wrap: normal !important;
+    font-size: 21px !important;
+    line-height: 1.2 !important;
+    letter-spacing: 0.01em !important;
+  }
+
+  #purchaseModal .modal-kicker {
+    font-size: 0.9rem !important;
+    letter-spacing: 0.2em !important;
+  }
+
+  #purchaseModal .purchase-modal-card h3 {
+    font-size: 1.05rem !important;
+    line-height: 1.45 !important;
+  }
+
+  #purchaseModal .modal-copy {
+    font-size: 0.9rem !important;
+    line-height: 1.65 !important;
+  }
+
+  #purchaseModal .modal-actions #purchaseConfirm {
+    margin-top: 8px !important;
+  }
+
+  .index-page .hero-main-title .amp-stack {
+    display: inline-block !important;
+    margin-top: 8px !important;
+    margin-bottom: 8px !important;
+  }
+
+  .index-page .hero-main-title .hero-main-sub {
+    margin-top: 18px !important;
+    font-size: 1.12rem !important;
+    line-height: 1.55 !important;
+  }
+
+  #verse .section-title p {
+    font-size: 1.08rem !important;
+    line-height: 1.6 !important;
+  }
+
+  #notes .section-title p {
+    font-size: 1.04rem !important;
+    white-space: nowrap !important;
+  }
+
+  #faq,
+  #faq-en {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  .index-page .lead {
+    margin-top: 10px !important;
+    font-family: "Avenir Next", "Hiragino Maru Gothic ProN", "Trebuchet MS", sans-serif !important;
+    font-size: 1.08rem !important;
+    line-height: 1.78 !important;
+    letter-spacing: 0.015em !important;
+    font-weight: 600 !important;
+  }
+
+  .index-page .hero-actions.hero-actions-paired {
+    width: 100% !important;
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    justify-items: center !important;
+    align-items: start !important;
+    gap: 12px !important;
+  }
+
+  .index-page .hero-actions.hero-actions-paired .action-block {
+    width: 100% !important;
+    max-width: 260px !important;
+    margin: 0 auto !important;
+    justify-items: center !important;
+    text-align: center !important;
+  }
+
+  .index-page .hero-actions.hero-actions-paired .action-block:nth-child(2) {
+    margin-top: 10px !important;
+  }
+
+  .index-page .hero-actions.hero-actions-paired .action-block .cta,
+  .index-page .hero-actions.hero-actions-paired .action-block .ghost {
+    margin: 0 auto !important;
+    width: 100% !important;
+    text-align: center !important;
+  }
+
+  .index-page .hero-actions.hero-actions-paired .action-block .hero-stats {
+    width: 100% !important;
+    justify-items: center !important;
+    text-align: center !important;
+  }
+
+  .index-page .hero-actions.hero-actions-paired .action-block .hero-stats .stat,
+  .index-page .hero-actions.hero-actions-paired .action-block .hero-stats .label {
+    width: 100% !important;
+    text-align: center !important;
+  }
+
+  .index-page .hero-actions.hero-actions-paired .action-block .hero-stats .label {
+    font-size: 17px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.04em !important;
+  }
+
+  .site-footer.section-frame {
+    margin-left: 4px !important;
+    margin-right: 4px !important;
+    padding: 0 0 16px !important;
+  }
+
+  .footer-test {
+    width: calc(100% - 6px) !important;
+    margin: 20px auto 0 !important;
+    padding: 18px 10px 20px !important;
+    overflow: visible !important;
+  }
+
+  .footer-424 {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 14px !important;
+    width: 100% !important;
+  }
+
+  .footer-424-left {
+    order: 1 !important;
+  }
+
+  .footer-424-center {
+    order: 2 !important;
+  }
+
+  .footer-424-right {
+    order: 3 !important;
+  }
+
+  .footer-424-col {
+    width: 100% !important;
+    min-height: 0 !important;
+    padding: 8px 6px !important;
+    overflow: visible !important;
+  }
+
+  .footer-col-body {
+    width: 100% !important;
+    display: grid !important;
+    gap: 8px !important;
+    justify-items: center !important;
+  }
+
+  .footer-col-title {
+    width: 100% !important;
+    margin-bottom: 10px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    text-align: center !important;
+  }
+
+  .footer-col-title .footer-flag {
+    display: none !important;
+  }
+
+  .footer-col-title::before,
+  .footer-col-title::after {
+    content: "●" !important;
+    color: #ff4b4b !important;
+    font-size: 0.9em !important;
+    line-height: 1 !important;
+  }
+
+  .footer-left-split,
+  .footer-right-split {
+    width: 100% !important;
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 8px !important;
+    justify-items: stretch !important;
+  }
+
+  .footer-left-list,
+  .footer-right-list,
+  .footer-left-sitemap,
+  .footer-right-sitemap {
+    width: 100% !important;
+    gap: 8px !important;
+    place-items: stretch !important;
+  }
+
+  .footer-item {
+    width: 100% !important;
+  }
+
+  .footer-item a {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+    min-height: 44px !important;
+    padding: 10px 8px !important;
+    text-align: center !important;
+    font-size: 0.96rem !important;
+    line-height: 1.4 !important;
+    border-radius: 10px !important;
+    background: rgba(255, 255, 255, 0.04) !important;
+  }
+
+  .footer-logo-wrap,
+  .footer-logo-stack {
+    width: 100% !important;
+    justify-items: center !important;
+    text-align: center !important;
+    gap: 8px !important;
+  }
+
+  .footer-logo-img {
+    width: min(132px, 54vw) !important;
+    margin: 0 auto !important;
+  }
+
+  .footer-logo-text {
+    transform: none !important;
+    margin-top: 2px !important;
+    font-size: 0.92rem !important;
+    letter-spacing: 0.12em !important;
+    line-height: 1.2 !important;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
   }
 }
 
@@ -12933,4 +13677,34 @@ details[open] summary {
     font-size: 1.04rem !important;
     line-height: 1.74 !important;
   }
+}
+
+/* Device Isolation Map (non-overlapping ranges)
+   Keep edits scoped to one band at a time to avoid cross-device bleed. */
+@media (max-width: 375px) {
+  :root { --viewport-band: "iphone-se"; }
+}
+
+@media (min-width: 376px) and (max-width: 430px) {
+  :root { --viewport-band: "phone-modern"; }
+}
+
+@media (min-width: 431px) and (max-width: 599px) {
+  :root { --viewport-band: "phone-large"; }
+}
+
+@media (min-width: 600px) and (max-width: 767px) {
+  :root { --viewport-band: "fold-duo"; }
+}
+
+@media (min-width: 768px) and (max-width: 1024px) {
+  :root { --viewport-band: "tablet"; }
+}
+
+@media (min-width: 1025px) and (max-width: 1199px) {
+  :root { --viewport-band: "desktop-compact"; }
+}
+
+@media (min-width: 1200px) {
+  :root { --viewport-band: "pc"; }
 }
