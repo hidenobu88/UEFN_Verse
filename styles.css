@@ -13708,3 +13708,311 @@ details[open] summary {
 @media (min-width: 1200px) {
   :root { --viewport-band: "pc"; }
 }
+
+/* Global stabilization for all non-PC / non-iPhone-SE widths.
+   Scope: 376px - 1199px only (keeps PC and iPhone SE untouched). */
+@media (min-width: 376px) and (max-width: 1199px) {
+  html,
+  body {
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+
+  body :where(main, header, footer, section, article, aside, nav, div, ul, ol, li, figure, figcaption) {
+    min-width: 0;
+  }
+
+  body :where(img, video, iframe, svg, canvas) {
+    max-width: 100%;
+  }
+
+  body :where(.section, .card, .hero, .legal-card, .creator-card, .platform-guide-card) {
+    max-width: 100%;
+  }
+
+  body :where(h1, h2, h3, h4, h5, h6, p, li, summary, a, button, label, dt, dd) {
+    overflow-wrap: anywhere;
+  }
+
+  body :where(
+    .grid,
+    .faq,
+    .compact-grid,
+    .platform-guide-grid,
+    .platform-visual-grid,
+    .creator-stats-layout,
+    .creator-island-grid,
+    .shorts-archive,
+    .news-grid,
+    .legal-grid
+  ) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  body :where(.featured-grid.single, .hero-tracks-wide, .hero-image-row) {
+    grid-template-columns: 1fr;
+  }
+
+  body :where(
+    #shortsTitleBlock,
+    #shortsInfo,
+    #shortsInfo h3,
+    .shorts-info .note,
+    #shortsFeatured,
+    .shorts-main-thumb,
+    #shortsExtras,
+    .shorts-island
+  ) {
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+  }
+}
+
+@media (min-width: 376px) and (max-width: 767px) {
+  body :where(
+    .grid,
+    .faq,
+    .compact-grid,
+    .platform-guide-grid,
+    .platform-visual-grid,
+    .creator-stats-layout,
+    .creator-island-grid,
+    .shorts-archive,
+    .news-grid,
+    .legal-grid
+  ) {
+    grid-template-columns: 1fr;
+  }
+
+  body :where(.section, .hero, .card, .legal-card, .creator-card, .platform-guide-card) {
+    width: calc(100% - 24px);
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .contact-page .legal-main,
+  .contact-page .contact-form,
+  .contact-page .contact-notice {
+    width: calc(100% - 24px) !important;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1024px) {
+  body :where(.section, .hero, .card, .legal-card, .creator-card, .platform-guide-card) {
+    width: calc(100% - 40px);
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+/* Full-site responsive hardening (exclude iPhone SE and PC) */
+@media (min-width: 376px) and (max-width: 1199px) {
+  body :where(
+    .site-header,
+    .nav,
+    .nav-links,
+    .platform-accordion,
+    .platform-list,
+    .hero,
+    .hero-stage,
+    .hero-text,
+    .hero-spotlight,
+    .hero-actions,
+    .hero-actions-paired,
+    .action-block,
+    .section-title,
+    .article-main,
+    .legal-main,
+    .creator-main,
+    .platform-guide-wrap,
+    .purchase-main,
+    .paid-main
+  ) {
+    max-width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  body :where(
+    .hero-actions-paired,
+    .platform-guide-grid,
+    .platform-visual-grid,
+    .creator-stats-layout,
+    .creator-island-grid,
+    .news-grid,
+    .sns-grid,
+    .faq,
+    .compact-grid
+  ) > * {
+    min-width: 0 !important;
+  }
+
+  body :where(
+    .featured-media-wrap,
+    .featured-media,
+    .shorts-main-thumb,
+    .shorts-main-thumb img,
+    .shorts-thumb,
+    .shorts-thumb img,
+    .short-card,
+    .short-info,
+    .short-info h4,
+    .short-info p
+  ) {
+    max-width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  body :where(.short-info h4, .short-info p, .shorts-info .note, .creator-card p, .creator-card li) {
+    word-break: break-word;
+    overflow-wrap: anywhere;
+  }
+
+  body :where(table) {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  body :where(input, textarea, select, button) {
+    max-width: 100%;
+  }
+
+  body :where(.field-row, .send-row, .contact-form form) {
+    min-width: 0 !important;
+  }
+}
+
+@media (min-width: 376px) and (max-width: 900px) {
+  body :where(.nav) {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) auto !important;
+    align-items: center !important;
+    gap: 10px !important;
+  }
+
+  body :where(.nav-links) {
+    grid-column: 1 / -1 !important;
+  }
+
+  body :where(.platform-accordion) {
+    grid-column: 1 / -1 !important;
+    justify-self: stretch !important;
+  }
+
+  body :where(.platform-accordion > summary) {
+    width: 100% !important;
+  }
+
+  body :where(.hero-actions, .hero-actions-paired) {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 10px !important;
+  }
+
+  body :where(.action-block .cta, .action-block .ghost) {
+    width: 100% !important;
+  }
+}
+
+@media (min-width: 901px) and (max-width: 1199px) {
+  body :where(.hero-actions, .hero-actions-paired) {
+    gap: 14px !important;
+  }
+
+  body :where(.hero-actions-paired .action-block .cta, .hero-actions-paired .action-block .ghost) {
+    width: 100% !important;
+  }
+}
+
+@media (min-width: 376px) and (max-width: 1199px) {
+  body :where(
+    .sns-main,
+    .news-blog-main,
+    .latest-wrap,
+    .latest-live-main,
+    .latest-admin-main,
+    .platform-guide-wrap,
+    .creator-main,
+    .legal-main,
+    .purchase-main
+  ) {
+    width: min(1200px, calc(100% - 24px)) !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  body :where(
+    .sns-header .nav,
+    .news-blog-header .nav,
+    .latest-header .nav,
+    .site-header .nav
+  ) {
+    width: min(1200px, calc(100% - 24px)) !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  body :where(
+    .sns-header .nav-links,
+    .news-blog-header .nav-links,
+    .latest-header .nav-links,
+    .site-header .nav-links
+  ) {
+    width: 100% !important;
+    min-width: 0 !important;
+    overflow: visible !important;
+  }
+
+  body :where(
+    .sns-header .nav-links a,
+    .news-blog-header .nav-links a,
+    .latest-header .nav-links a,
+    .site-header .nav-links a
+  ) {
+    min-width: 0 !important;
+    max-width: 100% !important;
+    white-space: normal !important;
+    text-align: center !important;
+    overflow-wrap: anywhere !important;
+  }
+
+  body :where(.hero-main, .hero-canvas, .panel, .news-warning-fixed, .contact-form, .contact-notice) {
+    max-width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  body :where(.featured-media iframe, .featured-media video, .featured-media img) {
+    width: 100% !important;
+    height: auto !important;
+  }
+}
+
+@media (min-width: 376px) and (max-width: 767px) {
+  body :where(
+    .sns-header .nav-links,
+    .news-blog-header .nav-links,
+    .latest-header .nav-links,
+    .site-header .nav-links
+  ) {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 8px !important;
+  }
+
+  body :where(
+    .sns-header .nav-links a,
+    .news-blog-header .nav-links a,
+    .latest-header .nav-links a,
+    .site-header .nav-links a
+  ) {
+    min-height: 44px !important;
+    font-size: 0.98rem !important;
+  }
+
+  body :where(.news-blog-main, .latest-wrap, .sns-main) {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+}
