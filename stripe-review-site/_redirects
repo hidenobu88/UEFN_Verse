@@ -1,0 +1,5 @@
+/admin /404.html 404
+/admin/* /404.html 404
+/profile-admin /404.html 404
+/install-admin /404.html 404
+/new-infomation-admin /404.html 404
