@@ -2540,6 +2540,10 @@ details[open] summary {
   text-align: center;
 }
 
+.shorts-text-frame {
+  display: contents;
+}
+
 .shorts-info .note {
   position: relative;
   margin: 0 auto;
@@ -7641,13 +7645,17 @@ details[open] summary {
   border: 1px solid rgba(255, 255, 255, 0.38);
   background: rgba(10, 20, 36, 0.84);
   padding: 8px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
 }
 
 .creator-mobile-toggle span {
   display: block;
   width: 20px;
   height: 2px;
-  margin: 4px auto;
+  margin: 0;
   background: #f4f8ff;
   border-radius: 999px;
 }
@@ -10100,16 +10108,23 @@ details[open] summary {
   grid-template-columns: 180px 1fr;
   gap: 10px 16px;
   margin: 0;
+  align-items: center;
 }
 
 .legal-defs dt {
   font-weight: 700;
   color: #3c4254;
+  display: flex;
+  align-items: center;
+  min-height: 1.9em;
 }
 
 .legal-defs dd {
   margin: 0;
   color: #4b5163;
+  display: flex;
+  align-items: center;
+  min-height: 1.9em;
 }
 
 .legal-faq {
@@ -13054,10 +13069,10 @@ details[open] summary {
   #tracks .shorts-info .note {
     width: calc(100% - 8px) !important;
     max-width: calc(100% - 8px) !important;
-    margin: 46px auto 0 !important;
+    margin: 34px auto 0 !important;
     text-align: center !important;
     box-sizing: border-box !important;
-    padding-top: 54px !important;
+    padding-top: 34px !important;
     padding-bottom: 6px !important;
   }
 
@@ -14014,5 +14029,584 @@ details[open] summary {
   body :where(.news-blog-main, .latest-wrap, .sns-main) {
     padding-left: 0 !important;
     padding-right: 0 !important;
+  }
+}
+
+/* Profile menu single-source fix (tablet/mobile only).
+   Keep desktop behavior unchanged. */
+@media (max-width: 1024px) {
+  .profile-page .creator-mobile-toggle {
+    display: none !important;
+  }
+}
+
+/* Index tablet/hub stability fix:
+   keep logo + platform button fixed while hamburger menu opens as overlay.
+   Targets iPad Pro / Surface Pro 7 / Nest Hub / Nest Hub Max emulation widths. */
+@media (pointer: coarse) and (min-width: 901px) and (max-width: 1366px) {
+  body.index-page .site-header .nav {
+    position: relative !important;
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) auto auto !important;
+    align-items: center !important;
+    gap: 12px !important;
+  }
+
+  body.index-page .site-header .nav-toggle {
+    display: inline-flex !important;
+    margin: 0 !important;
+    justify-self: end !important;
+    z-index: 140 !important;
+  }
+
+  body.index-page .site-header .platform-accordion {
+    margin-left: 0 !important;
+    justify-self: end !important;
+    z-index: 135 !important;
+  }
+
+  body.index-page .site-header #navLinks.nav-links {
+    position: absolute !important;
+    left: 0 !important;
+    right: 0 !important;
+    top: calc(100% + 8px) !important;
+    width: 100% !important;
+    display: none !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 8px !important;
+    padding: 10px !important;
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+    border-radius: 12px !important;
+    background: rgba(9, 14, 28, 0.96) !important;
+    box-shadow: 0 18px 30px rgba(0, 0, 0, 0.4) !important;
+    z-index: 130 !important;
+  }
+
+  body.index-page .site-header #navLinks.nav-links.is-open,
+  body.index-page .site-header #navLinks.nav-links.open,
+  body.index-page .site-header #navLinks.nav-links.show {
+    display: flex !important;
+  }
+
+  body.index-page .site-header #navLinks.nav-links a {
+    width: 100% !important;
+    text-align: center !important;
+    justify-content: center !important;
+  }
+}
+
+/* Global hamburger lock:
+   keep all menu icons as 3 stacked lines even if page-specific CSS overrides display. */
+.nav-toggle,
+.creator-mobile-toggle,
+.profile-inline-menu-toggle {
+  align-items: center !important;
+  justify-content: center !important;
+  flex-direction: column !important;
+  gap: 6px !important;
+}
+
+.nav-toggle span,
+.creator-mobile-toggle span,
+.profile-inline-menu-toggle span {
+  display: block !important;
+  width: 20px !important;
+  height: 2px !important;
+  margin: 0 !important;
+  border-radius: 999px !important;
+}
+
+/* iPhone XR only (414x896): index header alignment tuning */
+@media (width: 414px) and (height: 896px) and (orientation: portrait) {
+  body.index-page .site-header .nav {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 10px !important;
+    position: relative !important;
+  }
+
+  body.index-page .site-header .logo {
+    order: 1 !important;
+    justify-content: center !important;
+    width: 100% !important;
+    margin: 0 auto !important;
+    transform: none !important;
+  }
+
+  body.index-page .site-header .logo-image {
+    width: 74px !important;
+    height: 74px !important;
+  }
+
+  body.index-page .site-header .logo-text {
+    font-size: 1.24rem !important;
+  }
+
+  body.index-page .site-header .nav-toggle {
+    order: 2 !important;
+    display: inline-flex !important;
+    margin: 0 auto !important;
+  }
+
+  body.index-page .site-header #navLinks.nav-links {
+    order: 3 !important;
+    width: 100% !important;
+    display: none !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 8px !important;
+    padding-top: 8px !important;
+  }
+
+  body.index-page .site-header #navLinks.nav-links.is-open,
+  body.index-page .site-header #navLinks.nav-links.open,
+  body.index-page .site-header #navLinks.nav-links.show {
+    display: flex !important;
+  }
+
+  body.index-page .site-header #navLinks.nav-links a {
+    width: 100% !important;
+    text-align: center !important;
+    justify-content: center !important;
+    writing-mode: horizontal-tb !important;
+    white-space: normal !important;
+  }
+
+  body.index-page .site-header .platform-accordion {
+    order: 4 !important;
+    width: 100% !important;
+    margin: 10px auto 0 !important;
+    display: grid !important;
+    justify-items: center !important;
+  }
+
+  body.index-page .site-header .platform-accordion summary {
+    margin: 0 auto !important;
+    text-align: center !important;
+    writing-mode: horizontal-tb !important;
+    white-space: nowrap !important;
+  }
+
+  body.index-page .site-header .platform-accordion .platform-list a,
+  body.index-page .site-header .hero-main-title,
+  body.index-page .site-header .hero-main-sub,
+  body.index-page .site-header .hero-caption,
+  body.index-page .site-header .lead {
+    writing-mode: horizontal-tb !important;
+    text-orientation: mixed !important;
+    word-break: normal !important;
+  }
+
+  body.index-page #tracks,
+  body.index-page #tracks * {
+    box-sizing: border-box !important;
+  }
+
+  body.index-page #tracks {
+    padding-left: 8px !important;
+    padding-right: 8px !important;
+  }
+
+  body.index-page #tracks .section-title,
+  body.index-page #tracks #shortsTitleBlock,
+  body.index-page #tracks .featured-grid.single {
+    display: grid !important;
+    justify-items: center !important;
+    text-align: center !important;
+  }
+
+  body.index-page #tracks .featured-grid.single {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: stretch !important;
+    width: 100% !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+  }
+
+  body.index-page #tracks .featured-grid.single .featured-card {
+    width: 100% !important;
+    max-width: 100% !important;
+    flex: 0 1 100% !important;
+    margin: 0 auto !important;
+    padding-left: 10px !important;
+    padding-right: 10px !important;
+  }
+
+  body.index-page #tracks .shorts-focus-frame {
+    display: flex !important;
+    flex-direction: column !important;
+  }
+
+  body.index-page #tracks .featured-media-wrap {
+    order: 1 !important;
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+    width: 100% !important;
+  }
+
+  body.index-page #tracks #shortsInfo {
+    order: 2 !important;
+    width: 100% !important;
+    display: grid !important;
+    justify-items: center !important;
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+    box-sizing: border-box !important;
+    margin: 2px auto 0 !important;
+    transform: translateY(-24px) !important;
+  }
+
+  body.index-page #tracks #shortsInfo h3 {
+    margin: 0 auto 24px !important;
+    text-align: center !important;
+  }
+
+  body.index-page #tracks .shorts-info .note {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 34px auto 0 !important;
+    text-align: center !important;
+    padding-top: 34px !important;
+    padding-left: 10px !important;
+    padding-right: 10px !important;
+    padding-bottom: 6px !important;
+    box-sizing: border-box !important;
+    overflow: visible !important;
+  }
+
+  body.index-page #tracks .shorts-main-thumb {
+    order: 3 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  body.index-page #tracks #shortsExtras {
+    order: 4 !important;
+  }
+
+  body.index-page #tracks #shortsFeatured,
+  body.index-page #tracks #shortMainThumbView,
+  body.index-page #tracks .shorts-island {
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  /* XR text scale: slightly larger than SE */
+  body.index-page .shorts-kicker-text {
+    font-size: 32px !important;
+    line-height: 1.08 !important;
+    letter-spacing: 0.06em !important;
+    white-space: nowrap !important;
+  }
+
+  body.index-page #tracks #shortsInfo h3 {
+    font-size: 15px !important;
+    line-height: 1.32 !important;
+    display: inline-block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    padding: 8px 8px !important;
+    border: 1px solid rgba(230, 238, 255, 0.45) !important;
+    border-radius: 12px !important;
+    background: rgba(10, 18, 38, 0.18) !important;
+    white-space: nowrap !important;
+    text-align: center !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    overflow: visible !important;
+  }
+
+  body.index-page #tracks #shortsInfo h3 .shorts-title-line {
+    display: inline !important;
+    font-size: inherit !important;
+  }
+
+  body.index-page #tracks #shortsInfo h3 .shorts-title-line:last-of-type {
+    display: block !important;
+    margin-top: 2px !important;
+  }
+
+  body.index-page #tracks #shortsInfo h3 .shorts-title-line::after {
+    content: " " !important;
+  }
+
+  body.index-page #tracks #shortsInfo h3 .shorts-title-line:last-of-type::after {
+    content: "" !important;
+  }
+
+  body.index-page #tracks #shortsInfo h3 br {
+    display: none !important;
+  }
+
+  body.index-page #tracks #shortsInfo h3 .shorts-title-line-nowrap {
+    white-space: nowrap !important;
+  }
+
+  body.index-page #tracks .shorts-info .note {
+    font-size: 19px !important;
+    line-height: 1.78 !important;
+  }
+
+  body.index-page #tracks .shorts-info .note::before {
+    top: 0 !important;
+    left: 50% !important;
+    transform: translate(-50%, -52%) !important;
+    font-size: 16px !important;
+    padding: 8px 14px !important;
+    white-space: nowrap !important;
+    text-align: center !important;
+  }
+
+  body.index-page .index-page .lead,
+  body.index-page .lead {
+    font-size: 1.12rem !important;
+    line-height: 1.8 !important;
+  }
+
+  body.index-page #notes .section-title p,
+  body.index-page #verse .section-title p {
+    font-size: 1.1rem !important;
+    line-height: 1.62 !important;
+  }
+
+  body.index-page #shorts-archive .archive-title {
+    white-space: nowrap !important;
+    font-size: 24px !important;
+    line-height: 1.15 !important;
+    letter-spacing: 0.02em !important;
+    text-align: center !important;
+  }
+
+  body.index-page #shorts-archive .short-info h4 {
+    white-space: nowrap !important;
+    word-break: keep-all !important;
+    overflow-wrap: normal !important;
+    font-size: 18px !important;
+    line-height: 1.2 !important;
+    letter-spacing: 0.005em !important;
+    text-align: center !important;
+  }
+
+  body.index-page #shorts-archive .short-info .shorts-island {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 4px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    white-space: nowrap !important;
+    flex-wrap: nowrap !important;
+    text-align: center !important;
+    font-size: 0.95rem !important;
+    line-height: 1.25 !important;
+    overflow: hidden !important;
+  }
+
+  body.index-page #shorts-archive .short-info .shorts-island-label,
+  body.index-page #shorts-archive .short-info .shorts-island-code {
+    white-space: nowrap !important;
+  }
+
+  body.index-page #shorts-archive .short-info .shorts-island-code {
+    font-size: 1.03em !important;
+    line-height: 1.2 !important;
+  }
+
+  /* XR center lock for video / thumbnail / extras */
+  body.index-page #tracks .featured-media-wrap,
+  body.index-page #tracks #shortsFeatured,
+  body.index-page #tracks .shorts-main-thumb,
+  body.index-page #tracks #shortMainThumbView,
+  body.index-page #tracks #shortsExtras,
+  body.index-page #tracks .shorts-extras {
+    width: 100% !important;
+    max-width: 100% !important;
+    justify-self: center !important;
+    align-self: center !important;
+    text-align: center !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    left: auto !important;
+    right: auto !important;
+    transform: translateX(0) !important;
+  }
+
+  /* XR footer alignment: same structure as SE */
+  body.index-page .site-footer.section-frame {
+    margin-left: 4px !important;
+    margin-right: 4px !important;
+    padding: 0 0 16px !important;
+  }
+
+  body.index-page .footer-test {
+    width: calc(100% - 6px) !important;
+    margin: 20px auto 0 !important;
+    padding: 18px 10px 20px !important;
+    overflow: visible !important;
+  }
+
+  body.index-page .footer-424 {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 14px !important;
+    width: 100% !important;
+  }
+
+  body.index-page .footer-424-left { order: 1 !important; }
+  body.index-page .footer-424-center { order: 2 !important; }
+  body.index-page .footer-424-right { order: 3 !important; }
+
+  body.index-page .footer-424-col {
+    width: 100% !important;
+    min-height: 0 !important;
+    padding: 8px 6px !important;
+    overflow: visible !important;
+  }
+
+  body.index-page .footer-col-body {
+    width: 100% !important;
+    display: grid !important;
+    gap: 8px !important;
+    justify-items: center !important;
+  }
+
+  body.index-page .footer-left-split,
+  body.index-page .footer-right-split {
+    width: 100% !important;
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 8px !important;
+    justify-items: stretch !important;
+  }
+
+  body.index-page .footer-left-list,
+  body.index-page .footer-right-list,
+  body.index-page .footer-left-sitemap,
+  body.index-page .footer-right-sitemap {
+    width: 100% !important;
+    gap: 8px !important;
+    place-items: stretch !important;
+  }
+
+  body.index-page .footer-item a {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+    min-height: 44px !important;
+    padding: 10px 8px !important;
+    text-align: center !important;
+    font-size: 1rem !important;
+    line-height: 1.42 !important;
+    border-radius: 10px !important;
+  }
+
+  body.index-page .footer-logo-wrap,
+  body.index-page .footer-logo-stack {
+    width: 100% !important;
+    justify-items: center !important;
+    text-align: center !important;
+    gap: 8px !important;
+  }
+
+  body.index-page .footer-logo-img {
+    width: min(140px, 56vw) !important;
+    margin: 0 auto !important;
+  }
+
+  body.index-page .footer-logo-text {
+    transform: none !important;
+    margin-top: 2px !important;
+    font-size: 0.98rem !important;
+    letter-spacing: 0.13em !important;
+    line-height: 1.2 !important;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+  }
+
+  /* XR final overflow guard (index only) */
+  body.index-page #tracks #shortsInfo {
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+    overflow: visible !important;
+  }
+
+  body.index-page #tracks #shortsInfo h3,
+  body.index-page #tracks .shorts-info .note {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  body.index-page #tracks #shortsInfo h3 {
+    font-size: 14px !important;
+  }
+
+  body.index-page #tracks .shorts-info .note::before {
+    max-width: calc(100% - 20px) !important;
+    box-sizing: border-box !important;
+  }
+
+  /* XR must-fit lock: keep all frames fully visible */
+  body.index-page #tracks #shortsInfo {
+    padding-left: 10px !important;
+    padding-right: 10px !important;
+    box-sizing: border-box !important;
+    overflow-x: clip !important;
+  }
+
+  body.index-page #tracks #shortsInfo .shorts-text-frame {
+    width: calc(100% - 8px) !important;
+    max-width: calc(100% - 8px) !important;
+    margin: 0 auto !important;
+    box-sizing: border-box !important;
+  }
+
+  body.index-page #tracks #shortsInfo .shorts-text-frame > h3,
+  body.index-page #tracks #shortsInfo .shorts-text-frame > .note {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    box-sizing: border-box !important;
+    overflow: visible !important;
+  }
+
+  body.index-page #tracks #shortsInfo .shorts-text-frame > .note::before {
+    top: 0 !important;
+    left: 50% !important;
+    transform: translate(-50%, -50%) !important;
+    z-index: 3 !important;
+  }
+
+  /* XR only: make title block look like paragraph text (without changing HTML tag) */
+  body.index-page #tracks #shortsInfo .shorts-text-frame > h3 {
+    font-size: revert !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.01em !important;
+    line-height: revert !important;
+    margin: 0 auto 18px !important;
+    text-transform: none !important;
+  }
+
+  body.index-page #tracks #shortsInfo .shorts-text-frame > .note {
+    font-size: revert !important;
+    line-height: revert !important;
+  }
+
+}
+
+/* Non-PC fallback (exclude SE by min-width): keep title/summary at CSS defaults */
+@media (min-width: 376px) and (max-width: 1199px) {
+  body.index-page #tracks #shortsInfo .shorts-text-frame > h3,
+  body.index-page #tracks #shortsInfo .shorts-text-frame > .note {
+    font-size: revert !important;
+    line-height: revert !important;
   }
 }
