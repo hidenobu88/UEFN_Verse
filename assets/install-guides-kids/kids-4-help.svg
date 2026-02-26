@@ -2,7 +2,7 @@
   <rect width="1200" height="700" fill="#7f1d1d" rx="26"/>
   <text x="600" y="104" fill="#fecaca" font-size="56" font-family="Arial, sans-serif" font-weight="700" text-anchor="middle">困ったときの順番</text>
 
-  <g fill="#fee2e2" font-size="34" font-family="Arial, sans-serif" text-anchor="middle">
+  <g fill="#fee2e2" font-size="38" font-family="Arial, sans-serif" text-anchor="middle">
     <text x="600" y="220">1. いったん閉じて、もう一回ひらく</text>
     <text x="600" y="290">2. ネットと空き容量を確認する</text>
     <text x="600" y="360">3. ゆっくり同じ手順でやり直す</text>

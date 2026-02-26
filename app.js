@@ -1,6 +1,7 @@
 const buttons = document.querySelectorAll("[data-scroll]");
 const navToggle = document.querySelector(".nav-toggle");
 const navLinks = document.getElementById("navLinks");
+const platformMenu = document.getElementById("platformMenu");
 const NAV_STYLE = "sharp"; // "pill" | "soft" | "sharp"
 const PURCHASE_KEYS = {
   uefn: "purchase_uefn",
@@ -52,6 +53,40 @@ navLinks?.addEventListener("click", (event) => {
     closeNavMenu();
   }
 });
+
+const isSurfaceDuoViewport = () =>
+  window.matchMedia(
+    "(width: 540px) and (height: 720px), (width: 720px) and (height: 540px)"
+  ).matches;
+
+if (navToggle && navLinks && platformMenu) {
+  // Keep menu interactions simple on Surface Duo and prevent overlay overlap.
+  navToggle.addEventListener("click", () => {
+    if (!isSurfaceDuoViewport()) return;
+    const navIsOpen =
+      navLinks.classList.contains("is-open") ||
+      navLinks.classList.contains("open") ||
+      navLinks.classList.contains("show");
+    if (navIsOpen) {
+      platformMenu.removeAttribute("open");
+    }
+  });
+
+  const summary = platformMenu.querySelector("summary");
+  summary?.addEventListener("click", () => {
+    if (!isSurfaceDuoViewport()) return;
+    closeNavMenu();
+  });
+
+  const duoPlatformLink = document.querySelector(".duo-platform-link");
+  duoPlatformLink?.addEventListener("click", (event) => {
+    if (!isSurfaceDuoViewport()) return;
+    event.preventDefault();
+    closeNavMenu();
+    platformMenu.setAttribute("open", "");
+    platformMenu.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+}
 
 const injectResponsiveSafetyCss = () => {
   if (document.getElementById("responsive-safety-css")) return;
@@ -160,17 +195,201 @@ const applyViewportProfile = () => {
 
 applyViewportProfile();
 window.addEventListener("resize", applyViewportProfile);
+const isPlatformPage = document.body?.classList.contains("platform-page") ?? false;
+
+const injectScrollFixCss = () => {
+  if (document.getElementById("scroll-reach-fix-css")) return;
+  const style = document.createElement("style");
+  style.id = "scroll-reach-fix-css";
+  style.textContent = `
+    html, body {
+      height: auto !important;
+      min-height: 100% !important;
+      overflow-x: hidden !important;
+      overflow-y: auto !important;
+      -webkit-overflow-scrolling: touch !important;
+    }
+
+    body {
+      position: static !important;
+      padding-bottom: 10vh !important;
+    }
+
+    main, header, footer, section, article,
+    .site-header, .site-footer,
+    .latest-wrap, .news-blog-main, .sns-main, .creator-main, .legal-main,
+    .contact-main, .install-main, .purchase-main, .article-main, .platform-guide-wrap {
+      height: auto !important;
+      min-height: 0 !important;
+      max-height: none !important;
+      overflow: visible !important;
+    }
+
+    .site-footer {
+      margin-bottom: 4vh !important;
+    }
+  `;
+  document.head.appendChild(style);
+};
+
+const forceFooterReachability = () => {
+  const spacerId = "footerReachSpacer";
+  const existingSpacer = document.getElementById(spacerId);
+
+  const setImportant = (el, prop, value) => {
+    if (!el) return;
+    el.style.setProperty(prop, value, "important");
+  };
+
+  setImportant(document.documentElement, "height", "auto");
+  setImportant(document.documentElement, "min-height", "100%");
+  setImportant(document.documentElement, "overflow-y", "auto");
+  setImportant(document.documentElement, "overflow-x", "hidden");
+  setImportant(document.body, "height", "auto");
+  setImportant(document.body, "min-height", "100%");
+  setImportant(document.body, "overflow-y", "auto");
+  setImportant(document.body, "overflow-x", "hidden");
+
+  document.querySelectorAll(
+    ".site-header, main, .section, .section-frame, .site-footer, .latest-wrap, .news-blog-main, .creator-main, .legal-main"
+  ).forEach((el) => {
+    setImportant(el, "height", "auto");
+    setImportant(el, "min-height", "0");
+    setImportant(el, "max-height", "none");
+    setImportant(el, "overflow", "visible");
+  });
+
+  // If transformed/positioned content is visually lower than document height,
+  // add only the missing scroll space so the page end is always reachable.
+  // Platform pages are static and have dense CSS overrides, so keep this list
+  // narrow to avoid costly full-DOM scans during resize.
+  const platformCandidateSelector =
+    ".site-header, main, .section, .section-frame, .platform-guide-wrap, .platform-guide-links, .platform-guide-grid, .platform-visual-grid, .article-footer-back, .site-footer";
+  const genericCandidateSelector =
+    ".site-header, main, .section, .section-frame, .site-footer, .latest-wrap, .news-blog-main, .creator-main, .legal-main, .profile-main, .sns-main";
+  const candidates = Array.from(
+    document.body.querySelectorAll(
+      isPlatformPage ? platformCandidateSelector : genericCandidateSelector
+    )
+  );
+  const lastChild = document.body.lastElementChild;
+  if (lastChild && !candidates.includes(lastChild)) candidates.push(lastChild);
+
+  let visualBottom = 0;
+  candidates.forEach((el) => {
+    if (!(el instanceof HTMLElement)) return;
+    const cs = window.getComputedStyle(el);
+    if (cs.position === "fixed") return;
+    const rect = el.getBoundingClientRect();
+    if (rect.width === 0 && rect.height === 0) return;
+    visualBottom = Math.max(visualBottom, Math.ceil(rect.bottom + window.scrollY));
+  });
+
+  if (visualBottom === 0) {
+    existingSpacer?.remove();
+    return;
+  }
+
+  const docHeight = Math.max(
+    document.documentElement.scrollHeight,
+    document.body.scrollHeight
+  );
+  const missing = Math.max(0, visualBottom - docHeight + 24);
+  const isIpadAirOrPro = window.matchMedia(
+    "(width: 820px) and (height: 1180px), " +
+    "(width: 1180px) and (height: 820px), " +
+    "(width: 834px) and (height: 1194px), " +
+    "(width: 1194px) and (height: 834px), " +
+    "(width: 1024px) and (height: 1366px), " +
+    "(width: 1366px) and (height: 1024px)"
+  ).matches;
+  const isSurfacePro7 = window.matchMedia(
+    "(width: 912px) and (height: 1368px), " +
+    "(width: 1368px) and (height: 912px)"
+  ).matches;
+  const minReserve = isSurfacePro7
+    ? Math.max(260, Math.round(window.innerHeight * 0.26))
+    : isIpadAirOrPro
+    ? Math.max(180, Math.round(window.innerHeight * 0.2))
+    : Math.max(100, Math.round(window.innerHeight * 0.12));
+  const need = Math.max(missing, minReserve);
+
+  const spacer = existingSpacer || document.createElement("div");
+  spacer.id = spacerId;
+  spacer.setAttribute("aria-hidden", "true");
+  spacer.style.height = `${need}px`;
+  spacer.style.width = "100%";
+  spacer.style.pointerEvents = "none";
+  if (!existingSpacer) document.body.appendChild(spacer);
+};
+
+injectScrollFixCss();
+forceFooterReachability();
+window.addEventListener("resize", forceFooterReachability);
+window.addEventListener("orientationchange", forceFooterReachability);
+window.addEventListener("load", forceFooterReachability);
+setTimeout(forceFooterReachability, 60);
+setTimeout(forceFooterReachability, 260);
+setTimeout(forceFooterReachability, 640);
+let footerReachRaf = 0;
+const scheduleFooterReachability = () => {
+  if (footerReachRaf) cancelAnimationFrame(footerReachRaf);
+  footerReachRaf = requestAnimationFrame(() => {
+    footerReachRaf = 0;
+    forceFooterReachability();
+  });
+};
+
+const footerReachObserver = new MutationObserver(() => {
+  scheduleFooterReachability();
+});
+// Platform pages are mostly static; continuous subtree observation can cause
+// layout thrash while resizing devtools/device emulation.
+if (!isPlatformPage) {
+  footerReachObserver.observe(document.body, {
+    childList: true,
+    subtree: true,
+  });
+}
 
 const enforcePlatformBeginnerGrid = () => {
   const grids = document.querySelectorAll(".platform-page .beginner-grid");
   if (!grids.length) return;
+  const w = window.innerWidth;
+  const h = window.innerHeight;
+  const near = (value, target, tolerance) =>
+    Math.abs(value - target) <= tolerance;
+  const isNestHubOrMax =
+    (near(w, 1024, 140) && near(h, 600, 140)) ||
+    (near(w, 600, 140) && near(h, 1024, 140)) ||
+    (near(w, 1280, 180) && near(h, 800, 180)) ||
+    (near(w, 800, 180) && near(h, 1280, 180));
   const oneColumn = window.matchMedia("(max-width: 700px)").matches;
   grids.forEach((grid) => {
     grid.style.display = "grid";
-    grid.style.gridTemplateColumns = oneColumn
-      ? "1fr"
-      : "repeat(2, minmax(0, 1fr))";
+    grid.style.gridTemplateColumns =
+      oneColumn && !isNestHubOrMax ? "1fr" : "repeat(2, minmax(0, 1fr))";
+    grid.style.width = "100%";
+    grid.style.marginLeft = "auto";
+    grid.style.marginRight = "auto";
+    grid.style.justifyContent = "center";
+    grid.style.alignItems = "stretch";
   });
+
+  if (isNestHubOrMax) {
+    document
+      .querySelectorAll(".platform-page .platform-beginner-pack")
+      .forEach((pack) => {
+        pack.style.display = "block";
+        pack.style.width = "min(100%, 1120px)";
+        pack.style.marginLeft = "auto";
+        pack.style.marginRight = "auto";
+      });
+    document.querySelectorAll(".platform-page .beginner-card").forEach((card) => {
+      card.style.width = "100%";
+      card.style.margin = "0";
+    });
+  }
 };
 
 enforcePlatformBeginnerGrid();
@@ -1544,12 +1763,12 @@ const createTagElement = (tag) => {
 const updateHeroCounts = () => {
   if (uefnCount) {
     const posts = getPosts();
-    const count = posts.filter((post) => post.createdViaNew === true).length;
+    const count = posts.filter((post) => (post.status || "published") === "published").length;
     uefnCount.textContent = count.toString();
   }
   if (verseCount) {
     const items = getArticles(VERSE_KEY);
-    const count = items.length;
+    const count = items.filter((item) => (item.status || "published") === "published").length;
     verseCount.textContent = count.toString();
   }
 };
@@ -2077,18 +2296,19 @@ const renderShortsIndex = () => {
     if (media) shortsFeatured.appendChild(media);
     if (shortsInfo) {
       shortsInfo.innerHTML = "";
+      const textFrame = document.createElement("div");
+      textFrame.className = "shorts-text-frame";
       const title = document.createElement("h3");
       const rawTitle = featured.title || "";
+      const isClubTitle =
+        rawTitle.includes("あなた") && rawTitle.includes("悪者") && rawTitle.includes("クラブ編");
       let displayTitle = rawTitle;
-      if (rawTitle.includes("あなた") && rawTitle.includes("悪者") && rawTitle.includes("クラブ編")) {
+      if (isClubTitle) {
         displayTitle = displayTitle.replace(
           /あなた\s*[Vv][Ss]?\s*悪者\s*[〜~\- ]*（?クラブ編）?/g,
-          "あなた vs 悪者\n（クラブ編）"
+          "あなた vs 悪者（クラブ編）〜Club Edition〜"
         );
-        displayTitle = displayTitle.replace(
-          /(You\s*vs\.?\s*The[^\n〜~]*)(\s*[〜~]\s*Club Edition\s*[〜~])?/gi,
-          (_m, p1) => `${p1}\n〜Club Edition〜`
-        );
+        displayTitle = displayTitle.replace(/You\s*vs\.?\s*The[^\n]*/gi, "").trim();
       }
       const lines = displayTitle
         .split("\n")
@@ -2106,7 +2326,18 @@ const renderShortsIndex = () => {
         }
         normalizedLines.push(line);
       });
-      if (normalizedLines.length > 1) {
+      if (isClubTitle) {
+        title.textContent = "";
+        const main = document.createElement("span");
+        main.className = "shorts-title-line shorts-title-line-nowrap";
+        main.textContent = "あなた vs 悪者（クラブ編）";
+        const sub = document.createElement("span");
+        sub.className = "shorts-title-line";
+        sub.textContent = "〜Club Edition〜";
+        title.appendChild(main);
+        title.appendChild(document.createElement("br"));
+        title.appendChild(sub);
+      } else if (normalizedLines.length > 1) {
         title.textContent = "";
         normalizedLines.forEach((line, idx) => {
           const span = document.createElement("span");
@@ -2123,11 +2354,11 @@ const renderShortsIndex = () => {
       } else {
         title.textContent = normalizedLines[0] || displayTitle;
       }
-      const isIPhoneSEViewport = window.matchMedia("(max-width: 375px)").matches;
-      if (featured.titleSize && !isIPhoneSEViewport) {
+      const isPcViewport = window.matchMedia("(min-width: 1200px)").matches;
+      if (featured.titleSize && isPcViewport) {
         title.style.setProperty("font-size", `${featured.titleSize}px`, "important");
       }
-      shortsInfo.appendChild(title);
+      textFrame.appendChild(title);
       const summary = document.createElement("p");
       summary.className = "note";
       const noWrapLead = "ある平和な一日。";
@@ -2145,10 +2376,11 @@ const renderShortsIndex = () => {
       } else {
         summary.textContent = summaryText;
       }
-      if (featured.summarySize && !isIPhoneSEViewport) {
+      if (featured.summarySize && isPcViewport) {
         summary.style.setProperty("font-size", `${featured.summarySize}px`, "important");
       }
-      shortsInfo.appendChild(summary);
+      textFrame.appendChild(summary);
+      shortsInfo.appendChild(textFrame);
     }
     if (shortsExtras) {
       shortsExtras.innerHTML = "";
@@ -2173,13 +2405,16 @@ const renderShortsIndex = () => {
     shortsFeatured.appendChild(placeholder);
     if (shortsInfo) {
       shortsInfo.innerHTML = "";
+      const textFrame = document.createElement("div");
+      textFrame.className = "shorts-text-frame";
       const title = document.createElement("h3");
       title.textContent = "公開前のタイトル";
-      shortsInfo.appendChild(title);
+      textFrame.appendChild(title);
       const summary = document.createElement("p");
       summary.className = "note";
       summary.textContent = "管理者ページから動画と情報を更新できます。";
-      shortsInfo.appendChild(summary);
+      textFrame.appendChild(summary);
+      shortsInfo.appendChild(textFrame);
     }
     if (shortsExtras) {
       shortsExtras.innerHTML = "";
@@ -3640,6 +3875,12 @@ const escapeHtml = (value) =>
     .replace(/>/g, "&gt;");
 
 const textToHtml = (value) => escapeHtml(value).replace(/\n/g, "<br>");
+const normalizeSnsTitle = (value) => {
+  const raw = String(value || "").trim();
+  if (!raw) return raw;
+  if (/^x\s*\/\s*twitter$/i.test(raw)) return "X / Twitter";
+  return raw;
+};
 
 const parseLines = (value) =>
   String(value)
@@ -3763,7 +4004,7 @@ const applyProfileData = (data) => {
   cards.forEach((card, index) => {
     const cfg = data.sns?.[index] || {};
     const title = card.querySelector(".sns-title");
-    if (title && cfg.title) title.textContent = cfg.title;
+    if (title && cfg.title) title.textContent = normalizeSnsTitle(cfg.title);
 
     const links = card.querySelectorAll("[data-sns-link]");
     const linkData = [cfg.link1, cfg.link2];
@@ -3873,7 +4114,7 @@ const initProfileAdmin = () => {
     skills: parseLines(inputs.skills?.value || ""),
     hobbies: parseLines(inputs.hobbies?.value || ""),
     sns: inputs.sns.map((item) => ({
-      title: item.title?.value || "",
+      title: normalizeSnsTitle(item.title?.value || ""),
       link1: item.link1?.value || "",
       link2: item.link2?.value || "",
       image: item.image?.value || "",
@@ -3903,7 +4144,7 @@ const initProfileAdmin = () => {
     inputs.sns.forEach((item, index) => {
       const cfg = data.sns?.[index];
       if (!cfg) return;
-      if (item.title) item.title.value = cfg.title || "";
+      if (item.title) item.title.value = normalizeSnsTitle(cfg.title || "");
       if (item.link1) item.link1.value = cfg.link1 || "";
       if (item.link2) item.link2.value = cfg.link2 || "";
       if (item.image) item.image.value = cfg.image || "";

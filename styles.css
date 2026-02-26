@@ -1466,6 +1466,10 @@ button {
   box-shadow: 0 10px 18px rgba(255, 255, 255, 0.12);
 }
 
+.duo-platform-link {
+  display: none !important;
+}
+
 .hero {
   display: grid;
   grid-template-columns: 1fr;
@@ -2102,8 +2106,21 @@ button {
   align-items: center;
   width: max-content;
   max-width: 100%;
+  white-space: nowrap;
   margin-left: auto;
   margin-right: auto;
+}
+
+.space-gap-title-text {
+  display: inline-block;
+  background-image: linear-gradient(90deg, #ff3b30 0%, #ff9500 16%, #ffcc00 32%, #34c759 48%, #00c7be 64%, #007aff 80%, #af52de 100%);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  text-shadow: none;
 }
 
 .space-gap-title span {
@@ -2967,6 +2984,10 @@ details[open] summary {
 #shorts-archive .archive-title {
   font-size: clamp(32px, 4vw, 48px);
   letter-spacing: 0.08em;
+}
+
+#shorts-archive .archive-title .archive-break {
+  display: none;
 }
 
 #shorts-archive .section-title p {
@@ -11267,7 +11288,7 @@ details[open] summary {
 
 /* Platform responsive stabilization (safe-first) */
 .platform-page {
-  overflow-x: clip;
+  overflow-x: hidden;
 }
 
 .platform-page .site-header.section-frame,
@@ -11562,7 +11583,7 @@ details[open] summary {
   html,
   body {
     max-width: 100%;
-    overflow-x: clip;
+    overflow-x: hidden;
   }
 
   img,
@@ -11778,6 +11799,342 @@ details[open] summary {
 }
 
 @media (max-width: 390px) {
+  body.index-page .site-header .logo-image {
+    width: 60px;
+    height: 60px;
+  }
+
+  body.index-page .site-header .logo-text {
+    font-size: 1.02rem;
+  }
+
+  body.index-page .site-header .platform-accordion {
+    width: 100%;
+    margin: 10px auto 0;
+    display: grid;
+    justify-items: center;
+  }
+
+  body.index-page .site-header .platform-accordion summary {
+    text-align: center;
+    margin: 0 auto;
+  }
+
+  body.index-page .site-header .hero-caption {
+    width: 100%;
+    text-align: center;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  body.index-page .hero-main-title .hero-main-sub {
+    font-size: 1.16rem;
+    line-height: 1.58;
+  }
+
+  body.index-page .lead {
+    font-size: 1.02rem;
+    line-height: 1.74;
+  }
+
+  body.index-page .shorts-kicker {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    flex-wrap: nowrap;
+    width: 100%;
+    text-align: center;
+  }
+
+  body.index-page .new-badge {
+    order: -1;
+    align-self: center;
+  }
+
+  body.index-page .shorts-kicker-text {
+    font-size: 31px;
+    line-height: 1.08;
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+    text-align: center;
+  }
+
+  body.index-page #tracks #shortsTitle {
+    white-space: nowrap;
+  }
+
+  body.index-page #tracks #shortsInfo h3 {
+    font-size: 17px;
+    line-height: 1.36;
+    white-space: normal;
+    text-align: center;
+  }
+
+  body.index-page #tracks #shortsInfo h3 .shorts-title-line {
+    display: inline;
+    font-size: inherit;
+    white-space: nowrap;
+  }
+
+  body.index-page #tracks #shortsInfo h3 .shorts-title-line-nowrap {
+    white-space: nowrap;
+  }
+
+  body.index-page #tracks #shortsInfo h3 .shorts-title-line:last-of-type {
+    display: block;
+    margin-top: 2px;
+  }
+
+  body.index-page #tracks #shortsInfo h3 .shorts-title-line:nth-of-type(2),
+  body.index-page #tracks #shortsInfo h3 .shorts-title-line:nth-of-type(3) {
+    display: block;
+    margin-top: 2px;
+    text-align: center;
+  }
+
+  body.index-page #tracks #shortsInfo h3 br {
+    display: none;
+  }
+
+  body.index-page #tracks .shorts-info .note {
+    width: calc(100% - 2px);
+    max-width: calc(100% - 2px);
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+  body.index-page #tracks .shorts-info .note::before {
+    white-space: nowrap;
+    font-size: 15px;
+    padding-left: 18px;
+    padding-right: 18px;
+    letter-spacing: 0.12em;
+  }
+
+  body.index-page #tracks .featured-media-wrap,
+  body.index-page #tracks .shorts-main-thumb,
+  body.index-page #tracks #shortsExtras,
+  body.index-page #tracks .shorts-island {
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+    justify-content: center;
+  }
+
+  body.index-page #tracks #shortsFeatured iframe,
+  body.index-page #tracks #shortsFeatured video,
+  body.index-page #tracks #shortMainThumbView {
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  body.index-page #tracks .shorts-island {
+    display: inline-flex;
+    flex-wrap: nowrap;
+    white-space: nowrap;
+  }
+
+  body.index-page #tracks .shorts-island-label,
+  body.index-page #tracks .shorts-island-code {
+    white-space: nowrap;
+  }
+
+  body.index-page #shorts-archive .archive-title {
+    white-space: normal;
+    word-break: keep-all;
+    overflow-wrap: normal;
+    text-align: center;
+  }
+
+  body.index-page #shorts-archive .archive-title .archive-break {
+    display: block;
+    height: 0;
+  }
+
+  body.index-page #shorts-archive .short-info h4 {
+    white-space: nowrap;
+    word-break: keep-all;
+    overflow-wrap: normal;
+    text-align: center;
+    font-size: 16px !important;
+    line-height: 1.2 !important;
+    letter-spacing: -0.005em !important;
+    margin-top: 10px !important;
+    margin-bottom: 14px !important;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  body.index-page #shorts-archive .short-info .shorts-island {
+    font-size: 14px !important;
+    line-height: 1.18 !important;
+    padding: 6px 8px !important;
+    gap: 3px !important;
+    max-width: 100%;
+    width: 100%;
+    box-sizing: border-box;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    justify-self: center !important;
+    align-self: center !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    text-align: center !important;
+  }
+
+  body.index-page #shorts-archive .short-info .shorts-island-label,
+  body.index-page #shorts-archive .short-info .shorts-island-code {
+    font-size: 14px !important;
+    letter-spacing: -0.005em !important;
+  }
+
+  body.index-page #notes .section-title h2,
+  body.index-page #verse .section-title h2 {
+    font-size: 2.1rem;
+    line-height: 1.1;
+    white-space: nowrap;
+    letter-spacing: 0.02em;
+  }
+
+  body.index-page #notes .section-title p,
+  body.index-page #verse .section-title p {
+    font-size: 1.14rem;
+    line-height: 1.45;
+    white-space: nowrap;
+    letter-spacing: 0.01em;
+  }
+
+  body.index-page .site-footer.section-frame {
+    margin-left: 4px !important;
+    margin-right: 4px !important;
+    padding: 0 0 16px !important;
+  }
+
+  body.index-page .footer-test {
+    width: calc(100% - 6px) !important;
+    margin: 20px auto 0 !important;
+    padding: 18px 10px 20px !important;
+    overflow: visible !important;
+  }
+
+  body.index-page .footer-424 {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 14px !important;
+    width: 100% !important;
+  }
+
+  body.index-page .footer-424-left { order: 1 !important; }
+  body.index-page .footer-424-center { order: 2 !important; }
+  body.index-page .footer-424-right { order: 3 !important; }
+
+  body.index-page .footer-424-col {
+    width: 100% !important;
+    min-height: 0 !important;
+    padding: 8px 6px !important;
+    overflow: visible !important;
+  }
+
+  body.index-page .footer-col-body {
+    width: 100% !important;
+    display: grid !important;
+    gap: 8px !important;
+    justify-items: center !important;
+  }
+
+  body.index-page .footer-col-title {
+    width: 100% !important;
+    margin-bottom: 10px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    text-align: center !important;
+  }
+
+  body.index-page .footer-col-title .footer-flag {
+    display: none !important;
+  }
+
+  body.index-page .footer-col-title::before,
+  body.index-page .footer-col-title::after {
+    content: "●" !important;
+    color: #ff4b4b !important;
+    font-size: 0.9em !important;
+    line-height: 1 !important;
+  }
+
+  body.index-page .footer-left-split,
+  body.index-page .footer-right-split {
+    width: 100% !important;
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 8px !important;
+    justify-items: stretch !important;
+  }
+
+  body.index-page .footer-left-list,
+  body.index-page .footer-right-list,
+  body.index-page .footer-left-sitemap,
+  body.index-page .footer-right-sitemap {
+    width: 100% !important;
+    gap: 8px !important;
+    place-items: stretch !important;
+  }
+
+  body.index-page .footer-item {
+    width: 100% !important;
+  }
+
+  body.index-page .footer-item a {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+    min-height: 44px !important;
+    padding: 10px 8px !important;
+    text-align: center !important;
+    font-size: 0.96rem !important;
+    line-height: 1.4 !important;
+    border-radius: 10px !important;
+    background: rgba(255, 255, 255, 0.04) !important;
+  }
+
+  body.index-page .footer-logo-wrap,
+  body.index-page .footer-logo-stack {
+    width: 100% !important;
+    justify-items: center !important;
+    text-align: center !important;
+    gap: 8px !important;
+  }
+
+  body.index-page .footer-logo-img {
+    width: min(132px, 54vw) !important;
+    margin: 0 auto !important;
+  }
+
+  body.index-page .footer-logo-text {
+    transform: none !important;
+    margin-top: 2px !important;
+    font-size: 0.92rem !important;
+    letter-spacing: 0.12em !important;
+    line-height: 1.2 !important;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+  }
+
+  body.index-page #purchaseModalTitle {
+    white-space: nowrap;
+    font-size: 0.96rem !important;
+    line-height: 1.2 !important;
+  }
+
   .logo-text {
     font-size: 0.92rem;
   }
@@ -11800,6 +12157,28 @@ details[open] summary {
   .creator-bio {
     font-size: 0.9rem;
     line-height: 1.66;
+  }
+}
+
+/* Modal title single-line rule for non-PC devices,
+   excluding iPhone SE (<=375) and iPhone XR (handled by its dedicated block). */
+@media (min-width: 376px) and (max-width: 1199px) {
+  #purchaseModalTitle {
+    white-space: nowrap;
+    font-size: clamp(0.94rem, 2.7vw, 1.05rem) !important;
+    line-height: 1.2 !important;
+    letter-spacing: 0.02em;
+  }
+}
+
+/* Modal kicker tuning for all non-PC devices (keep PC untouched). */
+@media (max-width: 1199px) {
+  #purchaseModal .modal-kicker {
+    white-space: nowrap;
+    font-size: 1rem !important;
+    line-height: 1.2 !important;
+    letter-spacing: 0.16em !important;
+    margin-bottom: 2px;
   }
 }
 
@@ -11858,7 +12237,7 @@ details[open] summary {
   }
 
   .space-gap-title::before {
-    content: "フォートナイトのオリジナルの島で簡単に実装できる技術";
+    content: attr(data-gap-text);
     display: inline-block;
     background: linear-gradient(90deg, #ff3b30, #ff9500, #ffcc00, #34c759, #00c7be, #007aff, #5856d6, #af52de);
     -webkit-background-clip: text;
@@ -12104,7 +12483,7 @@ details[open] summary {
   .install-admin-page,
   .profile-admin-page,
   .notice-admin-page {
-    overflow-x: clip;
+    overflow-x: hidden;
   }
 
   .latest-live-page * ,
@@ -14119,6 +14498,12 @@ details[open] summary {
 
 /* iPhone XR only (414x896): index header alignment tuning */
 @media (width: 414px) and (height: 896px) and (orientation: portrait) {
+  #purchaseModalTitle {
+    white-space: normal !important;
+    font-size: 1.05rem !important;
+    line-height: 1.45 !important;
+  }
+
   body.index-page .site-header .nav {
     display: flex !important;
     flex-wrap: wrap !important;
@@ -14453,7 +14838,7 @@ details[open] summary {
   body.index-page .footer-424 {
     display: grid !important;
     grid-template-columns: 1fr !important;
-    gap: 14px !important;
+    gap: 10px !important;
     width: 100% !important;
   }
 
@@ -14608,5 +14993,5266 @@ details[open] summary {
   body.index-page #tracks #shortsInfo .shorts-text-frame > .note {
     font-size: revert !important;
     line-height: revert !important;
+  }
+}
+
+/* Device-specific pass:
+   Apply iPhone12-Pro style alignment/readability fixes to selected devices only.
+   Excluded by design: PC, iPhone SE, iPhone XR, iPhone 12 Pro, iPad Mini/Air/Pro, Nest Hub/Max. */
+@media (width: 430px) and (height: 932px) and (orientation: portrait),
+       (width: 428px) and (height: 926px) and (orientation: portrait),
+       (width: 412px) and (height: 915px) and (orientation: portrait),
+       (width: 412px) and (height: 914px) and (orientation: portrait),
+       (width: 360px) and (height: 740px) and (orientation: portrait),
+       (width: 540px) and (height: 720px) and (orientation: portrait),
+       (width: 280px) and (height: 653px) and (orientation: portrait) {
+  body.index-page .site-header .logo-image {
+    width: 64px;
+    height: 64px;
+  }
+
+  body.index-page .site-header .logo-text {
+    font-size: 1.08rem;
+  }
+
+  body.index-page .site-header .platform-accordion {
+    width: 100%;
+    margin: 10px auto 0;
+    display: grid;
+    justify-items: center;
+  }
+
+  body.index-page .site-header .platform-accordion summary {
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  body.index-page .site-header .hero-caption {
+    width: 100%;
+    text-align: center;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  body.index-page .hero-main-title .hero-main-sub {
+    font-size: 1.18rem;
+    line-height: 1.58;
+  }
+
+  body.index-page .lead {
+    font-size: 1.05rem;
+    line-height: 1.74;
+  }
+
+  body.index-page .hero-actions.hero-actions-paired .action-block .cta,
+  body.index-page .hero-actions.hero-actions-paired .action-block .ghost {
+    font-size: 1.34rem;
+    line-height: 1.18;
+    min-height: 62px;
+    padding: 10px 14px;
+    white-space: normal;
+  }
+
+  body.index-page .hero-actions.hero-actions-paired .action-block .hero-stats .stat {
+    font-size: 2.2rem;
+    line-height: 1.04;
+  }
+
+  body.index-page .hero-actions.hero-actions-paired .action-block .hero-stats .label {
+    font-size: 1.28rem;
+    line-height: 1.14;
+  }
+
+  body.index-page .shorts-kicker {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+    text-align: center;
+  }
+
+  body.index-page .new-badge {
+    order: -1;
+    align-self: center;
+  }
+
+  body.index-page .shorts-kicker-text {
+    font-size: 33px;
+    line-height: 1.08;
+    letter-spacing: 0.07em;
+    white-space: nowrap;
+    text-align: center;
+  }
+
+  body.index-page #tracks #shortsTitle {
+    white-space: nowrap;
+  }
+
+  body.index-page #tracks #shortsInfo h3 {
+    font-size: 16px;
+    line-height: 1.34;
+    white-space: normal;
+    text-align: center;
+  }
+
+  body.index-page #tracks #shortsInfo h3 .shorts-title-line {
+    display: inline;
+    font-size: inherit;
+    white-space: nowrap;
+  }
+
+  body.index-page #tracks #shortsInfo h3 .shorts-title-line:nth-of-type(2),
+  body.index-page #tracks #shortsInfo h3 .shorts-title-line:nth-of-type(3) {
+    display: block;
+    margin-top: 2px;
+    text-align: center;
+  }
+
+  body.index-page #tracks #shortsInfo h3 br {
+    display: none;
+  }
+
+  body.index-page #tracks .shorts-info .note {
+    width: calc(100% - 2px);
+    max-width: calc(100% - 2px);
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+  body.index-page #tracks .shorts-info .note::before {
+    white-space: nowrap;
+    font-size: 15px;
+    padding-left: 18px;
+    padding-right: 18px;
+    letter-spacing: 0.1em;
+  }
+
+  body.index-page #tracks .featured-media-wrap,
+  body.index-page #tracks .shorts-main-thumb,
+  body.index-page #tracks #shortsExtras,
+  body.index-page #tracks .shorts-island {
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+    justify-content: center;
+  }
+
+  body.index-page #tracks #shortsFeatured iframe,
+  body.index-page #tracks #shortsFeatured video,
+  body.index-page #tracks #shortMainThumbView {
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  body.index-page #tracks .shorts-island {
+    display: inline-flex;
+    flex-wrap: nowrap;
+    white-space: nowrap;
+  }
+
+  body.index-page #tracks .shorts-island-label,
+  body.index-page #tracks .shorts-island-code {
+    white-space: nowrap;
+  }
+
+  body.index-page #shorts-archive .archive-title {
+    white-space: normal;
+    word-break: keep-all;
+    overflow-wrap: normal;
+    text-align: center;
+  }
+
+  body.index-page #shorts-archive .archive-title .archive-break {
+    display: block;
+    height: 0;
+  }
+
+  body.index-page #shorts-archive .short-info h4 {
+    white-space: nowrap;
+    word-break: keep-all;
+    overflow-wrap: normal;
+    text-align: center;
+    font-size: 16px;
+    line-height: 1.2;
+    letter-spacing: -0.005em;
+    margin-top: 10px;
+    margin-bottom: 14px;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  body.index-page #shorts-archive .short-info .shorts-island {
+    font-size: 14px;
+    line-height: 1.18;
+    padding: 6px 8px;
+    gap: 3px;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    justify-self: center;
+    align-self: center;
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+  }
+
+  body.index-page #shorts-archive .short-info .shorts-island-label,
+  body.index-page #shorts-archive .short-info .shorts-island-code {
+    font-size: 14px;
+    letter-spacing: -0.005em;
+    white-space: nowrap;
+  }
+
+  body.index-page #notes .section-title h2,
+  body.index-page #verse .section-title h2 {
+    font-size: 2.1rem;
+    line-height: 1.1;
+    white-space: nowrap;
+    letter-spacing: 0.02em;
+  }
+
+  body.index-page #notes .section-title p,
+  body.index-page #verse .section-title p {
+    font-size: 1.14rem;
+    line-height: 1.45;
+    white-space: nowrap;
+    letter-spacing: 0.01em;
+  }
+
+  body.index-page .site-footer.section-frame {
+    margin-left: 4px !important;
+    margin-right: 4px !important;
+    padding: 0 0 16px !important;
+  }
+
+  body.index-page .footer-test {
+    width: calc(100% - 6px) !important;
+    margin: 20px auto 0 !important;
+    padding: 18px 10px 20px !important;
+    overflow: visible !important;
+  }
+
+  body.index-page .footer-424 {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 14px !important;
+    width: 100% !important;
+  }
+
+  body.index-page .footer-424-left { order: 1 !important; }
+  body.index-page .footer-424-center { order: 2 !important; }
+  body.index-page .footer-424-right { order: 3 !important; }
+
+  body.index-page .footer-424-col {
+    width: 100% !important;
+    min-height: 0 !important;
+    padding: 8px 6px !important;
+    overflow: visible !important;
+  }
+
+  body.index-page .footer-col-body {
+    width: 100% !important;
+    display: grid !important;
+    gap: 8px !important;
+    justify-items: center !important;
+  }
+
+  body.index-page .footer-left-split,
+  body.index-page .footer-right-split {
+    width: 100% !important;
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 8px !important;
+    justify-items: stretch !important;
+  }
+
+  body.index-page .footer-left-list,
+  body.index-page .footer-right-list,
+  body.index-page .footer-left-sitemap,
+  body.index-page .footer-right-sitemap {
+    width: 100% !important;
+    gap: 8px !important;
+    place-items: stretch !important;
+  }
+
+  body.index-page .footer-item a {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+    min-height: 44px !important;
+    padding: 10px 8px !important;
+    text-align: center !important;
+    font-size: 0.96rem !important;
+    line-height: 1.4 !important;
+    border-radius: 10px !important;
+  }
+
+  body.index-page .footer-logo-wrap,
+  body.index-page .footer-logo-stack {
+    width: 100% !important;
+    justify-items: center !important;
+    text-align: center !important;
+    gap: 8px !important;
+  }
+
+  body.index-page .footer-logo-img {
+    width: min(132px, 54vw) !important;
+    margin: 0 auto !important;
+  }
+
+  body.index-page .footer-logo-text {
+    transform: none !important;
+    margin-top: 2px !important;
+    font-size: 0.92rem !important;
+    letter-spacing: 0.12em !important;
+    line-height: 1.2 !important;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+  }
+}
+
+/* iPhone 14 Pro only (393x852 portrait): targeted text balance pass */
+@media (width: 393px) and (height: 852px) and (orientation: portrait) {
+  body.index-page #tracks #shortsInfo h3 {
+    font-size: 18px !important;
+    line-height: 1.3 !important;
+    text-align: center !important;
+  }
+
+  body.index-page #tracks #shortsInfo h3 .shorts-title-line {
+    white-space: nowrap !important;
+  }
+
+  body.index-page #tracks #shortsInfo h3 .shorts-title-line:nth-of-type(2),
+  body.index-page #tracks #shortsInfo h3 .shorts-title-line:nth-of-type(3) {
+    display: block !important;
+    margin-top: 2px !important;
+    text-align: center !important;
+  }
+
+  body.index-page #shorts-archive .short-info h4 {
+    font-size: 15px !important;
+    line-height: 1.18 !important;
+    letter-spacing: -0.01em !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: clip !important;
+  }
+
+  body.index-page #shorts-archive .short-info .shorts-island {
+    font-size: 15px !important;
+    line-height: 1.16 !important;
+    white-space: nowrap !important;
+    flex-wrap: nowrap !important;
+    display: inline-flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+  }
+
+  body.index-page #shorts-archive .short-info .shorts-island-label,
+  body.index-page #shorts-archive .short-info .shorts-island-code {
+    font-size: 15px !important;
+    white-space: nowrap !important;
+    letter-spacing: -0.01em !important;
+  }
+}
+
+/* iPhone 14 Pro Max only (430x932 portrait):
+   Keep archive titles inside the card while maximizing size without wrapping. */
+@media (width: 430px) and (height: 932px) and (orientation: portrait) {
+  body.index-page #shorts-archive .short-info h4 {
+    font-size: 16px !important;
+    line-height: 1.16 !important;
+    letter-spacing: -0.012em !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: clip !important;
+  }
+
+  body.index-page #shorts-archive .short-info .shorts-island {
+    font-size: 16px !important;
+    line-height: 1.12 !important;
+    white-space: nowrap !important;
+    flex-wrap: nowrap !important;
+    display: inline-flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 4px !important;
+  }
+
+  body.index-page #shorts-archive .short-info .shorts-island-label,
+  body.index-page #shorts-archive .short-info .shorts-island-code {
+    font-size: 16px !important;
+    white-space: nowrap !important;
+    letter-spacing: -0.012em !important;
+  }
+}
+
+/* Pixel 7 only (412x915 portrait):
+   keep titles/code inside card while maximizing no-wrap readability. */
+@media (width: 412px) and (height: 915px) and (orientation: portrait) {
+  body.index-page #shorts-archive .short-info h4 {
+    font-size: 16px !important;
+    line-height: 1.16 !important;
+    letter-spacing: -0.012em !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: clip !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    text-align: center !important;
+  }
+
+  body.index-page #shorts-archive .short-info .shorts-island {
+    font-size: 16px !important;
+    line-height: 1.12 !important;
+    white-space: nowrap !important;
+    flex-wrap: nowrap !important;
+    display: inline-flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    gap: 3px !important;
+    overflow: hidden !important;
+  }
+
+  body.index-page #shorts-archive .short-info .shorts-island-label,
+  body.index-page #shorts-archive .short-info .shorts-island-code {
+    font-size: 16px !important;
+    white-space: nowrap !important;
+    letter-spacing: -0.012em !important;
+  }
+}
+
+/* Galaxy S8+ only (360x740 portrait): split hero caption into 2 lines */
+@media (width: 360px) and (height: 740px) and (orientation: portrait) {
+  body.index-page .site-header .hero-caption {
+    font-size: 0 !important;
+    line-height: 1.15 !important;
+    text-align: center !important;
+  }
+
+  body.index-page .site-header .hero-caption::before {
+    content: "島クリエイター\A専門サイト";
+    white-space: pre-line;
+    display: inline-block;
+    font-size: 34px;
+    line-height: 1.12;
+    letter-spacing: 0.06em;
+    text-align: center;
+  }
+
+  body.index-page #shorts-archive .archive-title {
+    white-space: nowrap !important;
+    word-break: keep-all !important;
+    overflow-wrap: normal !important;
+    font-size: 24px !important;
+    line-height: 1.15 !important;
+    letter-spacing: 0.01em !important;
+    text-align: center !important;
+  }
+
+  body.index-page #shorts-archive .archive-title .archive-break {
+    display: none !important;
+  }
+
+  body.index-page #shorts-archive .short-info h4 {
+    white-space: nowrap !important;
+    word-break: keep-all !important;
+    overflow-wrap: normal !important;
+    font-size: 16px !important;
+    line-height: 1.16 !important;
+    letter-spacing: -0.012em !important;
+    text-align: center !important;
+    overflow: hidden !important;
+    text-overflow: clip !important;
+  }
+
+  body.index-page #shorts-archive .short-info .shorts-island {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    white-space: nowrap !important;
+    flex-wrap: nowrap !important;
+    font-size: 16px !important;
+    line-height: 1.12 !important;
+    gap: 3px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow: hidden !important;
+  }
+
+  body.index-page #shorts-archive .short-info .shorts-island-label,
+  body.index-page #shorts-archive .short-info .shorts-island-code {
+    white-space: nowrap !important;
+    font-size: 16px !important;
+    letter-spacing: -0.012em !important;
+  }
+}
+
+/* Platform pages only:
+   center the "フォートナイト対応機種" accordion on specific devices. */
+@media (width: 414px) and (height: 896px) and (orientation: portrait),
+       (width: 390px) and (height: 844px) and (orientation: portrait),
+       (width: 430px) and (height: 932px) and (orientation: portrait),
+       (width: 412px) and (height: 915px) and (orientation: portrait) {
+  body.platform-page .site-header .nav {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 10px !important;
+  }
+
+  body.platform-page .site-header .logo {
+    order: 1 !important;
+    width: 100% !important;
+    justify-content: center !important;
+    margin: 0 auto !important;
+  }
+
+  body.platform-page .site-header .logo-image {
+    width: 68px !important;
+    height: 68px !important;
+  }
+
+  body.platform-page .site-header .logo-text {
+    font-size: 1.12rem !important;
+  }
+
+  body.platform-page .site-header .platform-accordion {
+    order: 4 !important;
+    width: 100% !important;
+    margin: 10px auto 0 !important;
+    display: grid !important;
+    justify-items: center !important;
+  }
+
+  body.platform-page .site-header .platform-accordion summary {
+    margin: 0 auto !important;
+    text-align: center !important;
+  }
+
+  body.platform-page .platform-guide-hero h1 .platform-title-note {
+    display: inline-block;
+    white-space: nowrap;
+    font-size: 0.86em;
+    letter-spacing: 0.01em;
+  }
+}
+
+/* Non-PC global lock for platform title note */
+@media (max-width: 1199px) {
+  body.platform-page .platform-guide-hero h1 .platform-title-note {
+    display: inline-block;
+    white-space: nowrap;
+    font-size: clamp(0.82em, 2.2vw, 0.9em);
+    letter-spacing: 0.01em;
+  }
+}
+
+/* Global menu readability/tap-target tuning (all pages, all devices).
+   Keep labels on one line and scale text by viewport width. */
+.nav-links {
+  gap: clamp(8px, 1.5vw, 20px) !important;
+}
+
+.nav-links a {
+  min-height: clamp(44px, 4.1vw, 56px) !important;
+  padding: clamp(8px, 0.95vw, 12px) clamp(12px, 1.55vw, 20px) !important;
+  font-size: clamp(0.96rem, 1.35vw, 1.14rem) !important;
+  line-height: 1.2 !important;
+  letter-spacing: 0.02em !important;
+  white-space: nowrap !important;
+  word-break: keep-all !important;
+  overflow-wrap: normal !important;
+  text-overflow: clip !important;
+}
+
+.nav-toggle {
+  width: clamp(46px, 4.6vw, 60px) !important;
+  height: clamp(46px, 4.6vw, 60px) !important;
+}
+
+.nav-toggle span {
+  width: clamp(20px, 2.1vw, 28px) !important;
+}
+
+@media (max-width: 430px) {
+  .nav-links a {
+    font-size: clamp(0.94rem, 3.9vw, 1.06rem) !important;
+    min-height: 44px !important;
+    padding: 10px 12px !important;
+  }
+}
+
+/* iPad Mini only (768x1024 / 1024x768):
+   enlarge and center logo block + center "フォートナイト対応機種". */
+@media (width: 768px) and (height: 1024px),
+       (width: 1024px) and (height: 768px) {
+  body:is(.index-page, .platform-page) .site-header .nav {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 12px !important;
+  }
+
+  body:is(.index-page, .platform-page) .site-header .logo {
+    width: 100% !important;
+    justify-content: center !important;
+    margin: 0 auto !important;
+    text-align: center !important;
+  }
+
+  body:is(.index-page, .platform-page) .site-header .logo-image {
+    width: 96px !important;
+    height: 96px !important;
+  }
+
+  body:is(.index-page, .platform-page) .site-header .logo-text {
+    font-size: 1.52rem !important;
+    text-align: center !important;
+  }
+
+  body:is(.index-page, .platform-page) .site-header .nav-toggle {
+    width: 60px !important;
+    height: 60px !important;
+  }
+
+  body:is(.index-page, .platform-page) .site-header .nav-toggle span {
+    width: 26px !important;
+  }
+
+  body:is(.index-page, .platform-page) .site-header .nav-links {
+    font-size: 1.18rem !important;
+    gap: 16px !important;
+    justify-content: center !important;
+    text-align: center !important;
+  }
+
+  body:is(.index-page, .platform-page) .site-header .nav-links a {
+    font-size: 1.18rem !important;
+    padding: 11px 18px !important;
+    border-radius: 13px !important;
+  }
+
+  body:is(.index-page, .platform-page) .site-header .platform-accordion {
+    width: 100% !important;
+    margin: 10px auto 0 !important;
+    display: grid !important;
+    justify-items: center !important;
+  }
+
+  body:is(.index-page, .platform-page) .site-header .platform-accordion summary {
+    margin: 0 auto !important;
+    text-align: center !important;
+    font-size: 1.24rem !important;
+  }
+
+  body.index-page .site-header .hero-main-title {
+    padding-top: 24px !important;
+    padding-bottom: 24px !important;
+    line-height: 1.34 !important;
+    letter-spacing: 0.01em !important;
+  }
+
+  body.index-page .site-header .hero-main-title .hero-main-sub {
+    display: inline-block !important;
+    margin-top: 24px !important;
+    font-size: 1.36rem !important;
+    line-height: 1.42 !important;
+    white-space: nowrap !important;
+    letter-spacing: 0.004em !important;
+  }
+
+  body.index-page .site-header .lead {
+    font-size: 1.28rem !important;
+    line-height: 1.72 !important;
+    letter-spacing: 0.01em !important;
+  }
+
+  body.index-page .hero-actions.hero-actions-paired .action-block .cta,
+  body.index-page .hero-actions.hero-actions-paired .action-block .ghost {
+    font-size: 1.22rem !important;
+    line-height: 1.2 !important;
+    white-space: nowrap !important;
+    padding: 12px 20px !important;
+  }
+
+  body.index-page .hero-actions.hero-actions-paired .action-block .hero-stats .stat {
+    font-size: 2.05rem !important;
+    line-height: 1.05 !important;
+    white-space: nowrap !important;
+  }
+
+  body.index-page .hero-actions.hero-actions-paired .action-block .hero-stats .label {
+    font-size: 1.14rem !important;
+    line-height: 1.16 !important;
+    letter-spacing: 0.01em !important;
+    white-space: nowrap !important;
+  }
+}
+
+/* iPad Air only (820x1180 / 1180x820):
+   apply Mini-style readability + centering, scaled for wider viewport. */
+@media (width: 820px) and (height: 1180px),
+       (width: 1180px) and (height: 820px) {
+  body:is(.index-page, .platform-page) .site-header .nav {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 14px !important;
+  }
+
+  body:is(.index-page, .platform-page) .site-header .logo {
+    width: 100% !important;
+    justify-content: center !important;
+    margin: 0 auto !important;
+    text-align: center !important;
+  }
+
+  body:is(.index-page, .platform-page) .site-header .logo-image {
+    width: 104px !important;
+    height: 104px !important;
+  }
+
+  body:is(.index-page, .platform-page) .site-header .logo-text {
+    font-size: 1.64rem !important;
+    text-align: center !important;
+  }
+
+  body:is(.index-page, .platform-page) .site-header .nav-toggle {
+    width: 62px !important;
+    height: 62px !important;
+  }
+
+  body:is(.index-page, .platform-page) .site-header .nav-toggle span {
+    width: 28px !important;
+  }
+
+  body:is(.index-page, .platform-page) .site-header .nav-links {
+    font-size: 1.24rem !important;
+    gap: 18px !important;
+    justify-content: center !important;
+    text-align: center !important;
+  }
+
+  body:is(.index-page, .platform-page) .site-header .nav-links a {
+    font-size: 1.24rem !important;
+    padding: 12px 20px !important;
+    border-radius: 14px !important;
+  }
+
+  body:is(.index-page, .platform-page) .site-header .platform-accordion {
+    width: 100% !important;
+    margin: 10px auto 0 !important;
+    display: grid !important;
+    justify-items: center !important;
+  }
+
+  body:is(.index-page, .platform-page) .site-header .platform-accordion summary {
+    margin: 0 auto !important;
+    text-align: center !important;
+    font-size: 1.3rem !important;
+  }
+
+  body.index-page .site-header .hero-main-title {
+    padding-top: 26px !important;
+    padding-bottom: 26px !important;
+    line-height: 1.34 !important;
+    letter-spacing: 0.01em !important;
+  }
+
+  body.index-page .site-header .hero-main-title .hero-main-sub {
+    display: inline-block !important;
+    margin-top: 26px !important;
+    font-size: 1.42rem !important;
+    line-height: 1.42 !important;
+    white-space: nowrap !important;
+    letter-spacing: 0.004em !important;
+  }
+
+  body.index-page .site-header .lead {
+    font-size: 1.32rem !important;
+    line-height: 1.74 !important;
+    letter-spacing: 0.01em !important;
+  }
+
+  body.index-page .hero-actions.hero-actions-paired .action-block .cta,
+  body.index-page .hero-actions.hero-actions-paired .action-block .ghost {
+    font-size: 1.28rem !important;
+    line-height: 1.2 !important;
+    white-space: nowrap !important;
+    padding: 13px 22px !important;
+  }
+
+  body.index-page .hero-actions.hero-actions-paired .action-block .hero-stats .stat {
+    font-size: 2.2rem !important;
+    line-height: 1.04 !important;
+    white-space: nowrap !important;
+  }
+
+  body.index-page .hero-actions.hero-actions-paired .action-block .hero-stats .label {
+    font-size: 1.2rem !important;
+    line-height: 1.16 !important;
+    letter-spacing: 0.01em !important;
+    white-space: nowrap !important;
+  }
+}
+
+/* iPad Pro only (11-inch 834x1194 / 1194x834, 12.9-inch 1024x1366 / 1366x1024):
+   same direction as Mini/Air with larger type scale. */
+@media (width: 834px) and (height: 1194px),
+       (width: 1194px) and (height: 834px),
+       (width: 1024px) and (height: 1366px),
+       (width: 1366px) and (height: 1024px) {
+  body:is(.index-page, .platform-page) .site-header .nav {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 16px !important;
+  }
+
+  body:is(.index-page, .platform-page) .site-header .logo {
+    width: 100% !important;
+    justify-content: center !important;
+    margin: 0 auto !important;
+    text-align: center !important;
+  }
+
+  body:is(.index-page, .platform-page) .site-header .logo-image {
+    width: 116px !important;
+    height: 116px !important;
+  }
+
+  body:is(.index-page, .platform-page) .site-header .logo-text {
+    font-size: 1.8rem !important;
+    text-align: center !important;
+  }
+
+  body:is(.index-page, .platform-page) .site-header .nav-toggle {
+    width: 66px !important;
+    height: 66px !important;
+  }
+
+  body:is(.index-page, .platform-page) .site-header .nav-toggle span {
+    width: 30px !important;
+  }
+
+  body:is(.index-page, .platform-page) .site-header .nav-links {
+    font-size: 1.3rem !important;
+    gap: 20px !important;
+    justify-content: center !important;
+    text-align: center !important;
+  }
+
+  body:is(.index-page, .platform-page) .site-header .nav-links a {
+    font-size: 1.3rem !important;
+    padding: 13px 22px !important;
+    border-radius: 15px !important;
+  }
+
+  body:is(.index-page, .platform-page) .site-header .platform-accordion {
+    width: 100% !important;
+    margin: 10px auto 0 !important;
+    display: grid !important;
+    justify-items: center !important;
+  }
+
+  body:is(.index-page, .platform-page) .site-header .platform-accordion summary {
+    margin: 0 auto !important;
+    text-align: center !important;
+    font-size: 1.4rem !important;
+  }
+
+  body.index-page .site-header .hero-main-title {
+    padding-top: 30px !important;
+    padding-bottom: 30px !important;
+    line-height: 1.35 !important;
+    letter-spacing: 0.01em !important;
+  }
+
+  body.index-page .site-header .hero-main-title .hero-main-sub {
+    display: inline-block !important;
+    margin-top: 30px !important;
+    font-size: 1.5rem !important;
+    line-height: 1.42 !important;
+    white-space: nowrap !important;
+    letter-spacing: 0.004em !important;
+  }
+
+  body.index-page .site-header .lead {
+    font-size: 1.4rem !important;
+    line-height: 1.76 !important;
+    letter-spacing: 0.01em !important;
+  }
+
+  body.index-page .hero-actions.hero-actions-paired .action-block .cta,
+  body.index-page .hero-actions.hero-actions-paired .action-block .ghost {
+    font-size: 1.36rem !important;
+    line-height: 1.2 !important;
+    white-space: nowrap !important;
+    padding: 14px 24px !important;
+  }
+
+  body.index-page .hero-actions.hero-actions-paired .action-block .hero-stats .stat {
+    font-size: 2.36rem !important;
+    line-height: 1.04 !important;
+    white-space: nowrap !important;
+  }
+
+  body.index-page .hero-actions.hero-actions-paired .action-block .hero-stats .label {
+    font-size: 1.26rem !important;
+    line-height: 1.16 !important;
+    letter-spacing: 0.01em !important;
+    white-space: nowrap !important;
+  }
+}
+
+/* iPad Mini / Air / Pro:
+   make latest short title and story text larger while keeping key line no-wrap. */
+@media (width: 768px) and (height: 1024px),
+       (width: 1024px) and (height: 768px),
+       (width: 820px) and (height: 1180px),
+       (width: 1180px) and (height: 820px),
+       (width: 834px) and (height: 1194px),
+       (width: 1194px) and (height: 834px),
+       (width: 1024px) and (height: 1366px),
+       (width: 1366px) and (height: 1024px) {
+  body.index-page #tracks #shortsInfo h3 {
+    font-size: clamp(38px, 5.3vw, 56px) !important;
+    line-height: 1.14 !important;
+    text-align: center !important;
+    white-space: normal !important;
+    overflow: visible !important;
+    margin-bottom: 22px !important;
+  }
+
+  body.index-page #tracks #shortsInfo h3 br {
+    display: none !important;
+  }
+
+  body.index-page #tracks #shortsInfo h3 .shorts-title-line {
+    display: inline !important;
+    white-space: nowrap !important;
+  }
+
+  body.index-page #tracks #shortsInfo h3 .shorts-title-line:last-of-type {
+    display: block !important;
+    margin-top: 6px !important;
+    text-align: center !important;
+  }
+
+  body.index-page #tracks #shortsInfo h3 .shorts-title-line::after {
+    content: " " !important;
+  }
+
+  body.index-page #tracks #shortsInfo h3 .shorts-title-line:last-of-type::after {
+    content: "" !important;
+  }
+
+  body.index-page #tracks .shorts-info .note {
+    font-size: clamp(1.32rem, 2.3vw, 1.62rem) !important;
+    line-height: 1.82 !important;
+    text-align: center !important;
+    margin-top: 62px !important;
+  }
+
+  body.index-page #tracks .shorts-info .note::before {
+    font-size: clamp(1.12rem, 1.9vw, 1.32rem) !important;
+    line-height: 1.2 !important;
+    padding: 12px 22px !important;
+    white-space: nowrap !important;
+    top: 0 !important;
+    transform: translate(-50%, -100%) !important;
+  }
+
+  body.index-page #tracks .shorts-island {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    white-space: nowrap !important;
+    flex-wrap: nowrap !important;
+    overflow: hidden !important;
+    font-size: clamp(1.42rem, 2.35vw, 1.82rem) !important;
+    line-height: 1.14 !important;
+    padding: 10px 18px !important;
+  }
+
+  body.index-page #tracks .shorts-island-label,
+  body.index-page #tracks .shorts-island-code {
+    white-space: nowrap !important;
+    font-size: 1.08em !important;
+    letter-spacing: -0.004em !important;
+  }
+
+  body.index-page #shorts-archive .short-info .shorts-island {
+    white-space: nowrap !important;
+    flex-wrap: nowrap !important;
+    overflow: hidden !important;
+    font-size: clamp(1.5rem, 2.2vw, 1.9rem) !important;
+    line-height: 1.14 !important;
+    gap: 6px !important;
+  }
+
+  body.index-page #shorts-archive .short-info .shorts-island-label,
+  body.index-page #shorts-archive .short-info .shorts-island-code {
+    white-space: nowrap !important;
+    font-size: 1em !important;
+    letter-spacing: -0.004em !important;
+  }
+
+  body.index-page .section-title,
+  body.index-page #tracks #shortsInfo,
+  body.index-page #shorts-archive .section-title,
+  body.index-page #shorts-archive .short-info,
+  body.index-page .space-gap-title {
+    text-align: center !important;
+    justify-items: center !important;
+  }
+
+  body.index-page #shortsArchive.shorts-archive {
+    grid-template-columns: 1fr !important;
+    gap: 24px !important;
+  }
+
+  body.index-page #shorts-archive .short-card {
+    width: 100% !important;
+    max-width: min(980px, 100%) !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  body.index-page #notes .compact-grid,
+  body.index-page #verse .compact-grid {
+    grid-template-columns: 1fr !important;
+    gap: 24px !important;
+  }
+
+  body.index-page #notes .compact-card,
+  body.index-page #verse .compact-card {
+    width: 100% !important;
+    max-width: min(980px, 100%) !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    padding: 24px 22px !important;
+    min-height: 280px !important;
+    gap: 14px !important;
+  }
+
+  body.index-page #notes .compact-card h3,
+  body.index-page #verse .compact-card h3 {
+    font-size: clamp(1.22rem, 2.1vw, 1.52rem) !important;
+    padding: 8px 20px !important;
+    max-width: 96% !important;
+  }
+
+  body.index-page #notes .compact-card p,
+  body.index-page #verse .compact-card p,
+  body.index-page #notes .compact-price,
+  body.index-page #verse .compact-price {
+    font-size: clamp(1.08rem, 1.6vw, 1.24rem) !important;
+    line-height: 1.78 !important;
+  }
+
+  body.index-page #uefn-new .compact-card .cta.demo-purchase,
+  body.index-page #notes .compact-card .cta.demo-purchase,
+  body.index-page #verse .compact-card .cta.demo-purchase {
+    font-size: clamp(1.14rem, 1.85vw, 1.34rem) !important;
+    line-height: 1.2 !important;
+    white-space: nowrap !important;
+    padding: 13px 24px !important;
+    min-width: 230px !important;
+  }
+
+  body.index-page #notes .compact-media,
+  body.index-page #verse .compact-media {
+    width: 100% !important;
+    max-width: min(920px, 100%) !important;
+    gap: 12px !important;
+  }
+
+  body.index-page #notes .compact-video,
+  body.index-page #verse .compact-video {
+    height: clamp(280px, 36vw, 420px) !important;
+  }
+
+  body.index-page #notes .compact-thumb,
+  body.index-page #verse .compact-thumb {
+    height: clamp(200px, 26vw, 280px) !important;
+  }
+
+  body.index-page #notes .section-title h2,
+  body.index-page #verse .section-title h2 {
+    font-size: clamp(2.38rem, 5.2vw, 3.2rem) !important;
+    line-height: 1.08 !important;
+    letter-spacing: 0.02em !important;
+    white-space: nowrap !important;
+    text-align: center !important;
+  }
+
+  body.index-page #notes .section-title p,
+  body.index-page #verse .section-title p {
+    font-size: clamp(1.24rem, 2.15vw, 1.58rem) !important;
+    line-height: 1.34 !important;
+    letter-spacing: 0.01em !important;
+    white-space: nowrap !important;
+    text-align: center !important;
+  }
+
+  body.index-page #purchaseModalTitle {
+    font-size: clamp(1.2rem, 2.2vw, 1.42rem) !important;
+    line-height: 1.24 !important;
+    white-space: nowrap !important;
+  }
+
+  body.index-page #purchaseModal .modal-kicker {
+    font-size: clamp(1.08rem, 1.65vw, 1.24rem) !important;
+    letter-spacing: 0.18em !important;
+    line-height: 1.2 !important;
+  }
+
+  body.index-page #purchaseModal .modal-copy {
+    font-size: clamp(1.1rem, 1.75vw, 1.28rem) !important;
+    line-height: 1.62 !important;
+  }
+
+  body.index-page #purchaseModal .modal-price {
+    font-size: clamp(1.2rem, 1.95vw, 1.44rem) !important;
+    line-height: 1.25 !important;
+  }
+
+  body.index-page #purchaseModal .modal-actions .cta,
+  body.index-page #purchaseModal .modal-actions .ghost {
+    font-size: clamp(1.04rem, 1.55vw, 1.18rem) !important;
+    line-height: 1.2 !important;
+    padding: 12px 20px !important;
+  }
+
+  body.index-page .footer-item a {
+    white-space: nowrap !important;
+    overflow-wrap: normal !important;
+    word-break: keep-all !important;
+    text-overflow: clip !important;
+    font-size: clamp(0.96rem, 1.28vw, 1.08rem) !important;
+    letter-spacing: 0.01em !important;
+    line-height: 1.25 !important;
+    text-align: center !important;
+  }
+
+  body.index-page .footer-424-left .footer-left-split {
+    grid-template-columns: 1fr !important;
+    gap: 10px !important;
+  }
+
+  body.index-page .footer-424-left .footer-left-list {
+    width: 100% !important;
+    place-items: stretch !important;
+    gap: 10px !important;
+  }
+
+  body.index-page .footer-424-right .footer-right-split {
+    grid-template-columns: 1fr !important;
+    gap: 10px !important;
+  }
+
+  body.index-page .footer-424-right .footer-right-list {
+    width: 100% !important;
+    place-items: stretch !important;
+    gap: 10px !important;
+  }
+
+  body.index-page .footer-424-right .footer-item a {
+    font-size: clamp(1.04rem, 1.38vw, 1.16rem) !important;
+    line-height: 1.26 !important;
+  }
+
+  body.index-page .footer-424-col,
+  body.index-page .footer-logo-col,
+  body.index-page .footer-logo-wrap,
+  body.index-page .footer-logo-stack {
+    overflow: visible !important;
+  }
+
+  body.index-page .footer-logo-text {
+    transform: none !important;
+    margin-top: 4px !important;
+    padding-inline: 8px !important;
+    white-space: nowrap !important;
+    flex-wrap: nowrap !important;
+    justify-content: center !important;
+  }
+}
+
+/* iPad Mini / Air / Pro:
+   profile page readability boost (text only). */
+@media (width: 768px) and (height: 1024px),
+       (width: 1024px) and (height: 768px),
+       (width: 744px) and (height: 1133px),
+       (width: 1133px) and (height: 744px),
+       (width: 820px) and (height: 1180px),
+       (width: 1180px) and (height: 820px),
+       (width: 834px) and (height: 1194px),
+       (width: 1194px) and (height: 834px),
+       (width: 1024px) and (height: 1366px),
+       (width: 1366px) and (height: 1024px) {
+  body.profile-page h1 {
+    font-size: clamp(2.4rem, 4.2vw, 3.2rem) !important;
+    line-height: 1.16 !important;
+  }
+
+  body.profile-page h2 {
+    font-size: clamp(1.8rem, 3.1vw, 2.3rem) !important;
+    line-height: 1.2 !important;
+  }
+
+  body.profile-page h3 {
+    font-size: clamp(1.35rem, 2.25vw, 1.7rem) !important;
+    line-height: 1.24 !important;
+  }
+
+  body.profile-page p,
+  body.profile-page li,
+  body.profile-page .creator-bio,
+  body.profile-page .creator-slot-text,
+  body.profile-page .creator-meta p {
+    font-size: clamp(1.08rem, 1.7vw, 1.24rem) !important;
+    line-height: 1.78 !important;
+  }
+
+  body :where(.nav-links) {
+    gap: 14px !important;
+  }
+
+  body :where(.nav-links a) {
+    font-size: clamp(1.1rem, 1.55vw, 1.26rem) !important;
+    min-height: 50px !important;
+    padding: 11px 18px !important;
+    white-space: nowrap !important;
+  }
+
+  body :where(.nav-toggle) {
+    width: 58px !important;
+    height: 58px !important;
+  }
+}
+
+/* iPad Mini / Air / Pro:
+   global readability uplift for page titles and description text. */
+@media (width: 768px) and (height: 1024px),
+       (width: 1024px) and (height: 768px),
+       (width: 744px) and (height: 1133px),
+       (width: 1133px) and (height: 744px),
+       (width: 820px) and (height: 1180px),
+       (width: 1180px) and (height: 820px),
+       (width: 834px) and (height: 1194px),
+       (width: 1194px) and (height: 834px),
+       (width: 1024px) and (height: 1366px),
+       (width: 1366px) and (height: 1024px) {
+  body :where(
+    .hero h1,
+    .hero-main h1,
+    .news-blog-hero h1,
+    .legal-hero h1,
+    .platform-guide-hero h1,
+    .section-title h2,
+    .board-head h2,
+    .creator-cover-title
+  ) {
+    font-size: clamp(2rem, 4.1vw, 3.1rem) !important;
+    line-height: 1.16 !important;
+  }
+
+  body :where(
+    .section-title h3,
+    .legal-card h2,
+    .platform-guide-card h2,
+    .topic h3
+  ) {
+    font-size: clamp(1.42rem, 2.75vw, 2rem) !important;
+    line-height: 1.22 !important;
+  }
+
+  body :where(
+    .hero .lead,
+    .hero-main p.hero-lead,
+    .news-blog-hero p,
+    .legal-lead,
+    .platform-hero-lead,
+    .section-title p,
+    .board-note,
+    .board-meta
+  ) {
+    font-size: clamp(1.08rem, 1.72vw, 1.3rem) !important;
+    line-height: 1.78 !important;
+  }
+
+  body,
+  body :where(main, section, article, .section-frame, .card, .panel) {
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: hidden;
+  }
+
+  body :where(img, video, iframe, canvas, svg) {
+    max-width: 100%;
+    height: auto;
+  }
+}
+
+/* iPad Mini / Air / Pro:
+   enlarge "最新作ショート動画" and show NEW badges on both sides. */
+@media (width: 768px) and (height: 1024px),
+       (width: 1024px) and (height: 768px),
+       (width: 744px) and (height: 1133px),
+       (width: 1133px) and (height: 744px),
+       (width: 820px) and (height: 1180px),
+       (width: 1180px) and (height: 820px),
+       (width: 834px) and (height: 1194px),
+       (width: 1194px) and (height: 834px),
+       (width: 1024px) and (height: 1366px),
+       (width: 1366px) and (height: 1024px) {
+  body.index-page .shorts-kicker {
+    display: inline-flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 12px !important;
+    width: 100% !important;
+    text-align: center !important;
+  }
+
+  body.index-page .shorts-kicker-text {
+    font-size: clamp(2.2rem, 4.7vw, 3rem) !important;
+    line-height: 1.08 !important;
+    white-space: nowrap !important;
+    text-align: center !important;
+  }
+
+  body.index-page .shorts-kicker .new-badge {
+    order: 0 !important;
+    font-size: clamp(0.98rem, 1.6vw, 1.18rem) !important;
+    padding: 6px 12px !important;
+    letter-spacing: 0.16em !important;
+  }
+
+  body.index-page .shorts-kicker::after {
+    content: "NEW";
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #ffd166, #ff6fd8);
+    color: #0b0f1d;
+    font-weight: 800;
+    font-size: clamp(0.98rem, 1.6vw, 1.18rem);
+    letter-spacing: 0.16em;
+    line-height: 1;
+  }
+}
+
+/* iPad Air / Pro only:
+   boost CTA buttons + UEFN/Verse heading/copy without wrapping. */
+@media (width: 820px) and (height: 1180px),
+       (width: 1180px) and (height: 820px),
+       (width: 834px) and (height: 1194px),
+       (width: 1194px) and (height: 834px),
+       (width: 1024px) and (height: 1366px),
+       (width: 1366px) and (height: 1024px) {
+  body.index-page #notes .section-title h2,
+  body.index-page #verse .section-title h2 {
+    font-size: clamp(2.7rem, 5.5vw, 3.6rem) !important;
+    line-height: 1.08 !important;
+    white-space: nowrap !important;
+    letter-spacing: 0.02em !important;
+  }
+
+  body.index-page #notes .section-title p,
+  body.index-page #verse .section-title p {
+    font-size: clamp(1.36rem, 2.35vw, 1.72rem) !important;
+    line-height: 1.32 !important;
+    white-space: nowrap !important;
+    letter-spacing: 0.01em !important;
+  }
+
+  body.index-page #uefn-new .compact-card .cta.demo-purchase,
+  body.index-page #notes .compact-card .cta.demo-purchase,
+  body.index-page #verse .compact-card .cta.demo-purchase {
+    font-size: clamp(1.28rem, 2vw, 1.5rem) !important;
+    line-height: 1.2 !important;
+    min-height: 54px !important;
+    min-width: 250px !important;
+    padding: 14px 26px !important;
+    white-space: nowrap !important;
+  }
+
+  body.index-page .hero-actions.hero-actions-paired {
+    gap: 20px !important;
+    margin-top: 28px !important;
+    margin-bottom: 16px !important;
+  }
+
+  body.index-page .hero-actions.hero-actions-paired .action-block {
+    gap: 14px !important;
+  }
+
+  body.index-page .hero-actions.hero-actions-paired .action-block .cta,
+  body.index-page .hero-actions.hero-actions-paired .action-block .ghost {
+    font-size: clamp(1.38rem, 2.25vw, 1.62rem) !important;
+    line-height: 1.2 !important;
+    min-height: 56px !important;
+    padding: 14px 26px !important;
+    white-space: nowrap !important;
+  }
+
+  body.index-page .hero-actions.hero-actions-paired .action-block .hero-stats {
+    gap: 8px !important;
+    margin-top: 4px !important;
+  }
+
+  body.index-page .hero-actions.hero-actions-paired .action-block .hero-stats .stat {
+    font-size: clamp(2.4rem, 3.6vw, 2.9rem) !important;
+    line-height: 1.04 !important;
+    white-space: nowrap !important;
+  }
+
+  body.index-page .hero-actions.hero-actions-paired .action-block .hero-stats .label {
+    font-size: clamp(1.3rem, 2.05vw, 1.56rem) !important;
+    line-height: 1.16 !important;
+    white-space: nowrap !important;
+    letter-spacing: 0.01em !important;
+  }
+
+  body.index-page #faq .section-title h2,
+  body.index-page #faq-en .section-title h2 {
+    font-size: clamp(2.3rem, 4.2vw, 3rem) !important;
+    line-height: 1.1 !important;
+  }
+
+  body.index-page #faq .section-title p,
+  body.index-page #faq-en .section-title p {
+    font-size: clamp(1.26rem, 2.15vw, 1.56rem) !important;
+    line-height: 1.5 !important;
+  }
+
+  body.index-page #faq .card summary,
+  body.index-page #faq-en .card summary {
+    font-size: clamp(1.2rem, 1.95vw, 1.44rem) !important;
+    line-height: 1.46 !important;
+  }
+
+  body.index-page #faq .card p,
+  body.index-page #faq-en .card p {
+    font-size: clamp(1.12rem, 1.8vw, 1.34rem) !important;
+    line-height: 1.78 !important;
+  }
+
+  body.index-page .footer-col-title {
+    font-size: clamp(1.14rem, 1.75vw, 1.32rem) !important;
+    white-space: nowrap !important;
+  }
+
+  body.index-page .footer-item a {
+    font-size: clamp(1.08rem, 1.42vw, 1.2rem) !important;
+    line-height: 1.22 !important;
+    letter-spacing: 0.008em !important;
+    white-space: nowrap !important;
+    word-break: keep-all !important;
+    overflow-wrap: normal !important;
+  }
+
+  body.index-page .footer-logo-text {
+    font-size: clamp(1rem, 1.38vw, 1.14rem) !important;
+    white-space: nowrap !important;
+    flex-wrap: nowrap !important;
+  }
+}
+
+/* iPad Air only: enlarge all menu UI across pages without affecting other devices. */
+@media (width: 820px) and (height: 1180px),
+       (width: 1180px) and (height: 820px) {
+  body :where(.nav-links) {
+    gap: 12px !important;
+  }
+
+  body :where(.nav-group) {
+    gap: 12px !important;
+  }
+
+  body :where(.nav-links a) {
+    font-size: clamp(1.2rem, 1.8vw, 1.34rem) !important;
+    line-height: 1.22 !important;
+    min-height: 54px !important;
+    padding: 12px 18px !important;
+    border-radius: 14px !important;
+    white-space: nowrap !important;
+  }
+
+  body :where(.nav-toggle) {
+    width: 56px !important;
+    height: 56px !important;
+  }
+
+  body :where(.nav-toggle span) {
+    width: 26px !important;
+  }
+
+  body.profile-page :where(.creator-cover-menu a) {
+    font-size: clamp(1.22rem, 1.8vw, 1.36rem) !important;
+    line-height: 1.22 !important;
+    min-height: 54px !important;
+    padding: 12px 16px !important;
+    white-space: nowrap !important;
+  }
+}
+
+/* iPad Pro only: match Air menu sizing across pages. */
+@media (width: 834px) and (height: 1194px),
+       (width: 1194px) and (height: 834px),
+       (width: 1024px) and (height: 1366px),
+       (width: 1366px) and (height: 1024px) {
+  body :where(.nav-links) {
+    gap: 12px !important;
+  }
+
+  body :where(.nav-group) {
+    gap: 12px !important;
+  }
+
+  body :where(.nav-links a) {
+    font-size: clamp(1.2rem, 1.8vw, 1.34rem) !important;
+    line-height: 1.22 !important;
+    min-height: 54px !important;
+    padding: 12px 18px !important;
+    border-radius: 14px !important;
+    white-space: nowrap !important;
+  }
+
+  body :where(.nav-toggle) {
+    width: 56px !important;
+    height: 56px !important;
+  }
+
+  body :where(.nav-toggle span) {
+    width: 26px !important;
+  }
+
+  body.profile-page :where(.creator-cover-menu a) {
+    font-size: clamp(1.22rem, 1.8vw, 1.36rem) !important;
+    line-height: 1.22 !important;
+    min-height: 54px !important;
+    padding: 12px 16px !important;
+    white-space: nowrap !important;
+  }
+}
+
+/* iPad Pro 12.9 only: enlarge header logo + TORANOBU_GAME text. */
+@media (width: 1024px) and (height: 1366px),
+       (width: 1366px) and (height: 1024px) {
+  /* Global menu scale-up for iPad Pro 12.9 across pages */
+  body :where(.nav-links) {
+    gap: 14px !important;
+  }
+
+  body :where(.nav-group) {
+    gap: 14px !important;
+  }
+
+  body :where(.nav-links a) {
+    font-size: clamp(1.46rem, 2.2vw, 1.82rem) !important;
+    line-height: 1.2 !important;
+    min-height: 62px !important;
+    padding: 14px 20px !important;
+    border-radius: 14px !important;
+    white-space: nowrap !important;
+  }
+
+  body :where(.nav-toggle) {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 72px !important;
+    height: 72px !important;
+    border-radius: 14px !important;
+    border: 1.5px solid rgba(255, 255, 255, 0.58) !important;
+    background: rgba(9, 14, 28, 0.9) !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
+
+  body :where(.nav-toggle span) {
+    width: 34px !important;
+    height: 3px !important;
+    background: #f2f7ff !important;
+    opacity: 1 !important;
+  }
+
+  /* Notice page: force hamburger visible and tappable */
+  body.news-blog-page .news-blog-header .nav-toggle {
+    display: inline-flex !important;
+    position: relative !important;
+    z-index: 120 !important;
+  }
+
+  body :where(.nav .logo-image, .site-header .logo-image, .sns-header .logo-image, .news-blog-header .logo-image, .latest-header .logo-image) {
+    width: 146px !important;
+    height: 146px !important;
+  }
+
+  body :where(.nav .logo-text, .site-header .logo-text, .sns-header .logo-text, .news-blog-header .logo-text, .latest-header .logo-text) {
+    font-size: clamp(2.25rem, 2.95vw, 2.7rem) !important;
+    line-height: 1.05 !important;
+    white-space: nowrap !important;
+  }
+
+  body:is(.index-page, .platform-page) .site-header .nav {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 12px !important;
+    position: relative !important;
+  }
+
+  body:is(.index-page, .platform-page) .site-header .logo {
+    order: 1 !important;
+    width: 100% !important;
+    justify-content: center !important;
+    margin: 0 auto !important;
+    text-align: center !important;
+  }
+
+  body:is(.index-page, .platform-page) .site-header .nav-toggle {
+    order: 2 !important;
+    margin: 0 auto !important;
+    justify-self: center !important;
+    width: 72px !important;
+    height: 72px !important;
+  }
+
+  body:is(.index-page, .platform-page) .site-header .nav-toggle span {
+    width: 34px !important;
+  }
+
+  body:is(.index-page, .platform-page) .site-header #navLinks.nav-links {
+    order: 3 !important;
+    position: static !important;
+    left: auto !important;
+    right: auto !important;
+    top: auto !important;
+    width: 100% !important;
+    display: none !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 10px !important;
+    padding: 10px !important;
+    margin-top: 8px !important;
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+    border-radius: 12px !important;
+    background: rgba(9, 14, 28, 0.96) !important;
+    box-shadow: 0 14px 24px rgba(0, 0, 0, 0.3) !important;
+    z-index: 20 !important;
+  }
+
+  body.index-page .site-header #navLinks.nav-links a {
+    min-height: 70px !important;
+    font-size: clamp(1.36rem, 2.35vw, 1.72rem) !important;
+    line-height: 1.12 !important;
+    padding: 12px 16px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+  }
+
+  body:is(.index-page, .platform-page) .site-header #navLinks.nav-links.is-open,
+  body:is(.index-page, .platform-page) .site-header #navLinks.nav-links.open,
+  body:is(.index-page, .platform-page) .site-header #navLinks.nav-links.show {
+    display: flex !important;
+  }
+
+  body:is(.index-page, .platform-page) .site-header #navLinks.nav-links a {
+    width: 100% !important;
+    text-align: center !important;
+    justify-content: center !important;
+    font-size: clamp(1.62rem, 2.75vw, 1.98rem) !important;
+    line-height: 1.16 !important;
+    min-height: 72px !important;
+    padding: 16px 20px !important;
+    white-space: nowrap !important;
+  }
+
+  body:is(.index-page, .platform-page) .site-header .platform-accordion {
+    order: 4 !important;
+    width: 100% !important;
+    margin: 10px auto 0 !important;
+    display: grid !important;
+    align-items: center !important;
+    justify-items: center !important;
+    justify-self: center !important;
+  }
+
+  body:is(.index-page, .platform-page) .site-header .platform-accordion > summary {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    margin: 0 auto !important;
+    text-align: center !important;
+    white-space: nowrap !important;
+    font-size: clamp(1.88rem, 3.05vw, 2.24rem) !important;
+    line-height: 1.14 !important;
+    min-height: 72px !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    padding-left: 52px !important;
+    padding-right: 52px !important;
+  }
+
+  body:is(.index-page, .platform-page) .site-header .platform-accordion .platform-list {
+    position: static !important;
+    right: auto !important;
+    top: auto !important;
+    margin-top: 10px !important;
+    width: min(100%, 920px) !important;
+    min-width: 0 !important;
+    padding: 16px 18px !important;
+    gap: 10px 16px !important;
+    z-index: 1 !important;
+  }
+
+  body:is(.index-page, .platform-page) .site-header .platform-accordion .platform-list a {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-size: clamp(1.56rem, 2.4vw, 1.9rem) !important;
+    line-height: 1.14 !important;
+    min-height: 62px !important;
+    padding: 12px 16px !important;
+    white-space: nowrap !important;
+  }
+
+  body:is(.index-page, .platform-page) .site-header .platform-accordion .platform-list a:last-child {
+    grid-column: 1 / -1 !important;
+    width: min(100%, 560px) !important;
+    max-width: 100% !important;
+  }
+
+  body.index-page .site-header .hero-stage,
+  body.index-page .site-header .hero,
+  body.index-page .site-header .hero-text,
+  body.index-page .site-header .hero-spotlight {
+    width: 100% !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    justify-items: center !important;
+    text-align: center !important;
+  }
+
+  body.index-page .site-header .hero {
+    margin-top: 20px !important;
+  }
+
+  body.index-page .site-header .hero-caption,
+  body.index-page .site-header .hero-main-title,
+  body.index-page .site-header .lead {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    text-align: center !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  body.index-page .site-header .hero-caption,
+  body.index-page .site-header .hero-main-title,
+  body.index-page .site-header .hero-main-title .hero-main-sub,
+  body.index-page .site-header .lead,
+  body.index-page .site-header .hero-icons,
+  body.index-page .site-header .hero-actions.hero-actions-paired {
+    justify-self: center !important;
+  }
+
+  body.index-page .site-header .hero-caption::before {
+    display: block !important;
+    width: 100% !important;
+    text-align: center !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  body.index-page .site-header .hero-icons,
+  body.index-page .site-header .hero-main-title .hero-main-sub,
+  body.index-page .site-header .action-block,
+  body.index-page .site-header .hero-stats,
+  body.index-page .site-header .action-block .hero-stats {
+    justify-content: center !important;
+    justify-items: center !important;
+    align-items: center !important;
+    text-align: center !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  body.index-page .site-header .hero-main-title .hero-main-sub::before {
+    display: block !important;
+    width: 100% !important;
+    text-align: center !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  body.index-page .site-header .hero-actions,
+  body.index-page .site-header .hero-actions.hero-actions-paired {
+    width: 100% !important;
+    justify-content: center !important;
+    justify-items: center !important;
+    align-items: center !important;
+    text-align: center !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  body.index-page .site-header.section-frame {
+    display: grid !important;
+    justify-items: center !important;
+    text-align: center !important;
+  }
+
+  body.index-page .site-header #tracks,
+  body.index-page .site-header #tracks .section-title,
+  body.index-page .site-header #tracks #shortsTitleBlock,
+  body.index-page .site-header #tracks .featured-grid.single,
+  body.index-page .site-header #tracks .featured-grid.single .featured-card,
+  body.index-page .site-header #tracks .shorts-focus-frame,
+  body.index-page .site-header #tracks #shortsInfo {
+    width: 100% !important;
+    max-width: min(100%, 1040px) !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    justify-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+  }
+
+  body.index-page .site-header #tracks {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  /* Final center lock (iPad Pro 12.9 only):
+     remove residual right-shift caused by inherited width/padding/self-alignment rules. */
+  body.index-page .site-header .hero-stage,
+  body.index-page .site-header .hero-text,
+  body.index-page .site-header .hero-spotlight,
+  body.index-page .site-header #tracks,
+  body.index-page .site-header #tracks .section-title,
+  body.index-page .site-header #tracks #shortsTitleBlock,
+  body.index-page .site-header #tracks .featured-grid.single,
+  body.index-page .site-header #tracks .featured-grid.single .featured-card,
+  body.index-page .site-header #tracks .shorts-focus-frame,
+  body.index-page .site-header #tracks .featured-media-wrap,
+  body.index-page .site-header #tracks #shortsInfo {
+    box-sizing: border-box !important;
+    width: 100% !important;
+    max-width: 1040px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    justify-self: center !important;
+    align-self: center !important;
+    left: auto !important;
+    right: auto !important;
+    transform: none !important;
+    text-align: center !important;
+  }
+
+  body.index-page .site-header #tracks {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  body.index-page .site-header #tracks .featured-grid.single {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: stretch !important;
+    gap: 0 !important;
+  }
+
+  body.index-page .site-header #tracks .featured-grid.single .featured-card {
+    flex: 0 1 100% !important;
+    max-width: 1040px !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  /* Inner-content centering lock */
+  body.index-page .site-header .hero-spotlight {
+    display: grid !important;
+    justify-items: center !important;
+    align-content: start !important;
+    text-align: center !important;
+  }
+
+  body.index-page .site-header .hero-spotlight > * {
+    width: 100% !important;
+    max-width: 940px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    justify-self: center !important;
+    text-align: center !important;
+  }
+
+  body.index-page .site-header .hero-actions.hero-actions-paired .action-block {
+    margin-left: auto !important;
+    margin-right: auto !important;
+    justify-self: center !important;
+  }
+
+  /* Larger type scale for centered hero + latest-shorts area */
+  body.index-page .site-header .hero-caption::before {
+    content: none !important;
+  }
+
+  body.index-page .site-header .hero-caption {
+    font-size: clamp(3.6rem, 5.5vw, 4.8rem) !important;
+    line-height: 1.08 !important;
+    white-space: nowrap !important;
+    text-align: center !important;
+  }
+
+  body.index-page .site-header .hero-main-title {
+    font-size: clamp(4rem, 6.4vw, 5.6rem) !important;
+    line-height: 1.06 !important;
+  }
+
+  body.index-page .site-header .hero-main-title .hero-main-sub {
+    display: inline-block !important;
+    font-size: clamp(1.82rem, 2.7vw, 2.28rem) !important;
+    line-height: 1.24 !important;
+    white-space: nowrap !important;
+    text-align: center !important;
+    letter-spacing: 0 !important;
+  }
+
+  body.index-page .site-header .hero-main-title .hero-main-sub::before {
+    content: none !important;
+  }
+
+  body.index-page .site-header .lead {
+    font-size: clamp(1.96rem, 2.95vw, 2.42rem) !important;
+    line-height: 1.72 !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+    word-break: break-word !important;
+    text-wrap: pretty !important;
+    max-width: min(100%, 980px) !important;
+  }
+
+  body.index-page .site-header .hero-icons .hero-chip {
+    font-size: clamp(1.34rem, 1.9vw, 1.62rem) !important;
+    padding: 14px 20px !important;
+  }
+
+  body.index-page .site-header .hero-icons .hero-chip svg {
+    width: 24px !important;
+    height: 24px !important;
+  }
+
+  body.index-page .site-header .hero-actions.hero-actions-paired .action-block .cta,
+  body.index-page .site-header .hero-actions.hero-actions-paired .action-block .ghost {
+    font-size: clamp(1.76rem, 2.6vw, 2.18rem) !important;
+    min-height: 84px !important;
+    padding: 18px 24px !important;
+  }
+
+  body.index-page .site-header .hero-actions.hero-actions-paired .action-block .hero-stats .stat {
+    font-size: clamp(3.2rem, 4.6vw, 3.9rem) !important;
+    line-height: 1.06 !important;
+  }
+
+  body.index-page .site-header .hero-actions.hero-actions-paired .action-block .hero-stats .label {
+    font-size: clamp(1.82rem, 2.55vw, 2.22rem) !important;
+    line-height: 1.14 !important;
+  }
+
+  body.index-page .site-header #tracks .shorts-kicker-text {
+    font-size: clamp(3.05rem, 4.9vw, 4.15rem) !important;
+    line-height: 1.08 !important;
+  }
+
+  body.index-page .site-header #tracks .shorts-kicker .new-badge,
+  body.index-page .site-header #tracks .shorts-kicker::after {
+    font-size: clamp(1.24rem, 1.9vw, 1.5rem) !important;
+    padding: 9px 16px !important;
+  }
+
+  body.index-page .site-header #tracks #shortsTitle {
+    font-size: clamp(2.8rem, 4.4vw, 3.6rem) !important;
+    line-height: 1.1 !important;
+  }
+
+  body.index-page .site-header #tracks #shortsDesc {
+    font-size: clamp(1.42rem, 2.1vw, 1.74rem) !important;
+    line-height: 1.62 !important;
+  }
+
+  body.index-page .site-header #tracks #shortsInfo h3 {
+    font-size: clamp(2.55rem, 4.05vw, 3.35rem) !important;
+    line-height: 1.14 !important;
+    margin-bottom: 56px !important;
+  }
+
+  body.index-page .site-header #tracks #shortsInfo {
+    max-width: 1020px !important;
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+  }
+
+  body.index-page .site-header #tracks .shorts-info .note {
+    font-size: clamp(2.2rem, 3.35vw, 2.9rem) !important;
+    line-height: 1.68 !important;
+    width: 100% !important;
+    max-width: 1020px !important;
+    min-height: 260px !important;
+    padding: 64px 40px 38px 40px !important;
+    border-radius: 24px !important;
+    margin: 18px auto 0 !important;
+  }
+
+  body.index-page .site-header #tracks .shorts-info .note::before {
+    top: 12px !important;
+    transform: translate(-50%, -50%) !important;
+    font-size: clamp(1.62rem, 2.35vw, 2rem) !important;
+    padding: 12px 20px !important;
+  }
+
+  body.index-page .site-header #tracks .shorts-island,
+  body.index-page .site-header #tracks .shorts-island-label,
+  body.index-page .site-header #tracks .shorts-island-code {
+    font-size: clamp(2.12rem, 3.2vw, 2.7rem) !important;
+    line-height: 1.14 !important;
+  }
+
+  /* "内容を確認" buttons on cards */
+  body.index-page #uefn-new .compact-card .cta.demo-purchase,
+  body.index-page #notes .compact-card .cta.demo-purchase,
+  body.index-page #verse .compact-card .cta.demo-purchase {
+    font-size: clamp(1.7rem, 2.55vw, 2.08rem) !important;
+    line-height: 1.16 !important;
+    min-height: 78px !important;
+    min-width: 320px !important;
+    padding: 18px 28px !important;
+    white-space: nowrap !important;
+  }
+
+  /* Purchase modal buttons ("購入する" / "キャンセル") */
+  body.index-page #purchaseModal .modal-actions .cta,
+  body.index-page #purchaseModal .modal-actions .ghost {
+    font-size: clamp(1.58rem, 2.35vw, 1.92rem) !important;
+    line-height: 1.16 !important;
+    min-height: 72px !important;
+    min-width: 230px !important;
+    padding: 16px 22px !important;
+    white-space: nowrap !important;
+  }
+
+  body.index-page #shorts-archive .archive-title {
+    font-size: clamp(2.6rem, 4.1vw, 3.4rem) !important;
+    line-height: 1.1 !important;
+    white-space: nowrap !important;
+    letter-spacing: 0.01em !important;
+    text-align: center !important;
+  }
+
+  body.index-page #shorts-archive .archive-title .archive-break {
+    display: none !important;
+  }
+
+  body.index-page #shorts-archive .short-card {
+    max-width: min(100%, 1040px) !important;
+    padding: 30px 24px !important;
+    gap: 22px !important;
+  }
+
+  body.index-page #shorts-archive .short-info h4 {
+    font-size: clamp(1.92rem, 2.9vw, 2.42rem) !important;
+    line-height: 1.14 !important;
+    white-space: nowrap !important;
+    text-align: center !important;
+    margin: 0 auto !important;
+  }
+
+  body.index-page #shorts-archive .short-info .shorts-island {
+    font-size: clamp(1.86rem, 2.8vw, 2.34rem) !important;
+    line-height: 1.14 !important;
+    white-space: nowrap !important;
+    gap: 8px !important;
+    justify-content: center !important;
+  }
+
+  body.index-page #shorts-archive .short-info .shorts-island-label,
+  body.index-page #shorts-archive .short-info .shorts-island-code {
+    font-size: clamp(1.86rem, 2.8vw, 2.34rem) !important;
+    line-height: 1.14 !important;
+    white-space: nowrap !important;
+    letter-spacing: 0 !important;
+  }
+
+  body.index-page #notes .section-title h2,
+  body.index-page #verse .section-title h2 {
+    font-size: clamp(3.1rem, 4.8vw, 4rem) !important;
+    line-height: 1.08 !important;
+    white-space: nowrap !important;
+    text-align: center !important;
+  }
+
+  body.index-page #notes .section-title p,
+  body.index-page #verse .section-title p {
+    font-size: clamp(1.68rem, 2.5vw, 2.06rem) !important;
+    line-height: 1.56 !important;
+    text-align: center !important;
+  }
+
+  body.index-page #faq,
+  body.index-page #faq-en,
+  body.index-page #faq .section-title,
+  body.index-page #faq-en .section-title,
+  body.index-page #faq .faq,
+  body.index-page #faq-en .faq {
+    width: 100% !important;
+    max-width: 1040px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    text-align: center !important;
+    justify-items: center !important;
+  }
+
+  body.index-page #faq .faq,
+  body.index-page #faq-en .faq {
+    grid-template-columns: 1fr !important;
+    gap: 22px !important;
+  }
+
+  body.index-page #faq .card,
+  body.index-page #faq-en .card {
+    width: 100% !important;
+    max-width: 1000px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    min-height: 210px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    align-items: center !important;
+    text-align: center !important;
+  }
+
+  body.index-page #faq .card summary,
+  body.index-page #faq-en .card summary {
+    display: grid !important;
+    place-items: center !important;
+    font-size: clamp(1.56rem, 2.3vw, 1.96rem) !important;
+    line-height: 1.24 !important;
+    min-height: 86px !important;
+    margin: 0 !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    padding-left: 40px !important;
+    padding-right: 40px !important;
+    width: 100% !important;
+    text-align: center !important;
+  }
+
+  body.index-page #faq .card p,
+  body.index-page #faq-en .card p {
+    font-size: clamp(1.42rem, 2.08vw, 1.78rem) !important;
+    line-height: 1.82 !important;
+    margin-top: 10px !important;
+    width: 100% !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    text-align: center !important;
+  }
+
+  body.index-page #faq .card summary::after,
+  body.index-page #faq-en .card summary::after {
+    width: 38px !important;
+    height: 38px !important;
+    font-size: 1.08rem !important;
+    top: 50% !important;
+    right: 10px !important;
+    transform: translateY(-50%) !important;
+  }
+
+  body.index-page #faq .card,
+  body.index-page #faq-en .card {
+    padding: 16px 18px !important;
+  }
+
+  body.index-page .footer-col-title {
+    font-size: clamp(1.42rem, 2.1vw, 1.78rem) !important;
+    line-height: 1.2 !important;
+  }
+
+  body.index-page .footer-item a {
+    font-size: clamp(1.28rem, 1.85vw, 1.56rem) !important;
+    line-height: 1.24 !important;
+    min-height: 54px !important;
+    padding: 12px 10px !important;
+  }
+
+  body.index-page .footer-logo-text {
+    font-size: clamp(1.22rem, 1.7vw, 1.46rem) !important;
+    line-height: 1.18 !important;
+  }
+
+  body.index-page .footer-424-right .footer-col-title {
+    font-size: clamp(1.58rem, 2.25vw, 1.96rem) !important;
+    line-height: 1.2 !important;
+    white-space: nowrap !important;
+  }
+
+  body.index-page .footer-424-right .footer-item a {
+    font-size: clamp(1.42rem, 2.05vw, 1.78rem) !important;
+    line-height: 1.2 !important;
+    min-height: 58px !important;
+    padding: 12px 8px !important;
+    white-space: nowrap !important;
+    letter-spacing: 0 !important;
+  }
+
+  /* Profile page: raise overall readability on iPad Pro 12.9 */
+  body.profile-page .creator-main {
+    font-size: 1.2rem !important;
+  }
+
+  body.profile-page .creator-hero-text h1 {
+    font-size: clamp(3rem, 4.4vw, 3.8rem) !important;
+    line-height: 1.12 !important;
+  }
+
+  body.profile-page .creator-kicker {
+    font-size: clamp(1.5rem, 2.2vw, 1.9rem) !important;
+    line-height: 1.2 !important;
+  }
+
+  body.profile-page .creator-bio,
+  body.profile-page .creator-meta p,
+  body.profile-page .creator-card p,
+  body.profile-page .creator-card li,
+  body.profile-page .creator-card span,
+  body.profile-page .creator-slot-text {
+    font-size: clamp(1.34rem, 1.95vw, 1.62rem) !important;
+    line-height: 1.7 !important;
+  }
+
+  body.profile-page .creator-meta .label,
+  body.profile-page .creator-card h3,
+  body.profile-page .creator-islands h2,
+  body.profile-page .creator-links h2 {
+    font-size: clamp(1.82rem, 2.7vw, 2.3rem) !important;
+    line-height: 1.2 !important;
+  }
+
+  body.profile-page .creator-tags span {
+    font-size: clamp(1.18rem, 1.72vw, 1.4rem) !important;
+    line-height: 1.22 !important;
+    padding: 10px 14px !important;
+  }
+
+  body.profile-page .creator-publish-col strong {
+    font-size: clamp(2.7rem, 3.95vw, 3.4rem) !important;
+    line-height: 1.04 !important;
+  }
+
+  body.profile-page .creator-publish-col span {
+    font-size: clamp(1.26rem, 1.84vw, 1.5rem) !important;
+    line-height: 1.24 !important;
+  }
+
+  body.profile-page .creator-island-grid .island-card h3 {
+    font-size: clamp(1.56rem, 2.25vw, 1.96rem) !important;
+    line-height: 1.2 !important;
+  }
+
+  body.profile-page .creator-island-grid .island-links a {
+    font-size: clamp(1.24rem, 1.84vw, 1.5rem) !important;
+    line-height: 1.24 !important;
+  }
+}
+
+/* iPad Mini / Air / Pro: larger, easier-to-tap pagination numbers */
+@media (width: 768px) and (height: 1024px),
+       (width: 1024px) and (height: 768px),
+       (width: 744px) and (height: 1133px),
+       (width: 1133px) and (height: 744px),
+       (width: 820px) and (height: 1180px),
+       (width: 1180px) and (height: 820px),
+       (width: 834px) and (height: 1194px),
+       (width: 1194px) and (height: 834px),
+       (width: 1024px) and (height: 1366px),
+       (width: 1366px) and (height: 1024px) {
+  body :where(.pager, .board-pagination) {
+    gap: 10px !important;
+    justify-content: center !important;
+    align-items: center !important;
+  }
+
+  body :where(.pager button, .page-btn) {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-width: 66px !important;
+    min-height: 58px !important;
+    padding: 12px 18px !important;
+    font-size: clamp(1.24rem, 1.9vw, 1.54rem) !important;
+    line-height: 1.14 !important;
+    border-radius: 14px !important;
+    white-space: nowrap !important;
+  }
+}
+
+/* Smartphone tweak: keep story body a bit larger/readable */
+@media (max-width: 767px) {
+  body.index-page #tracks .shorts-info .note {
+    font-size: clamp(1.08rem, 4.1vw, 1.24rem) !important;
+    line-height: 1.72 !important;
+  }
+
+  body.index-page #tracks .shorts-info .note::before {
+    font-size: clamp(0.9rem, 3.2vw, 1.04rem) !important;
+  }
+}
+
+/* iPad Pro (11 / 12.9): boost readability across page menus, titles, descriptions and buttons */
+@media (width: 834px) and (height: 1194px),
+       (width: 1194px) and (height: 834px),
+       (width: 1024px) and (height: 1366px),
+       (width: 1366px) and (height: 1024px) {
+  body.index-page .site-header .hero-main-title .amp-stack {
+    display: inline-block !important;
+    font-size: clamp(4.2rem, 6.1vw, 5.7rem) !important;
+    margin-top: clamp(24px, 3.2vw, 40px) !important;
+    margin-bottom: clamp(24px, 3.2vw, 40px) !important;
+    line-height: 1 !important;
+  }
+
+  body :where(.nav-links) {
+    gap: 14px !important;
+  }
+
+  body :where(.nav-group) {
+    gap: 14px !important;
+  }
+
+  body :where(.nav-links a, .creator-cover-menu a) {
+    font-size: clamp(1.34rem, 1.9vw, 1.66rem) !important;
+    line-height: 1.22 !important;
+    min-height: 58px !important;
+    padding: 12px 18px !important;
+    border-radius: 14px !important;
+    white-space: nowrap !important;
+  }
+
+  body :where(.nav-toggle, .creator-mobile-toggle, .profile-inline-menu-toggle) {
+    width: 64px !important;
+    height: 64px !important;
+  }
+
+  body main :where(h1, .hero h1, .hero-main h1, .news-blog-hero h1, .legal-hero h1, .platform-guide-hero h1, .section-title h2, .board-head h2, .topic h3) {
+    font-size: clamp(2.36rem, 3.3vw, 3.1rem) !important;
+    line-height: 1.16 !important;
+  }
+
+  body main :where(h2, .section-title h3, .legal-card h2, .platform-guide-card h2, .card h2) {
+    font-size: clamp(1.76rem, 2.48vw, 2.24rem) !important;
+    line-height: 1.2 !important;
+  }
+
+  body main :where(h3, .card h3) {
+    font-size: clamp(1.44rem, 2.02vw, 1.84rem) !important;
+    line-height: 1.24 !important;
+  }
+
+  body main :where(p, li, dt, dd, label, .hero .lead, .hero-main p.hero-lead, .news-blog-hero p, .legal-lead, .platform-hero-lead, .section-title p, .board-note, .board-meta, .card p, .card li, .faq .card p, .faq details p) {
+    font-size: clamp(1.2rem, 1.62vw, 1.42rem) !important;
+    line-height: 1.72 !important;
+  }
+
+  body :where(.cta, .ghost, button, .page-btn, .pager button, .board-pagination button, .purchase-button, .demo-purchase) {
+    font-size: clamp(1.26rem, 1.75vw, 1.52rem) !important;
+    line-height: 1.2 !important;
+    min-height: 60px !important;
+    padding: 12px 18px !important;
+    white-space: nowrap !important;
+  }
+
+  body :where(input, select, textarea) {
+    font-size: clamp(1.1rem, 1.48vw, 1.3rem) !important;
+    min-height: 52px !important;
+  }
+}
+
+/* iPad mini / Air: enlarge "&" and add generous vertical spacing */
+@media (width: 744px) and (height: 1133px),
+       (width: 1133px) and (height: 744px),
+       (width: 768px) and (height: 1024px),
+       (width: 1024px) and (height: 768px),
+       (width: 820px) and (height: 1180px),
+       (width: 1180px) and (height: 820px),
+       (width: 834px) and (height: 1112px),
+       (width: 1112px) and (height: 834px) {
+  body.index-page .site-header .hero-main-title .amp-stack {
+    display: inline-block !important;
+    font-size: clamp(3.5rem, 5.3vw, 4.7rem) !important;
+    margin-top: clamp(22px, 3vw, 36px) !important;
+    margin-bottom: clamp(22px, 3vw, 36px) !important;
+    line-height: 1 !important;
+  }
+}
+
+/* Surface Pro 7 only (912x1368 / 1368x912):
+   keep hamburger menu and platform selector stacked cleanly without overlap. */
+@media (width: 912px) and (height: 1368px),
+       (width: 1368px) and (height: 912px) {
+  html, body {
+    overflow-x: hidden !important;
+  }
+
+  body.index-page .site-header,
+  body.index-page .site-header .hero-stage,
+  body.index-page .site-header .hero,
+  body.index-page .site-header .hero-text,
+  body.index-page .site-header .hero-spotlight,
+  body.index-page .site-header #tracks,
+  body.index-page .site-header #tracks .section-title,
+  body.index-page .site-header #tracks #shortsTitleBlock,
+  body.index-page .site-header #tracks .featured-grid.single,
+  body.index-page .site-header #tracks .featured-grid.single .featured-card,
+  body.index-page .site-header #tracks .shorts-focus-frame,
+  body.index-page .site-header #tracks #shortsInfo {
+    position: relative !important;
+    left: auto !important;
+    right: auto !important;
+    transform: none !important;
+    box-sizing: border-box !important;
+    width: min(1180px, calc(100% - 24px)) !important;
+    max-width: 100% !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  body.index-page .site-header .nav {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 14px !important;
+    position: relative !important;
+    overflow: visible !important;
+  }
+
+  body.index-page .site-header .logo {
+    order: 1 !important;
+    width: 100% !important;
+    justify-content: center !important;
+    text-align: center !important;
+    margin: 0 auto !important;
+  }
+
+  body.index-page .site-header .logo-image {
+    width: 138px !important;
+    height: 138px !important;
+  }
+
+  body.index-page .site-header .logo-text {
+    font-size: clamp(2.1rem, 2.9vw, 2.5rem) !important;
+    line-height: 1.08 !important;
+    text-align: center !important;
+    white-space: nowrap !important;
+  }
+
+  body.index-page .site-header .nav-toggle {
+    order: 2 !important;
+    display: inline-flex !important;
+    margin: 0 auto !important;
+    width: 60px !important;
+    height: 60px !important;
+  }
+
+  body.index-page .site-header .nav-toggle span {
+    width: 28px !important;
+    height: 3px !important;
+  }
+
+  body.index-page .site-header #navLinks.nav-links {
+    order: 3 !important;
+    position: static !important;
+    width: 100% !important;
+    display: none !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 10px !important;
+    margin-top: 8px !important;
+    padding: 12px !important;
+    border-radius: 14px !important;
+    border: 1px solid rgba(255, 255, 255, 0.22) !important;
+    background: rgba(9, 14, 28, 0.96) !important;
+    box-shadow: 0 14px 26px rgba(0, 0, 0, 0.34) !important;
+    z-index: 10 !important;
+  }
+
+  body.index-page .site-header #navLinks.nav-links.is-open,
+  body.index-page .site-header #navLinks.nav-links.open,
+  body.index-page .site-header #navLinks.nav-links.show {
+    display: flex !important;
+  }
+
+  body.index-page .site-header #navLinks.nav-links a {
+    width: 100% !important;
+    min-height: 64px !important;
+    text-align: center !important;
+    justify-content: center !important;
+    font-size: clamp(1.28rem, 2vw, 1.62rem) !important;
+    line-height: 1.14 !important;
+    padding: 10px 14px !important;
+    white-space: nowrap !important;
+  }
+
+  body.index-page .site-header .platform-accordion {
+    order: 4 !important;
+    width: 100% !important;
+    margin: 6px auto 0 !important;
+    display: grid !important;
+    justify-items: center !important;
+  }
+
+  body.index-page .site-header .platform-accordion > summary {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    margin: 0 auto !important;
+    text-align: center !important;
+    white-space: nowrap !important;
+    font-size: clamp(1.34rem, 2.1vw, 1.64rem) !important;
+    line-height: 1.16 !important;
+    min-height: 60px !important;
+    padding: 0 30px !important;
+  }
+
+  body.index-page .site-header .platform-accordion .platform-list {
+    position: static !important;
+    right: auto !important;
+    top: auto !important;
+    margin-top: 8px !important;
+    width: min(100%, 980px) !important;
+    min-width: 0 !important;
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px 12px !important;
+    padding: 12px !important;
+    border-radius: 18px !important;
+    z-index: 4 !important;
+  }
+
+  body.index-page .site-header .platform-accordion .platform-list a {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-size: clamp(1.22rem, 1.85vw, 1.46rem) !important;
+    line-height: 1.14 !important;
+    min-height: 58px !important;
+    padding: 10px 14px !important;
+    border-radius: 999px !important;
+    white-space: nowrap !important;
+  }
+
+  body.index-page .site-header .platform-accordion .platform-list a:last-child {
+    grid-column: 1 / -1 !important;
+    width: min(100%, 560px) !important;
+    justify-self: center !important;
+  }
+
+  body.index-page .site-header.section-frame {
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  body.index-page .site-header .hero-stage,
+  body.index-page .site-header .hero,
+  body.index-page .site-header .hero-text,
+  body.index-page .site-header .hero-spotlight {
+    justify-items: center !important;
+    text-align: center !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  body.index-page .site-header .hero-spotlight > * {
+    margin-left: auto !important;
+    margin-right: auto !important;
+    text-align: center !important;
+  }
+
+  body.index-page .site-header .hero-icons,
+  body.index-page .site-header .hero-actions.hero-actions-paired {
+    justify-content: center !important;
+    justify-items: center !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  body.index-page .site-header .lead {
+    width: min(100%, 980px) !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    text-align: center !important;
+    font-size: clamp(1.86rem, 2.6vw, 2.24rem) !important;
+    line-height: 1.56 !important;
+  }
+
+  body.index-page .site-header .hero-caption {
+    font-size: clamp(2.6rem, 3.5vw, 3.2rem) !important;
+    line-height: 1.14 !important;
+    margin-top: clamp(10px, 1.4vw, 18px) !important;
+    margin-bottom: clamp(14px, 1.9vw, 24px) !important;
+  }
+
+  body.index-page .site-header .hero-main-title {
+    font-size: clamp(4rem, 5.7vw, 5.3rem) !important;
+    line-height: 1.2 !important;
+    letter-spacing: 0.01em !important;
+    margin-top: clamp(30px, 4.2vw, 56px) !important;
+    margin-bottom: clamp(30px, 4.2vw, 56px) !important;
+  }
+
+  body.index-page .site-header .hero-main-title .hero-main-sub {
+    display: inline-block !important;
+    margin-top: 24px !important;
+    font-size: clamp(2.04rem, 2.85vw, 2.46rem) !important;
+    line-height: 1.36 !important;
+    white-space: nowrap !important;
+  }
+
+  body.index-page .site-header .hero-main-title .amp-stack {
+    display: inline-block !important;
+    font-size: clamp(4.4rem, 6.4vw, 5.8rem) !important;
+    margin-top: clamp(22px, 3vw, 36px) !important;
+    margin-bottom: clamp(22px, 3vw, 36px) !important;
+    line-height: 1 !important;
+  }
+
+  body.index-page .site-header .hero-icons .hero-chip {
+    font-size: clamp(1.36rem, 1.9vw, 1.62rem) !important;
+    min-height: 62px !important;
+    padding: 12px 18px !important;
+    white-space: nowrap !important;
+  }
+
+  body.index-page .site-header .hero-icons .hero-chip svg {
+    width: 26px !important;
+    height: 26px !important;
+  }
+
+  body.index-page .site-header .hero-actions.hero-actions-paired {
+    gap: 24px !important;
+  }
+
+  body.index-page .site-header .hero-actions.hero-actions-paired .action-block .cta,
+  body.index-page .site-header .hero-actions.hero-actions-paired .action-block .ghost {
+    font-size: clamp(1.92rem, 2.7vw, 2.34rem) !important;
+    min-height: 90px !important;
+    padding: 16px 26px !important;
+    line-height: 1.16 !important;
+    white-space: nowrap !important;
+  }
+
+  body.index-page .site-header .hero-actions.hero-actions-paired .action-block .hero-stats .stat {
+    font-size: clamp(3.2rem, 4.3vw, 3.9rem) !important;
+    line-height: 1.02 !important;
+  }
+
+  body.index-page .site-header .hero-actions.hero-actions-paired .action-block .hero-stats .label {
+    font-size: clamp(1.6rem, 2.2vw, 1.94rem) !important;
+    line-height: 1.14 !important;
+    white-space: nowrap !important;
+  }
+
+  body.index-page .site-header #tracks,
+  body.index-page .site-header #tracks .section-title,
+  body.index-page .site-header #tracks #shortsTitleBlock,
+  body.index-page .site-header #tracks .featured-grid.single,
+  body.index-page .site-header #tracks .featured-grid.single .featured-card,
+  body.index-page .site-header #tracks .shorts-focus-frame,
+  body.index-page .site-header #tracks #shortsInfo {
+    text-align: center !important;
+    justify-items: center !important;
+  }
+
+  body.index-page .site-header #tracks .shorts-kicker-text {
+    font-size: clamp(2.7rem, 3.8vw, 3.3rem) !important;
+    line-height: 1.1 !important;
+  }
+
+  body.index-page .site-header #tracks .shorts-kicker {
+    display: grid !important;
+    justify-items: center !important;
+    gap: 10px !important;
+  }
+
+  body.index-page .site-header #tracks .shorts-kicker .new-badge {
+    order: -1 !important;
+    font-size: clamp(1.72rem, 2.4vw, 2.08rem) !important;
+    min-height: 64px !important;
+    padding: 12px 22px !important;
+    margin-bottom: 2px !important;
+  }
+
+  body.index-page .site-header #tracks #shortsTitle {
+    font-size: clamp(3.6rem, 5vw, 4.5rem) !important;
+    line-height: 1.14 !important;
+  }
+
+  body.index-page .site-header #tracks #shortsDesc {
+    font-size: clamp(1.48rem, 2.05vw, 1.76rem) !important;
+    line-height: 1.5 !important;
+  }
+
+  body.index-page .site-header #tracks #shortsInfo h3 {
+    font-size: clamp(2.8rem, 4vw, 3.5rem) !important;
+    line-height: 1.14 !important;
+  }
+
+  body.index-page .site-header #tracks .shorts-info .note {
+    font-size: clamp(1.9rem, 2.7vw, 2.3rem) !important;
+    line-height: 1.62 !important;
+    max-width: min(100%, 1020px) !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    margin-top: 28px !important;
+    padding-top: 44px !important;
+  }
+
+  body.index-page .site-header #tracks .shorts-info .note::before {
+    font-size: clamp(1.46rem, 2.05vw, 1.78rem) !important;
+    line-height: 1.16 !important;
+    padding: 10px 18px !important;
+    border-radius: 999px !important;
+    white-space: nowrap !important;
+  }
+
+  body.index-page .site-header #tracks .shorts-island,
+  body.index-page .site-header #tracks .shorts-island-label,
+  body.index-page .site-header #tracks .shorts-island-code {
+    font-size: clamp(2.12rem, 3vw, 2.56rem) !important;
+    line-height: 1.12 !important;
+  }
+
+  /* Surface Pro 7: final center lock for hero text/actions block */
+  body.index-page .site-header .hero-spotlight {
+    display: grid !important;
+    justify-items: center !important;
+    align-content: start !important;
+  }
+
+  body.index-page .site-header .hero-caption,
+  body.index-page .site-header .hero-main-title,
+  body.index-page .site-header .hero-main-title .hero-main-sub,
+  body.index-page .site-header .lead,
+  body.index-page .site-header .hero-actions.hero-actions-paired,
+  body.index-page .site-header .hero-actions.hero-actions-paired .action-block,
+  body.index-page .site-header .hero-actions.hero-actions-paired .action-block .hero-stats {
+    position: relative !important;
+    left: auto !important;
+    right: auto !important;
+    transform: none !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    justify-self: center !important;
+    text-align: center !important;
+  }
+
+  body.index-page .site-header .hero-actions.hero-actions-paired {
+    width: min(100%, 980px) !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: flex-start !important;
+    flex-wrap: wrap !important;
+  }
+
+  body.index-page .site-header .hero-actions.hero-actions-paired .action-block {
+    width: min(100%, 460px) !important;
+  }
+
+  /* Surface Pro 7: simple center alignment (final override) */
+  body.index-page .site-header .nav,
+  body.index-page .site-header .hero,
+  body.index-page .site-header .hero-text,
+  body.index-page .site-header .hero-spotlight,
+  body.index-page .site-header #tracks,
+  body.index-page .site-header #tracks .section-title,
+  body.index-page .site-header #tracks #shortsTitleBlock,
+  body.index-page .site-header #tracks .featured-grid.single,
+  body.index-page .site-header #tracks .featured-grid.single .featured-card {
+    width: 100% !important;
+    max-width: 1100px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    text-align: center !important;
+    justify-content: center !important;
+    justify-items: center !important;
+    align-items: center !important;
+  }
+
+  body.index-page .site-header .hero-caption,
+  body.index-page .site-header .hero-main-title,
+  body.index-page .site-header .hero-main-title .hero-main-sub,
+  body.index-page .site-header .lead,
+  body.index-page .site-header .hero-icons,
+  body.index-page .site-header .hero-actions.hero-actions-paired,
+  body.index-page .site-header .hero-actions.hero-actions-paired .action-block,
+  body.index-page .site-header .hero-actions.hero-actions-paired .action-block .hero-stats {
+    width: 100% !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    text-align: center !important;
+    justify-content: center !important;
+    justify-items: center !important;
+    align-items: center !important;
+    left: auto !important;
+    right: auto !important;
+    transform: none !important;
+  }
+
+  body.index-page .site-header .lead {
+    max-width: min(100%, 940px) !important;
+    padding-left: 14px !important;
+    padding-right: 14px !important;
+    white-space: normal !important;
+    text-wrap: pretty !important;
+    overflow-wrap: anywhere !important;
+    word-break: normal !important;
+    box-sizing: border-box !important;
+  }
+
+  body.index-page #shorts-archive .archive-title {
+    font-size: clamp(3rem, 4.4vw, 3.9rem) !important;
+    line-height: 1.08 !important;
+    letter-spacing: 0.01em !important;
+    white-space: nowrap !important;
+    text-align: center !important;
+  }
+
+  body.index-page #shorts-archive .archive-title .archive-break {
+    display: none !important;
+  }
+
+  body.index-page #shortsArchive.shorts-archive {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 26px !important;
+    width: 100% !important;
+    max-width: 1120px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  body.index-page #shorts-archive .short-card {
+    width: 100% !important;
+    max-width: 1120px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    padding: 24px 24px !important;
+    grid-template-columns: 1fr !important;
+    grid-template-rows: auto !important;
+    align-items: start !important;
+    gap: 18px !important;
+    text-align: center !important;
+  }
+
+  body.index-page #shorts-archive .short-thumb {
+    margin: 0 !important;
+    width: 100% !important;
+  }
+
+  body.index-page #shorts-archive .short-info {
+    width: 100% !important;
+    text-align: center !important;
+  }
+
+  body.index-page #shorts-archive .short-info h4 {
+    font-size: clamp(2.1rem, 3vw, 2.6rem) !important;
+    line-height: 1.16 !important;
+    margin-top: 14px !important;
+    margin-bottom: 20px !important;
+    text-align: center !important;
+  }
+
+  body.index-page #shorts-archive .short-info .shorts-island,
+  body.index-page #shorts-archive .short-info .shorts-island-label,
+  body.index-page #shorts-archive .short-info .shorts-island-code {
+    font-size: clamp(2.06rem, 2.95vw, 2.52rem) !important;
+    line-height: 1.12 !important;
+    text-align: center !important;
+    white-space: nowrap !important;
+  }
+
+  body.index-page #notes .section-title h2,
+  body.index-page #verse .section-title h2 {
+    font-size: clamp(2.9rem, 4.2vw, 3.8rem) !important;
+    line-height: 1.08 !important;
+    white-space: nowrap !important;
+    text-align: center !important;
+  }
+
+  body.index-page #notes .section-title p,
+  body.index-page #verse .section-title p {
+    font-size: clamp(1.7rem, 2.4vw, 2.12rem) !important;
+    line-height: 1.36 !important;
+    white-space: nowrap !important;
+    text-align: center !important;
+  }
+
+  body.index-page #uefnCompactList.compact-grid,
+  body.index-page #verseCompactList.compact-grid,
+  body.index-page #notes .compact-grid,
+  body.index-page #verse .compact-grid {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 28px !important;
+    width: 100% !important;
+    max-width: 1120px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  body.index-page #notes .compact-card,
+  body.index-page #verse .compact-card {
+    width: 100% !important;
+    max-width: 1120px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    padding: 30px 26px !important;
+  }
+
+  body.index-page #notes .compact-card h3,
+  body.index-page #verse .compact-card h3 {
+    font-size: clamp(2rem, 2.9vw, 2.46rem) !important;
+    line-height: 1.14 !important;
+    white-space: nowrap !important;
+  }
+
+  body.index-page #notes .compact-card p,
+  body.index-page #verse .compact-card p {
+    font-size: clamp(1.56rem, 2.2vw, 1.94rem) !important;
+    line-height: 1.52 !important;
+    white-space: nowrap !important;
+  }
+
+  body.index-page #notes .compact-price,
+  body.index-page #verse .compact-price {
+    font-size: clamp(1.68rem, 2.35vw, 2.06rem) !important;
+    line-height: 1.2 !important;
+    white-space: nowrap !important;
+  }
+
+  body.index-page #notes .compact-card .cta.demo-purchase,
+  body.index-page #verse .compact-card .cta.demo-purchase {
+    font-size: clamp(1.74rem, 2.45vw, 2.14rem) !important;
+    min-height: 82px !important;
+    padding: 14px 30px !important;
+    line-height: 1.12 !important;
+    white-space: nowrap !important;
+  }
+
+  body.index-page #shortsArchivePager.pager {
+    gap: 14px !important;
+    margin-top: 28px !important;
+  }
+
+  body.index-page #shortsArchivePager.pager button {
+    font-size: clamp(1.46rem, 2.1vw, 1.82rem) !important;
+    min-height: 66px !important;
+    min-width: 66px !important;
+    padding: 12px 20px !important;
+    border-radius: 999px !important;
+    line-height: 1.1 !important;
+  }
+
+  body.index-page #uefnCompactPager.pager,
+  body.index-page #verseCompactPager.pager {
+    gap: 14px !important;
+    margin-top: 28px !important;
+  }
+
+  body.index-page #uefnCompactPager.pager button,
+  body.index-page #verseCompactPager.pager button {
+    font-size: clamp(1.46rem, 2.1vw, 1.82rem) !important;
+    min-height: 66px !important;
+    min-width: 66px !important;
+    padding: 12px 20px !important;
+    border-radius: 999px !important;
+    line-height: 1.1 !important;
+  }
+
+  body.index-page #purchaseModal .purchase-modal-card {
+    width: min(100%, 900px) !important;
+    padding: 34px 28px !important;
+  }
+
+  body.index-page #purchaseModal .modal-kicker {
+    font-size: clamp(1.58rem, 2.2vw, 1.9rem) !important;
+    line-height: 1.2 !important;
+    letter-spacing: 0.14em !important;
+  }
+
+  body.index-page #purchaseModalTitle {
+    font-size: clamp(2.28rem, 3.2vw, 2.9rem) !important;
+    line-height: 1.3 !important;
+  }
+
+  body.index-page #purchaseModal .modal-copy {
+    font-size: clamp(1.62rem, 2.3vw, 2rem) !important;
+    line-height: 1.58 !important;
+  }
+
+  body.index-page #purchaseModal .modal-price {
+    font-size: clamp(1.8rem, 2.6vw, 2.22rem) !important;
+    line-height: 1.24 !important;
+  }
+
+  body.index-page #purchaseModal .modal-actions {
+    gap: 16px !important;
+  }
+
+  body.index-page #purchaseModal .modal-actions .cta,
+  body.index-page #purchaseModal .modal-actions .ghost {
+    font-size: clamp(1.74rem, 2.45vw, 2.14rem) !important;
+    min-height: 84px !important;
+    padding: 14px 26px !important;
+    line-height: 1.14 !important;
+    white-space: nowrap !important;
+  }
+
+  body.index-page #faq,
+  body.index-page #faq-en,
+  body.index-page #faq .section-title,
+  body.index-page #faq-en .section-title,
+  body.index-page #faq .faq,
+  body.index-page #faq-en .faq {
+    text-align: center !important;
+    justify-items: center !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  body.index-page #faq .faq,
+  body.index-page #faq-en .faq {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 20px !important;
+    width: 100% !important;
+    max-width: 1120px !important;
+  }
+
+  body.index-page #faq .card,
+  body.index-page #faq-en .card {
+    width: 100% !important;
+    max-width: 1120px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    padding: 24px 22px !important;
+  }
+
+  body.index-page #faq .card summary,
+  body.index-page #faq-en .card summary {
+    font-size: clamp(1.8rem, 2.5vw, 2.2rem) !important;
+    line-height: 1.36 !important;
+    text-align: center !important;
+  }
+
+  body.index-page #faq .card p,
+  body.index-page #faq-en .card p {
+    font-size: clamp(1.5rem, 2.1vw, 1.84rem) !important;
+    line-height: 1.58 !important;
+    text-align: center !important;
+  }
+
+  body.index-page .footer-col-title {
+    font-size: clamp(1.9rem, 2.7vw, 2.3rem) !important;
+    white-space: nowrap !important;
+    text-align: center !important;
+  }
+
+  body.index-page .footer-left-split,
+  body.index-page .footer-right-split {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 10px !important;
+    width: 100% !important;
+    justify-items: center !important;
+  }
+
+  body.index-page .footer-left-list,
+  body.index-page .footer-right-list {
+    width: 100% !important;
+    max-width: 760px !important;
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 10px !important;
+    justify-items: center !important;
+  }
+
+  body.index-page .footer-item {
+    width: 100% !important;
+  }
+
+  body.index-page .footer-item a {
+    font-size: clamp(1.4rem, 1.9vw, 1.72rem) !important;
+    line-height: 1.2 !important;
+    white-space: nowrap !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+    text-align: center !important;
+  }
+
+  body.index-page .footer-logo-text {
+    font-size: clamp(1.04rem, 1.45vw, 1.26rem) !important;
+    letter-spacing: 0.03em !important;
+    white-space: nowrap !important;
+    max-width: 100% !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+    transform: none !important;
+    display: inline-flex !important;
+    flex-wrap: nowrap !important;
+    gap: 2px !important;
+    justify-content: center !important;
+  }
+  }
+
+/* Surface Pro 7 only: profile/news readability uplift */
+@media (width: 912px) and (height: 1368px),
+       (width: 1368px) and (height: 912px) {
+  body.profile-page main :where(h1, h2, h3) {
+    font-size: clamp(2rem, 3vw, 2.8rem) !important;
+    line-height: 1.18 !important;
+  }
+
+  body.profile-page main :where(p, li, a, button, label, dt, dd, span) {
+    font-size: clamp(1.36rem, 2vw, 1.72rem) !important;
+    line-height: 1.58 !important;
+  }
+
+  body.news-blog-page main :where(h1, h2, h3) {
+    font-size: clamp(2.2rem, 3.2vw, 3rem) !important;
+    line-height: 1.16 !important;
+  }
+
+  body.news-blog-page main :where(p, li, a, button, label, dt, dd, span) {
+    font-size: clamp(1.4rem, 2.05vw, 1.8rem) !important;
+    line-height: 1.62 !important;
+  }
+
+  body.news-blog-page .news-blog-header .nav-toggle {
+    display: inline-flex !important;
+    width: 66px !important;
+    height: 66px !important;
+  }
+}
+
+/* index "&" balance lock
+   - non-PC portrait: unified vertical spacing
+   - PC width / PC-like horizontal layout: centered between left/right text */
+@media (max-width: 1199px) and (orientation: portrait) {
+  body.index-page .site-header .hero-main-title .amp-stack {
+    display: inline-block !important;
+    margin-top: clamp(14px, 2.6vw, 24px) !important;
+    margin-bottom: clamp(14px, 2.6vw, 24px) !important;
+    line-height: 1 !important;
+    vertical-align: middle !important;
+  }
+}
+
+@media (max-width: 1199px) and (orientation: landscape) {
+  body.index-page .site-header .hero-main-title .amp-stack {
+    display: inline-block !important;
+    margin-top: clamp(10px, 1.8vw, 18px) !important;
+    margin-bottom: clamp(10px, 1.8vw, 18px) !important;
+    line-height: 1 !important;
+    vertical-align: middle !important;
+  }
+}
+
+@media (min-width: 1200px) {
+  body.index-page .site-header .hero-main-title .amp-stack {
+    display: inline-block !important;
+    margin: 0 0.24em !important;
+    line-height: 1 !important;
+    vertical-align: middle !important;
+  }
+}
+
+/* Surface Pro 7: final clean nav alignment lock */
+@media (width: 912px) and (height: 1368px),
+       (width: 1368px) and (height: 912px) {
+  body.index-page .site-header .nav {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    justify-items: center !important;
+    align-items: center !important;
+    gap: 10px !important;
+    width: min(100%, 1080px) !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  body.index-page .site-header .logo {
+    order: 1 !important;
+    width: 100% !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    margin: 0 auto !important;
+    text-align: center !important;
+  }
+
+  body.index-page .site-header .nav-toggle {
+    order: 2 !important;
+    position: static !important;
+    margin: 0 auto !important;
+    justify-self: center !important;
+    align-self: center !important;
+  }
+
+  body.index-page .site-header #navLinks.nav-links {
+    order: 3 !important;
+    position: static !important;
+    left: auto !important;
+    right: auto !important;
+    top: auto !important;
+    width: min(100%, 980px) !important;
+    margin: 0 auto !important;
+  }
+
+  body.index-page .site-header .platform-accordion {
+    order: 4 !important;
+    position: static !important;
+    width: min(100%, 980px) !important;
+    margin: 0 auto !important;
+    display: grid !important;
+    justify-items: center !important;
+    align-items: center !important;
+  }
+
+  body.index-page .site-header .platform-accordion > summary {
+    width: fit-content !important;
+    max-width: 100% !important;
+    margin: 0 auto !important;
+  }
+
+  body.index-page .site-header .platform-accordion .platform-list {
+    position: static !important;
+    width: 100% !important;
+    margin: 8px auto 0 !important;
+  }
+}
+
+/* iPad 3 models + Surface Pro 7:
+   ensure index page can always scroll down to footer at 100% zoom */
+@media (width: 768px) and (height: 1024px),
+       (width: 1024px) and (height: 768px),
+       (width: 820px) and (height: 1180px),
+       (width: 1180px) and (height: 820px),
+       (width: 834px) and (height: 1194px),
+       (width: 1194px) and (height: 834px),
+       (width: 1024px) and (height: 1366px),
+       (width: 1366px) and (height: 1024px),
+       (width: 912px) and (height: 1368px),
+       (width: 1368px) and (height: 912px) {
+  html,
+  body {
+    height: auto !important;
+    min-height: 100% !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    -webkit-overflow-scrolling: touch !important;
+  }
+
+  .site-header,
+  main,
+  .section,
+  .section-frame,
+  .site-footer,
+  .latest-wrap,
+  .news-blog-main,
+  .creator-main,
+  .legal-main {
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+}
+
+/* Footer reach fallback:
+   reserve physical bottom space on known problematic tablet/fold sizes at 100% zoom. */
+@media (width: 768px) and (height: 1024px),
+       (width: 1024px) and (height: 768px),
+       (width: 820px) and (height: 1180px),
+       (width: 1180px) and (height: 820px),
+       (width: 834px) and (height: 1194px),
+       (width: 1194px) and (height: 834px),
+       (width: 1024px) and (height: 1366px),
+       (width: 1366px) and (height: 1024px),
+       (width: 912px) and (height: 1368px),
+       (width: 1368px) and (height: 912px),
+       (width: 853px) and (height: 1280px),
+       (width: 1280px) and (height: 853px) {
+  html,
+  body {
+    overflow-y: auto !important;
+  }
+
+  body {
+    padding-bottom: clamp(140px, 16vh, 240px) !important;
+  }
+
+  .site-footer {
+    margin-bottom: clamp(100px, 12vh, 180px) !important;
+  }
+}
+
+/* Surface Pro 7: keep all "back" buttons visually centered */
+@media (width: 912px) and (height: 1368px),
+       (width: 1368px) and (height: 912px) {
+  .article-footer-back,
+  .platform-page .article-footer-back,
+  .platform-page .article-footer-back.platform-back {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    text-align: center !important;
+    width: 100% !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  .back-link,
+  .back-link.secondary,
+  .platform-page .back-link,
+  .platform-page .back-link.secondary {
+    display: inline-flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    width: fit-content !important;
+    max-width: 100% !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+}
+
+/* Surface Pro 7: index header top-stack lock
+   logo/text must stay at the very top, then hamburger, then menus. */
+@media (width: 912px) and (height: 1368px),
+       (width: 1368px) and (height: 912px) {
+  body.index-page .site-header {
+    padding-top: 8px !important;
+  }
+
+  body.index-page .site-header .nav {
+    position: relative !important;
+    top: 0 !important;
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    align-content: start !important;
+    justify-items: center !important;
+    align-items: start !important;
+    row-gap: 10px !important;
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+    z-index: 120 !important;
+  }
+
+  body.index-page .site-header .logo {
+    order: 1 !important;
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+    align-self: start !important;
+    justify-self: center !important;
+  }
+
+  body.index-page .site-header .nav-toggle {
+    order: 2 !important;
+    align-self: start !important;
+    justify-self: center !important;
+    margin: 0 !important;
+    z-index: 130 !important;
+  }
+
+  body.index-page .site-header #navLinks.nav-links {
+    order: 3 !important;
+    align-self: start !important;
+    justify-self: center !important;
+    margin-top: 0 !important;
+    z-index: 125 !important;
+  }
+
+  body.index-page .site-header .platform-accordion {
+    order: 4 !important;
+    align-self: start !important;
+    justify-self: center !important;
+    margin-top: 0 !important;
+    z-index: 124 !important;
+  }
+
+  body.index-page .site-header .platform-accordion .platform-list {
+    margin-top: 10px !important;
+  }
+}
+
+/* Surface Pro 7: align index nav exactly like other tablet layouts */
+@media (width: 912px) and (height: 1368px),
+       (width: 1368px) and (height: 912px) {
+  body.index-page .site-header .nav {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 12px !important;
+    position: relative !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+  }
+
+  body.index-page .site-header .logo {
+    order: 1 !important;
+    width: 100% !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    text-align: center !important;
+    margin: 0 auto !important;
+    align-self: center !important;
+    justify-self: center !important;
+  }
+
+  body.index-page .site-header .nav-toggle {
+    order: 2 !important;
+    position: static !important;
+    margin: 0 auto !important;
+    align-self: center !important;
+    justify-self: center !important;
+    z-index: 120 !important;
+  }
+
+  body.index-page .site-header #navLinks.nav-links {
+    order: 3 !important;
+    position: static !important;
+    left: auto !important;
+    right: auto !important;
+    top: auto !important;
+    width: 100% !important;
+    margin: 8px auto 0 !important;
+    align-self: center !important;
+    justify-self: center !important;
+  }
+
+  body.index-page .site-header .platform-accordion {
+    order: 4 !important;
+    position: static !important;
+    width: 100% !important;
+    margin: 10px auto 0 !important;
+    display: grid !important;
+    justify-items: center !important;
+    align-items: center !important;
+    align-self: center !important;
+    justify-self: center !important;
+  }
+
+  body.index-page .site-header .platform-accordion > summary {
+    margin: 0 auto !important;
+    text-align: center !important;
+  }
+
+  body.index-page .site-header .platform-accordion .platform-list {
+    position: static !important;
+    right: auto !important;
+    top: auto !important;
+    width: min(100%, 920px) !important;
+    margin: 10px auto 0 !important;
+  }
+}
+
+/* Surface Pro 7: platform pages
+   keep "対応機種" above back button and widen opened menu frame */
+@media (width: 912px) and (height: 1368px),
+       (width: 1368px) and (height: 912px) {
+  body.platform-page .site-header .nav {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    justify-items: center !important;
+    align-items: start !important;
+    row-gap: 10px !important;
+    width: 100% !important;
+  }
+
+  body.platform-page .site-header .logo {
+    order: 1 !important;
+    width: 100% !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    text-align: center !important;
+    margin: 0 auto !important;
+  }
+
+  body.platform-page .site-header .nav-toggle {
+    order: 2 !important;
+    position: static !important;
+    margin: 0 auto !important;
+  }
+
+  body.platform-page .site-header #navLinks.nav-links {
+    order: 3 !important;
+    position: static !important;
+    width: min(100%, 1100px) !important;
+    margin: 8px auto 0 !important;
+  }
+
+  body.platform-page .site-header #navLinks.nav-links a {
+    min-height: 68px !important;
+    font-size: clamp(1.44rem, 2.1vw, 1.82rem) !important;
+    line-height: 1.14 !important;
+    padding: 12px 18px !important;
+  }
+
+  body.platform-page .site-header .platform-accordion {
+    order: 4 !important;
+    position: static !important;
+    width: min(100%, 1100px) !important;
+    margin: 10px auto 14px !important;
+    display: grid !important;
+    justify-items: center !important;
+    align-items: start !important;
+  }
+
+  body.platform-page .site-header .platform-accordion > summary {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    margin: 0 auto !important;
+    text-align: center !important;
+    font-size: clamp(1.6rem, 2.3vw, 2rem) !important;
+    min-height: 68px !important;
+    line-height: 1.05 !important;
+    padding: 4px 30px !important;
+  }
+
+  body.platform-page .site-header .platform-accordion .platform-list {
+    position: static !important;
+    right: auto !important;
+    top: auto !important;
+    width: min(100%, 1100px) !important;
+    margin: 8px auto 0 !important;
+    padding: 12px 14px !important;
+    grid-template-columns: repeat(3, minmax(170px, 1fr)) !important;
+    gap: 10px 12px !important;
+  }
+
+  body.platform-page .site-header .platform-accordion .platform-list a {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    min-height: 60px !important;
+    font-size: clamp(1.48rem, 2.2vw, 1.9rem) !important;
+    line-height: 1 !important;
+    padding: 0 12px !important;
+    box-sizing: border-box !important;
+  }
+
+  body.platform-page > .article-footer-back.platform-back:first-of-type {
+    margin-top: 10px !important;
+  }
+}
+
+/* Surface Duo only: caption line break and hero sub text in one line */
+@media (width: 540px) and (height: 720px),
+       (width: 720px) and (height: 540px) {
+  body.index-page .site-header .nav {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    justify-items: center !important;
+    align-items: start !important;
+    row-gap: 10px !important;
+  }
+
+  body.index-page .site-header #navLinks.nav-links {
+    position: static !important;
+    width: 100% !important;
+    margin: 8px auto 0 !important;
+    z-index: 30 !important;
+  }
+
+  body.index-page .site-header #navLinks.nav-links a {
+    min-height: 52px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+
+  body.index-page .duo-platform-link {
+    display: inline-flex !important;
+  }
+
+  body.index-page .site-header .platform-accordion {
+    position: static !important;
+    width: 100% !important;
+    margin: 10px auto 0 !important;
+    display: grid !important;
+    justify-items: center !important;
+    align-items: center !important;
+    z-index: 20 !important;
+  }
+
+  body.index-page .site-header .platform-accordion > summary {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    margin: 0 auto !important;
+    text-align: center !important;
+  }
+
+  body.index-page .site-header .platform-accordion .platform-list {
+    position: static !important;
+    right: auto !important;
+    top: auto !important;
+    width: min(100%, 560px) !important;
+    margin: 10px auto 0 !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+
+  body.index-page .site-header .platform-accordion .platform-list a:last-child {
+    grid-column: 1 / -1 !important;
+    width: min(100%, 420px) !important;
+    justify-self: center !important;
+  }
+
+  body.index-page .site-header .hero-caption {
+    font-size: clamp(2.2rem, 6.1vw, 3rem) !important;
+    line-height: 1.1 !important;
+  }
+
+  body.index-page .hero-caption-break {
+    display: block !important;
+  }
+
+  body.index-page .hero-main-title .hero-main-sub {
+    display: inline-block !important;
+    white-space: nowrap !important;
+    overflow-wrap: normal !important;
+    word-break: keep-all !important;
+    font-size: clamp(0.92rem, 2.1vw, 1.08rem) !important;
+    line-height: 1.22 !important;
+    letter-spacing: 0 !important;
+  }
+
+  body.index-page #shorts-archive .archive-title {
+    white-space: nowrap !important;
+    font-size: clamp(2.1rem, 5.4vw, 2.8rem) !important;
+    line-height: 1.08 !important;
+  }
+
+  body.index-page #shorts-archive .archive-title .archive-break {
+    display: none !important;
+  }
+
+  body.index-page #tracks .shorts-island-label,
+  body.index-page #tracks .shorts-island-code,
+  body.index-page #tracks .shorts-island {
+    font-size: clamp(1.62rem, 4.2vw, 2.14rem) !important;
+    line-height: 1.1 !important;
+  }
+
+  body.index-page #notes .section-title h2,
+  body.index-page #verse .section-title h2 {
+    font-size: clamp(2.3rem, 6vw, 3rem) !important;
+    line-height: 1.04 !important;
+    white-space: nowrap !important;
+  }
+
+  body.index-page #notes .section-title p,
+  body.index-page #verse .section-title p {
+    font-size: clamp(1.24rem, 3.2vw, 1.54rem) !important;
+    line-height: 1.12 !important;
+    white-space: nowrap !important;
+  }
+
+  body.index-page #notes .compact-card .cta.demo-purchase,
+  body.index-page #verse .compact-card .cta.demo-purchase {
+    min-height: 70px !important;
+    font-size: clamp(1.42rem, 3.7vw, 1.84rem) !important;
+    line-height: 1.08 !important;
+    padding: 10px 16px !important;
+    white-space: nowrap !important;
+    width: min(100%, 330px) !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  body.index-page #purchaseModal .modal-actions .cta,
+  body.index-page #purchaseModal .modal-actions .ghost {
+    min-height: 66px !important;
+    font-size: clamp(1.34rem, 3.4vw, 1.7rem) !important;
+    line-height: 1.08 !important;
+    white-space: nowrap !important;
+  }
+
+  body.index-page :is(#tracks, #shorts-archive) .shorts-island {
+    padding: 4px 10px !important;
+    gap: 4px !important;
+    border-radius: 999px !important;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.18) !important;
+  }
+
+  body.index-page :is(#tracks, #shorts-archive) .shorts-island-label,
+  body.index-page :is(#tracks, #shorts-archive) .shorts-island-code {
+    font-size: clamp(1.62rem, 4.2vw, 2.12rem) !important;
+    line-height: 1 !important;
+  }
+
+  body.index-page #shorts-archive .short-card {
+    padding: 18px 14px !important;
+  }
+
+  body.index-page #shorts-archive .short-info h4 {
+    font-size: clamp(1.32rem, 3.4vw, 1.64rem) !important;
+    line-height: 1.24 !important;
+    margin-top: 10px !important;
+    margin-bottom: 16px !important;
+    display: block !important;
+    -webkit-line-clamp: unset !important;
+    -webkit-box-orient: initial !important;
+    overflow: visible !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+    word-break: break-word !important;
+    text-wrap: balance !important;
+    text-align: center !important;
+  }
+}
+
+/* Surface Duo final lock: island code text size */
+@media (width: 540px) and (height: 720px),
+       (width: 720px) and (height: 540px) {
+  body.index-page #tracks .shorts-island .shorts-island-label,
+  body.index-page #tracks .shorts-island .shorts-island-code,
+  body.index-page #shorts-archive .short-info .shorts-island .shorts-island-label,
+  body.index-page #shorts-archive .short-info .shorts-island .shorts-island-code {
+    font-size: clamp(1.46rem, 3.8vw, 1.92rem) !important;
+    line-height: 1 !important;
+  }
+}
+
+/* Surface Pro 7 + Surface Duo:
+   center "フォートナイト対応機種" and widen Nintendo Switch item */
+@media (width: 912px) and (height: 1368px),
+       (width: 1368px) and (height: 912px),
+       (width: 540px) and (height: 720px),
+       (width: 720px) and (height: 540px) {
+  body:is(.index-page, .platform-page) .site-header .platform-accordion {
+    display: grid !important;
+    justify-items: center !important;
+    align-items: center !important;
+    width: 100% !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    text-align: center !important;
+  }
+
+  body:is(.index-page, .platform-page) .site-header .platform-accordion > summary {
+    display: inline-flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    text-align: center !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  body:is(.index-page, .platform-page) .site-header .platform-accordion .platform-list {
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  body:is(.index-page, .platform-page) .site-header .platform-accordion .platform-list a:last-child {
+    grid-column: 1 / -1 !important;
+    width: min(100%, 700px) !important;
+    max-width: 100% !important;
+    justify-self: center !important;
+  }
+}
+
+/* Galaxy Z Fold 5 only: split caption to 2 lines */
+@media (width: 344px) and (height: 882px),
+       (width: 882px) and (height: 344px) {
+  body.index-page .site-header .hero-caption {
+    display: inline-block !important;
+    width: fit-content !important;
+    max-width: 100% !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    text-align: center !important;
+    white-space: nowrap !important;
+    font-size: clamp(1.96rem, 5.9vw, 2.52rem) !important;
+    line-height: 1.1 !important;
+    letter-spacing: 0.06em !important;
+  }
+
+  body.index-page .hero-caption-break {
+    display: block !important;
+    white-space: nowrap !important;
+    margin-top: 0.26em !important;
+  }
+
+  body.index-page #tracks .shorts-island {
+    display: inline-flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    text-align: center !important;
+    width: fit-content !important;
+  }
+
+  body.index-page #tracks .shorts-island-label,
+  body.index-page #tracks .shorts-island-code,
+  body.index-page #tracks .shorts-island {
+    font-size: clamp(1.26rem, 3.7vw, 1.64rem) !important;
+    line-height: 1.06 !important;
+  }
+
+  body.index-page #tracks .shorts-focus-frame,
+  body.index-page #tracks .featured-media-wrap,
+  body.index-page #tracks .shorts-main-thumb {
+    display: grid !important;
+    justify-items: center !important;
+    align-items: center !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  body.index-page #tracks #shortsFeatured,
+  body.index-page #tracks #shortsFeatured iframe,
+  body.index-page #tracks #shortsFeatured video,
+  body.index-page #tracks .shorts-main-thumb img {
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  body.index-page #tracks #shortsInfo h3,
+  body.index-page #tracks #shortsInfo .note {
+    text-align: center !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  body.index-page #tracks .featured-grid.single,
+  body.index-page #tracks .featured-grid.single .featured-card,
+  body.index-page #tracks .shorts-focus-frame,
+  body.index-page #tracks #shortsInfo,
+  body.index-page #tracks .shorts-info {
+    display: grid !important;
+    justify-items: center !important;
+    align-items: center !important;
+    text-align: center !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    width: 100% !important;
+  }
+
+  body.index-page #tracks #shortsInfo > * {
+    justify-self: center !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    text-align: center !important;
+  }
+
+  body.index-page #shorts-archive .archive-title {
+    white-space: nowrap !important;
+    font-size: clamp(2.18rem, 6.1vw, 2.86rem) !important;
+    line-height: 1.06 !important;
+  }
+
+  body.index-page #shorts-archive .archive-title .archive-break {
+    display: block !important;
+    margin-top: 0.14em !important;
+  }
+
+  body.index-page #shorts-archive .short-info h4 {
+    white-space: normal !important;
+    font-size: clamp(1.24rem, 3.5vw, 1.62rem) !important;
+    line-height: 1.18 !important;
+    max-width: 100% !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+    overflow-wrap: anywhere !important;
+    word-break: break-word !important;
+    text-wrap: balance !important;
+    text-align: center !important;
+  }
+
+  body.index-page #shorts-archive .short-info .shorts-island,
+  body.index-page #shorts-archive .short-info .shorts-island-label,
+  body.index-page #shorts-archive .short-info .shorts-island-code {
+    white-space: nowrap !important;
+    font-size: clamp(1.16rem, 3.2vw, 1.46rem) !important;
+    line-height: 1.04 !important;
+  }
+
+  body.index-page #shorts-archive .short-info .shorts-island {
+    display: inline-flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    text-align: center !important;
+    max-width: 100% !important;
+    width: fit-content !important;
+    box-sizing: border-box !important;
+    padding: 4px 8px !important;
+    gap: 4px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    overflow: hidden !important;
+    text-overflow: clip !important;
+  }
+
+  body.index-page #shorts-archive .short-info .shorts-island-label {
+    font-size: clamp(1.08rem, 2.9vw, 1.34rem) !important;
+  }
+
+  body.index-page #shorts-archive .short-info .shorts-island-code {
+    font-size: clamp(1.2rem, 3vw, 1.42rem) !important;
+    letter-spacing: 0 !important;
+  }
+
+  body.index-page #uefn-new .compact-card .cta.demo-purchase,
+  body.index-page #notes .compact-card .cta.demo-purchase,
+  body.index-page #verse .compact-card .cta.demo-purchase {
+    font-size: clamp(1.38rem, 3.7vw, 1.76rem) !important;
+    line-height: 1.06 !important;
+  }
+}
+
+/* Asus Zenbook Fold only:
+   enlarge hamburger menu items and center platform selector */
+@media (width: 853px) and (height: 1280px),
+       (width: 1280px) and (height: 853px) {
+  html,
+  body {
+    height: auto !important;
+    min-height: 100% !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    -webkit-overflow-scrolling: touch !important;
+  }
+
+  body.index-page {
+    padding-bottom: clamp(120px, 14vh, 190px) !important;
+  }
+
+  body.index-page .site-header,
+  body.index-page main,
+  body.index-page .section,
+  body.index-page .section-frame,
+  body.index-page .site-footer {
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+  body.index-page .site-header #tracks .shorts-kicker {
+    display: inline-flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 10px !important;
+    width: 100% !important;
+    text-align: center !important;
+  }
+
+  body.index-page .site-header #tracks .shorts-kicker .new-badge {
+    display: none !important;
+  }
+
+  body.index-page .site-header #tracks .shorts-kicker::before,
+  body.index-page .site-header #tracks .shorts-kicker::after {
+    content: "NEW" !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-height: 52px !important;
+    padding: 8px 16px !important;
+    border-radius: 999px !important;
+    font-size: clamp(1.26rem, 1.85vw, 1.52rem) !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.2em !important;
+    line-height: 1 !important;
+    color: #0b0f1d !important;
+    background: linear-gradient(90deg, #ffd166, #ff6fd8) !important;
+    animation: newPulse 1.6s ease-in-out infinite !important;
+    box-shadow: none !important;
+  }
+
+  body.index-page .site-header #tracks #shortsInfo h3 {
+    white-space: nowrap !important;
+  }
+
+  body.index-page .site-header #tracks .shorts-info .note::before {
+    font-size: clamp(1.38rem, 1.95vw, 1.68rem) !important;
+    padding: 8px 16px !important;
+    line-height: 1.12 !important;
+    white-space: nowrap !important;
+  }
+
+  body:is(.index-page, .platform-page) .site-header #navLinks.nav-links a {
+    min-height: 68px !important;
+    font-size: clamp(1.42rem, 2.05vw, 1.78rem) !important;
+    line-height: 1.12 !important;
+    padding: 12px 18px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+  }
+
+  body:is(.index-page, .platform-page) .site-header .platform-accordion {
+    width: 100% !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    display: grid !important;
+    justify-items: center !important;
+    align-items: center !important;
+    text-align: center !important;
+  }
+
+  body:is(.index-page, .platform-page) .site-header .platform-accordion > summary {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    min-height: 64px !important;
+    font-size: clamp(1.5rem, 2.1vw, 1.9rem) !important;
+    line-height: 1.1 !important;
+    padding: 0 34px !important;
+  }
+
+  body.index-page .site-header .hero-main-title .hero-main-sub {
+    display: inline-block !important;
+    margin-top: clamp(38px, 5.4vw, 68px) !important;
+    white-space: nowrap !important;
+    overflow-wrap: normal !important;
+    word-break: keep-all !important;
+    font-size: clamp(1.42rem, 2.05vw, 1.86rem) !important;
+    line-height: 1.14 !important;
+    letter-spacing: 0 !important;
+  }
+
+  body.index-page .site-header .hero-main-title {
+    margin-top: clamp(38px, 5.4vw, 68px) !important;
+    margin-bottom: clamp(38px, 5.4vw, 68px) !important;
+  }
+
+  body.index-page .site-header .hero-actions.hero-actions-paired .action-block .cta,
+  body.index-page .site-header .hero-actions.hero-actions-paired .action-block .ghost {
+    font-size: clamp(1.62rem, 2.3vw, 2.02rem) !important;
+    min-height: 74px !important;
+    line-height: 1.1 !important;
+    padding: 12px 18px !important;
+  }
+
+  body.index-page .site-header .hero-actions.hero-actions-paired .action-block .hero-stats .stat {
+    font-size: clamp(2.7rem, 3.8vw, 3.3rem) !important;
+    line-height: 1.02 !important;
+  }
+
+  body.index-page .site-header .hero-actions.hero-actions-paired .action-block .hero-stats .label {
+    font-size: clamp(1.42rem, 2vw, 1.74rem) !important;
+    line-height: 1.12 !important;
+  }
+
+  body:is(.index-page, .platform-page) .site-header .platform-accordion .platform-list a {
+    min-height: 60px !important;
+    font-size: clamp(1.34rem, 1.9vw, 1.66rem) !important;
+    line-height: 1.08 !important;
+    padding: 10px 14px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+  }
+
+  body:is(.index-page, .platform-page) .site-header .platform-accordion .platform-list a:last-child {
+    grid-column: 1 / -1 !important;
+    width: min(100%, 640px) !important;
+    max-width: 100% !important;
+    justify-self: center !important;
+  }
+
+  body.index-page #shorts-archive .short-info h4 {
+    font-size: clamp(1.42rem, 2.1vw, 1.78rem) !important;
+    line-height: 1.14 !important;
+  }
+
+  body.index-page #tracks #shortsInfo h3 {
+    font-size: clamp(2.36rem, 3.4vw, 2.96rem) !important;
+    line-height: 1.1 !important;
+  }
+
+  body.index-page #tracks #shortsInfo .note {
+    margin-top: 14px !important;
+  }
+
+  body.index-page #tracks #shortsInfo .note .summary-nowrap {
+    display: inline-block !important;
+    margin-top: 10px !important;
+  }
+
+  body.index-page #shortsArchive.shorts-archive,
+  body.index-page #uefnCompactList.compact-grid,
+  body.index-page #verseCompactList.compact-grid {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 22px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  body.index-page #shortsArchive.shorts-archive .short-card,
+  body.index-page #uefnCompactList.compact-grid .compact-card,
+  body.index-page #verseCompactList.compact-grid .compact-card {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  body.index-page :is(#tracks, #shorts-archive) .shorts-island,
+  body.index-page :is(#tracks, #shorts-archive) .shorts-island-label,
+  body.index-page :is(#tracks, #shorts-archive) .shorts-island-code {
+    text-align: center !important;
+    justify-content: center !important;
+    align-items: center !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  body.index-page :is(#tracks, #shorts-archive) .shorts-island {
+    display: inline-flex !important;
+    width: fit-content !important;
+    gap: 6px !important;
+  }
+
+  body.index-page #uefnCompactList .compact-card .cta.demo-purchase,
+  body.index-page #verseCompactList .compact-card .cta.demo-purchase {
+    font-size: clamp(1.5rem, 2.1vw, 1.86rem) !important;
+    line-height: 1.1 !important;
+  }
+
+  body.index-page :is(#notes, #verse) .section-title h2 {
+    font-size: clamp(3rem, 4.2vw, 3.8rem) !important;
+    line-height: 1.04 !important;
+    white-space: nowrap !important;
+    text-align: center !important;
+    letter-spacing: 0.02em !important;
+  }
+
+  body.index-page :is(#notes, #verse) .section-title p {
+    font-size: clamp(1.62rem, 2.25vw, 1.96rem) !important;
+    line-height: 1.12 !important;
+    white-space: nowrap !important;
+    text-align: center !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  body.index-page :is(#faq, #faq-en) .grid.faq {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 20px !important;
+    width: 100% !important;
+  }
+
+  body.index-page :is(#faq, #faq-en) .grid.faq .card {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  body.index-page .site-footer.section-frame {
+    margin-bottom: clamp(84px, 10vh, 140px) !important;
+  }
+
+  body.index-page .footer-424 {
+    grid-template-columns: 1fr !important;
+    gap: 18px !important;
+    width: 100% !important;
+  }
+
+  body.index-page .footer-424-col {
+    min-height: 0 !important;
+    padding: 10px 6px !important;
+  }
+
+  body.index-page .footer-424-left .footer-left-split,
+  body.index-page .footer-424-right .footer-right-split {
+    grid-template-columns: 1fr !important;
+    gap: 10px !important;
+  }
+}
+
+/* Asus Zenbook Fold only: final scroll safety across all pages at 100% zoom */
+@media (width: 853px) and (height: 1280px),
+       (width: 1280px) and (height: 853px) {
+  html,
+  body {
+    height: auto !important;
+    min-height: 100% !important;
+    max-height: none !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+  }
+
+  body {
+    padding-bottom: clamp(130px, 14vh, 210px) !important;
+  }
+
+  .site-header,
+  main,
+  .section,
+  .section-frame,
+  .site-footer,
+  .latest-wrap,
+  .news-blog-main,
+  .creator-main,
+  .legal-main,
+  .profile-main,
+  .news-main {
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+  .site-footer {
+    margin-bottom: clamp(92px, 10vh, 150px) !important;
+  }
+
+  .footer-logo-img {
+    width: min(220px, 86%) !important;
+  }
+
+  .footer-logo-text {
+    font-size: clamp(1.26rem, 1.9vw, 1.62rem) !important;
+    letter-spacing: 0.16em !important;
+    white-space: nowrap !important;
+  }
+}
+
+/* Asus Zenbook Fold: hard scroll fallback for profile/news/latest/basic-info pages */
+@media (width: 853px) and (height: 1280px),
+       (width: 1280px) and (height: 853px) {
+  html,
+  body.profile-page,
+  body.news-blog-page,
+  body.latest-live-page,
+  body.sns-page,
+  body.platform-page {
+    height: auto !important;
+    min-height: 100% !important;
+    max-height: none !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    -webkit-overflow-scrolling: touch !important;
+  }
+
+  body.profile-page,
+  body.news-blog-page,
+  body.latest-live-page,
+  body.sns-page,
+  body.platform-page {
+    padding-bottom: clamp(160px, 17vh, 260px) !important;
+  }
+
+  body.profile-page :is(main, section, .panel, .card, .creator-main, .news-blog-main, .latest-wrap, .sns-main),
+  body.news-blog-page :is(main, section, .panel, .card, .creator-main, .news-blog-main, .latest-wrap, .sns-main),
+  body.latest-live-page :is(main, section, .panel, .card, .creator-main, .news-blog-main, .latest-wrap, .sns-main),
+  body.sns-page :is(main, section, .panel, .card, .creator-main, .news-blog-main, .latest-wrap, .sns-main),
+  body.platform-page :is(main, section, .section-frame, .platform-guide-wrap, .platform-guide-links, .article-footer-back, .platform-back, .platform-visual-grid, .platform-guide-grid) {
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+}
+
+/* Asus Zenbook Fold (range fallback): handle 100% zoom viewport rounding */
+@media (min-width: 840px) and (max-width: 860px) and (min-height: 1260px) and (max-height: 1300px),
+       (min-width: 1260px) and (max-width: 1300px) and (min-height: 840px) and (max-height: 860px) {
+  html,
+  body.profile-page,
+  body.news-blog-page,
+  body.latest-live-page,
+  body.sns-page,
+  body.platform-page {
+    height: auto !important;
+    min-height: 100% !important;
+    max-height: none !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    -webkit-overflow-scrolling: touch !important;
+  }
+
+  body.profile-page,
+  body.news-blog-page,
+  body.latest-live-page,
+  body.sns-page,
+  body.platform-page {
+    padding-bottom: clamp(180px, 18vh, 280px) !important;
+  }
+
+  body.profile-page :is(main, section, .panel, .card, .creator-main, .news-blog-main, .latest-wrap, .sns-main),
+  body.news-blog-page :is(main, section, .panel, .card, .creator-main, .news-blog-main, .latest-wrap, .sns-main),
+  body.latest-live-page :is(main, section, .panel, .card, .creator-main, .news-blog-main, .latest-wrap, .sns-main),
+  body.sns-page :is(main, section, .panel, .card, .creator-main, .news-blog-main, .latest-wrap, .sns-main),
+  body.platform-page :is(main, section, .section-frame, .platform-guide-wrap, .platform-guide-links, .article-footer-back, .platform-back, .platform-visual-grid, .platform-guide-grid) {
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+}
+
+/* Asus Zenbook Fold: always reveal bottom back button on platform pages */
+@media (width: 853px) and (height: 1280px),
+       (width: 1280px) and (height: 853px),
+       (min-width: 840px) and (max-width: 860px) and (min-height: 1260px) and (max-height: 1300px),
+       (min-width: 1260px) and (max-width: 1300px) and (min-height: 840px) and (max-height: 860px) {
+  body.platform-page {
+    padding-bottom: clamp(220px, 22vh, 340px) !important;
+  }
+
+  body.platform-page .platform-guide-links {
+    margin-bottom: clamp(70px, 8vh, 120px) !important;
+  }
+
+  body.platform-page .article-footer-back.platform-back:last-of-type {
+    position: fixed !important;
+    left: 50% !important;
+    bottom: max(12px, env(safe-area-inset-bottom)) !important;
+    transform: translateX(-50%) !important;
+    margin: 0 !important;
+    width: auto !important;
+    z-index: 700 !important;
+  }
+
+  body.platform-page .article-footer-back.platform-back:last-of-type .back-link {
+    margin: 0 !important;
+  }
+}
+
+/* Platform pages: hard anti-break lock for hamburger/menu layout.
+   Keep normal open/close behavior while preventing overlap/overflow on narrow widths. */
+@media (max-width: 1368px) {
+  body.platform-page {
+    overflow-x: hidden !important;
+  }
+
+  body.platform-page .site-header .nav {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 10px !important;
+  }
+
+  body.platform-page .site-header .logo {
+    order: 1 !important;
+    width: 100% !important;
+    justify-content: center !important;
+    margin: 0 auto !important;
+    text-align: center !important;
+  }
+
+  body.platform-page .site-header .nav-toggle {
+    order: 2 !important;
+    display: inline-flex !important;
+    margin: 0 auto !important;
+  }
+
+  body.platform-page .site-header #navLinks.nav-links {
+    order: 3 !important;
+    position: static !important;
+    width: 100% !important;
+    display: none !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 10px !important;
+    margin: 8px auto 0 !important;
+    padding: 10px !important;
+    overflow: visible !important;
+  }
+
+  body.platform-page .site-header #navLinks.nav-links.is-open,
+  body.platform-page .site-header #navLinks.nav-links.open,
+  body.platform-page .site-header #navLinks.nav-links.show {
+    display: flex !important;
+  }
+
+  body.platform-page .site-header #navLinks.nav-links a {
+    width: 100% !important;
+    min-width: 0 !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+    word-break: break-word !important;
+  }
+
+  body.platform-page .site-header .platform-accordion {
+    order: 4 !important;
+    position: static !important;
+    width: 100% !important;
+    margin: 10px auto 0 !important;
+    display: grid !important;
+    justify-items: center !important;
+    align-items: start !important;
+  }
+
+  body.platform-page .site-header .platform-accordion > summary {
+    margin: 0 auto !important;
+    text-align: center !important;
+    white-space: normal !important;
+  }
+
+  body.platform-page .site-header .platform-accordion .platform-list {
+    position: static !important;
+    width: 100% !important;
+    margin: 8px auto 0 !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+    overflow: visible !important;
+  }
+
+  body.platform-page .site-header .platform-accordion .platform-list a {
+    min-width: 0 !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+    word-break: break-word !important;
+  }
+
+  body.platform-page .platform-guide-wrap,
+  body.platform-page .platform-guide-links,
+  body.platform-page .platform-guide-grid,
+  body.platform-page .beginner-grid,
+  body.platform-page .platform-visual-grid,
+  body.platform-page .platform-guide-card,
+  body.platform-page .beginner-card,
+  body.platform-page .beginner-faq {
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+}
+
+@media (max-width: 700px) {
+  body.platform-page .site-header .platform-accordion .platform-list {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* Samsung Galaxy A51/71 (412x914/915): keep NEW badge centered */
+@media (width: 412px) and (height: 915px) and (orientation: portrait),
+       (width: 412px) and (height: 914px) and (orientation: portrait) {
+  body.index-page #tracks .shorts-kicker {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    gap: 6px !important;
+  }
+
+  body.index-page #tracks .shorts-kicker::before,
+  body.index-page #tracks .shorts-kicker::after {
+    content: none !important;
+    display: none !important;
+  }
+
+  body.index-page #tracks .shorts-kicker .new-badge {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    align-self: center !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    text-align: center !important;
+  }
+
+  body.index-page #tracks .featured-grid.single .featured-card {
+    padding-left: 8px !important;
+    padding-right: 8px !important;
+  }
+
+  body.index-page #tracks .featured-media-wrap,
+  body.index-page #tracks .shorts-main-thumb {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  body.index-page #tracks #shortMainThumbView,
+  body.index-page #tracks .shorts-main-thumb img {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+  }
+
+  body.index-page #shorts-archive .short-card .short-info h4 {
+    font-size: 1.08rem !important;
+    line-height: 1.24 !important;
+    text-align: center !important;
+    max-width: 100% !important;
+    overflow-wrap: anywhere !important;
+    word-break: break-word !important;
+  }
+
+  body.index-page #shorts-archive .short-card .short-info .shorts-island {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 4px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    text-align: center !important;
+  }
+
+  body.index-page #shorts-archive .short-card .short-info .shorts-island-label,
+  body.index-page #shorts-archive .short-card .short-info .shorts-island-code {
+    font-size: 1.06rem !important;
+    line-height: 1.24 !important;
+  }
+}
+
+/* Nest Hub / Nest Hub Max: align hamburger + platform selector cleanly like other devices */
+@media (width: 1024px) and (height: 600px),
+       (width: 600px) and (height: 1024px),
+       (width: 1280px) and (height: 800px),
+       (width: 800px) and (height: 1280px) {
+  body:is(.index-page, .platform-page) .site-header .nav {
+    width: min(100%, 980px) !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  body:is(.index-page, .platform-page) .site-header .nav-brand {
+    width: 100% !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+  }
+
+  body:is(.index-page, .platform-page) .site-header .nav {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 10px !important;
+    position: relative !important;
+  }
+
+  body:is(.index-page, .platform-page) .site-header .logo {
+    order: 1 !important;
+    width: auto !important;
+    max-width: 100% !important;
+    display: inline-flex !important;
+    margin: 0 auto !important;
+    gap: 4px !important;
+    justify-content: center !important;
+    align-items: center !important;
+    text-align: center !important;
+  }
+
+  body:is(.index-page, .platform-page) .site-header .logo-image,
+  body:is(.index-page, .platform-page) .site-header .logo-text {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    text-align: center !important;
+  }
+
+  body:is(.index-page, .platform-page) .site-header .logo-image {
+    margin-bottom: 0 !important;
+  }
+
+  body:is(.index-page, .platform-page) .site-header .logo-text {
+    margin-top: 0 !important;
+    line-height: 1 !important;
+  }
+
+  body:is(.index-page, .platform-page) .site-header .nav-toggle {
+    order: 2 !important;
+    display: inline-flex !important;
+    margin: 0 auto !important;
+  }
+
+  body:is(.index-page, .platform-page) .site-header #navLinks.nav-links {
+    order: 3 !important;
+    position: static !important;
+    width: 100% !important;
+    display: none !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 10px !important;
+    margin: 8px auto 0 !important;
+  }
+
+  body:is(.index-page, .platform-page) .site-header #navLinks.nav-links.is-open,
+  body:is(.index-page, .platform-page) .site-header #navLinks.nav-links.open,
+  body:is(.index-page, .platform-page) .site-header #navLinks.nav-links.show {
+    display: flex !important;
+  }
+
+  body:is(.index-page, .platform-page) .site-header #navLinks.nav-links a {
+    width: 100% !important;
+    text-align: center !important;
+    justify-content: center !important;
+    min-height: 62px !important;
+    font-size: clamp(1.28rem, 2.2vw, 1.56rem) !important;
+    line-height: 1.12 !important;
+    padding: 10px 14px !important;
+  }
+
+  body:is(.index-page, .platform-page) .site-header .platform-accordion {
+    order: 4 !important;
+    width: 100% !important;
+    margin: 10px auto 0 !important;
+    position: static !important;
+    display: grid !important;
+    justify-items: center !important;
+    align-items: start !important;
+  }
+
+  body:is(.index-page, .platform-page) .site-header .platform-accordion > summary {
+    margin: 0 auto !important;
+    text-align: center !important;
+  }
+
+  body:is(.index-page, .platform-page) .site-header .platform-accordion .platform-list {
+    position: static !important;
+    width: min(100%, 980px) !important;
+    margin: 8px auto 0 !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 10px 12px !important;
+    padding-left: 8px !important;
+    padding-right: 8px !important;
+  }
+
+  body:is(.index-page, .platform-page) .site-header .platform-accordion .platform-list a {
+    display: inline-flex !important;
+    min-width: 0 !important;
+    align-items: center !important;
+    text-align: center !important;
+    justify-content: center !important;
+    min-height: 58px !important;
+    font-size: clamp(1.18rem, 2vw, 1.42rem) !important;
+    line-height: 1.05 !important;
+    padding: 0 10px !important;
+    box-sizing: border-box !important;
+    white-space: nowrap !important;
+  }
+
+  body:is(.index-page, .platform-page) .site-header .platform-accordion .platform-list a:last-child {
+    grid-column: 2 !important;
+    width: auto !important;
+    margin: 0 auto !important;
+  }
+
+  body.platform-page .platform-beginner-pack {
+    width: min(100%, 1120px) !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  body.platform-page .beginner-grid,
+  body.platform-page .platform-beginner-pack > .beginner-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    width: 100% !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    justify-content: center !important;
+    align-items: stretch !important;
+    gap: 12px !important;
+  }
+
+  body.platform-page .beginner-card,
+  body.platform-page .beginner-faq {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+
+  body.index-page .site-header .lead .lead-break-nesthub {
+    display: block !important;
+  }
+
+  body.index-page #tracks .shorts-kicker {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 10px !important;
+    width: 100% !important;
+    text-align: center !important;
+  }
+
+  body.index-page #tracks .shorts-kicker::after {
+    content: "NEW" !important;
+    display: inline-block !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-height: 0 !important;
+    padding: 4px 10px !important;
+    border-radius: 999px !important;
+    font-size: 16px !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.2em !important;
+    line-height: 1 !important;
+    color: #0b0f1d !important;
+    background: linear-gradient(90deg, #ffd166, #ff6fd8) !important;
+    animation: newPulse 1.6s ease-in-out infinite !important;
+  }
+
+  body.index-page .site-header .hero-caption {
+    font-size: clamp(2.2rem, 4vw, 2.8rem) !important;
+    line-height: 1.1 !important;
+  }
+
+  body.index-page .site-header .hero-icons {
+    gap: 10px !important;
+  }
+
+  body.index-page .site-header .hero-chip {
+    min-height: 52px !important;
+    padding: 10px 14px !important;
+    font-size: clamp(1.1rem, 1.8vw, 1.3rem) !important;
+  }
+
+  body.index-page .site-header .hero-chip svg {
+    width: 20px !important;
+    height: 20px !important;
+  }
+
+  body.index-page .site-header .hero-main-title {
+    margin-top: 28px !important;
+    margin-bottom: 28px !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+  }
+
+  body.index-page .site-header .hero-main-title .hero-title-beginner,
+  body.index-page .site-header .hero-main-title .hero-title-intermediate {
+    display: inline-block !important;
+    font-size: clamp(2.32rem, 4.15vw, 2.9rem) !important;
+    line-height: 1.08 !important;
+  }
+
+  body.index-page .site-header .hero-main-title .hero-title-beginner {
+    margin-top: 36px !important;
+  }
+
+  body.index-page .site-header .hero-main-title .hero-title-intermediate {
+    margin-bottom: 36px !important;
+  }
+
+  body.index-page .site-header .hero-actions.hero-actions-paired .action-block .cta,
+  body.index-page .site-header .hero-actions.hero-actions-paired .action-block .ghost {
+    min-height: 66px !important;
+    font-size: clamp(1.26rem, 2.1vw, 1.52rem) !important;
+    line-height: 1.12 !important;
+    padding: 10px 14px !important;
+  }
+
+  body.index-page .site-header .hero-actions.hero-actions-paired .action-block .hero-stats .stat {
+    font-size: clamp(2.1rem, 3.2vw, 2.6rem) !important;
+    line-height: 1.04 !important;
+  }
+
+  body.index-page .site-header .hero-actions.hero-actions-paired .action-block .hero-stats .label {
+    font-size: clamp(1.2rem, 1.9vw, 1.42rem) !important;
+    line-height: 1.12 !important;
+  }
+
+  body.index-page #tracks #shortsInfo h3 {
+    font-size: clamp(1.28rem, 2.05vw, 1.48rem) !important;
+    line-height: 1.16 !important;
+    white-space: nowrap !important;
+  }
+
+  body.index-page :is(#notes, #verse) .section-title h2 {
+    font-size: clamp(2.5rem, 4.2vw, 3.1rem) !important;
+    line-height: 1.08 !important;
+    white-space: nowrap !important;
+    word-break: keep-all !important;
+    overflow-wrap: normal !important;
+  }
+
+  body.index-page :is(#notes, #verse) .section-title p {
+    font-size: clamp(1.22rem, 1.95vw, 1.42rem) !important;
+    line-height: 1.2 !important;
+    white-space: nowrap !important;
+    word-break: keep-all !important;
+    overflow-wrap: normal !important;
+  }
+
+  body.index-page :is(#faq, #faq-en) .faq {
+    grid-template-columns: 1fr !important;
+  }
+
+  body.index-page .footer-424 {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+    align-items: start !important;
+  }
+
+  body.index-page .footer-424-left {
+    order: 1 !important;
+    grid-column: 1 !important;
+  }
+
+  body.index-page .footer-424-center {
+    order: 2 !important;
+    grid-column: 2 !important;
+  }
+
+  body.index-page .footer-424-right {
+    order: 3 !important;
+    grid-column: 3 !important;
+  }
+
+  body.index-page .footer-424-left .footer-left-split,
+  body.index-page .footer-424-right .footer-right-split {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+
+  body.index-page .footer-item a {
+    white-space: nowrap !important;
+    text-align: center !important;
+    justify-content: center !important;
+    min-height: 44px !important;
+  }
+}
+
+/* Nest Hub Max only: hero caption wording */
+@media (width: 1280px) and (height: 800px),
+       (width: 800px) and (height: 1280px) {
+  body.index-page .site-header .logo-image {
+    width: 96px !important;
+    height: 96px !important;
+  }
+
+  body.index-page .site-header .logo-text {
+    font-size: clamp(1.7rem, 2.4vw, 2.1rem) !important;
+    line-height: 1 !important;
+  }
+
+  body.index-page .site-header .platform-accordion > summary {
+    font-size: clamp(1.6rem, 2.3vw, 2rem) !important;
+    line-height: 1.08 !important;
+    padding: 8px 24px !important;
+  }
+
+  body.index-page .site-header .hero-actions.hero-actions-paired .action-block .cta,
+  body.index-page .site-header .hero-actions.hero-actions-paired .action-block .ghost {
+    white-space: nowrap !important;
+    font-size: clamp(1.18rem, 1.85vw, 1.38rem) !important;
+  }
+
+  body.index-page #tracks #shortsInfo h3 {
+    font-size: clamp(1.1rem, 1.7vw, 1.26rem) !important;
+    line-height: 1.2 !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+    word-break: break-word !important;
+  }
+
+  body.index-page #tracks #shortsInfo h3 .shorts-title-line {
+    display: inline !important;
+  }
+
+  body.index-page #tracks #shortsInfo h3 .shorts-title-line:last-of-type {
+    display: block !important;
+    margin-top: 2px !important;
+  }
+
+  body.index-page #tracks #shortsInfo h3 .shorts-title-line::after {
+    content: " " !important;
+  }
+
+  body.index-page #tracks #shortsInfo h3 .shorts-title-line:last-of-type::after {
+    content: "" !important;
+  }
+
+  body.index-page #tracks #shortsInfo .note {
+    margin-top: 14px !important;
+  }
+
+  body.index-page .site-header .hero-caption {
+    font-size: 0 !important;
+    line-height: 1.12 !important;
+    text-align: center !important;
+  }
+
+  body.index-page .site-header .hero-caption::before {
+    content: "島クリエイターのための専門サイト";
+    display: inline-block;
+    font-size: clamp(2.2rem, 3.4vw, 2.8rem);
+    line-height: 1.12;
+    letter-spacing: 0.05em;
+  }
+}
+
+/* Nest Hub / Nest Hub Max: hard lock for platform "かんたんガイド" layout */
+@media (width: 1024px) and (height: 600px),
+       (width: 600px) and (height: 1024px),
+       (width: 1280px) and (height: 800px),
+       (width: 800px) and (height: 1280px) {
+  body.platform-page .site-header.section-frame,
+  body.platform-page .platform-guide-wrap.section.section-frame,
+  body.platform-page > .platform-guide-links,
+  body.platform-page .article-footer-back.platform-back {
+    width: min(100%, 1180px) !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  body.platform-page .platform-beginner-pack {
+    display: block !important;
+    width: min(100%, 1140px) !important;
+    margin: 16px auto !important;
+    padding: 16px !important;
+  }
+
+  body.platform-page .platform-beginner-pack > .beginner-grid,
+  body.platform-page .beginner-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    width: 100% !important;
+    gap: 14px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    justify-items: stretch !important;
+    align-items: stretch !important;
+  }
+
+  body.platform-page .platform-beginner-pack > .beginner-grid > .beginner-card,
+  body.platform-page .beginner-card {
+    width: 100% !important;
+    margin: 0 !important;
+  }
+}
+
+/* Index header final lock (non-PC widths):
+   keep hamburger and platform selector in stable stacked positions. */
+@media (max-width: 1368px) and (pointer: coarse) {
+  body.index-page .site-header .nav {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 10px !important;
+    position: relative !important;
+    overflow: visible !important;
+  }
+
+  body.index-page .site-header .logo {
+    order: 1 !important;
+    width: 100% !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    margin: 0 auto !important;
+    text-align: center !important;
+  }
+
+  body.index-page .site-header .nav-toggle {
+    order: 2 !important;
+    display: inline-flex !important;
+    margin: 0 auto !important;
+    align-self: center !important;
+  }
+
+  body.index-page .site-header #navLinks.nav-links {
+    order: 3 !important;
+    position: static !important;
+    inset: auto !important;
+    width: 100% !important;
+    margin: 8px auto 0 !important;
+    z-index: 20 !important;
+  }
+
+  body.index-page .site-header .platform-accordion {
+    order: 4 !important;
+    position: static !important;
+    width: 100% !important;
+    margin: 8px auto 0 !important;
+    display: grid !important;
+    justify-items: center !important;
+    align-items: start !important;
+    text-align: center !important;
+    z-index: 10 !important;
+  }
+
+  body.index-page .site-header .platform-accordion > summary {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    margin: 0 auto !important;
+    text-align: center !important;
+    min-height: 68px !important;
+    font-size: clamp(1.46rem, 2.5vw, 1.9rem) !important;
+    line-height: 1.1 !important;
+    padding: 8px 24px !important;
+  }
+
+  body.index-page .site-header .platform-accordion .platform-list {
+    position: static !important;
+    inset: auto !important;
+    margin: 8px auto 0 !important;
+    width: min(100%, 980px) !important;
+  }
+
+  body.index-page .site-header .platform-accordion .platform-list a {
+    min-height: 62px !important;
+    font-size: clamp(1.22rem, 2.06vw, 1.54rem) !important;
+    line-height: 1.1 !important;
+    padding: 10px 12px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+  }
+}
+
+/* Index title emphasis (non-PC widths): enlarge beginner/intermediate title and add vertical spacing */
+@media (max-width: 1368px) {
+  body.index-page .site-header .hero-main-title {
+    --hero-entry-gap: clamp(18px, 2.9vw, 34px);
+    --hero-sub-gap: clamp(38px, 5.4vw, 68px);
+    margin-top: clamp(2px, 0.6vw, 10px) !important;
+    margin-bottom: clamp(42px, 6vw, 82px) !important;
+    line-height: 1.12 !important;
+  }
+
+  body.index-page .site-header .hero-main-title .hero-title-beginner,
+  body.index-page .site-header .hero-main-title .hero-title-intermediate {
+    display: inline-block !important;
+    font-size: clamp(1.58rem, 3.7vw, 2.46rem) !important;
+    line-height: 1.08 !important;
+    padding: 0.34em 0.78em !important;
+    border-radius: 999px !important;
+    border: 1px solid rgba(255, 255, 255, 0.72) !important;
+    color: #f7fbff !important;
+    background: linear-gradient(135deg, rgba(95, 148, 255, 0.92), rgba(74, 203, 232, 0.9)) !important;
+    box-shadow: 0 10px 24px rgba(74, 156, 255, 0.34) !important;
+  }
+
+  body.index-page .site-header .hero-main-title .hero-title-beginner {
+    margin-top: 0 !important;
+  }
+
+  body.index-page .site-header .hero-main-title .hero-title-intermediate {
+    margin-bottom: 0 !important;
+  }
+
+  body.index-page .site-header .hero-main-title .amp-stack {
+    display: inline-block !important;
+    width: auto !important;
+    text-align: center !important;
+    font-size: clamp(1.78rem, 4.2vw, 2.72rem) !important;
+    margin: 0 0.3em !important;
+    line-height: 1 !important;
+    color: #fff1a8 !important;
+    text-shadow: 0 0 14px rgba(255, 241, 168, 0.65) !important;
+  }
+
+  body.index-page #tracks #shortsInfo h3 {
+    font-size: clamp(1.18rem, 2.2vw, 1.58rem) !important;
+    line-height: 1.08 !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+    word-break: break-word !important;
+    text-wrap: balance !important;
+    text-align: center !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  body.index-page #tracks #shortsInfo h3 .shorts-title-line,
+  body.index-page #tracks #shortsInfo h3 .shorts-title-line-nowrap {
+    display: block !important;
+    text-align: center !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    line-height: 1.08 !important;
+  }
+
+  body.index-page #tracks #shortsInfo h3 .shorts-title-line-nowrap {
+    white-space: nowrap !important;
+  }
+
+  body.index-page #tracks #shortsInfo h3 br { display: none !important; }
+
+  body.index-page .site-header .hero-main-title .hero-main-sub {
+    display: block !important;
+    margin-top: var(--hero-sub-gap) !important;
+  }
+
+  body.index-page .site-header .hero-main-title {
+    white-space: nowrap !important;
+  }
+
+  body.index-page .site-header .hero-main-title > br {
+    display: none !important;
+  }
+
+  body.index-page .site-header .lead {
+    font-size: clamp(1.24rem, 2.2vw, 1.72rem) !important;
+    line-height: 1.5 !important;
+    margin-top: clamp(-8px, -0.8vw, -4px) !important;
+  }
+
+  body.index-page .site-header .lead .lead-break-nesthub {
+    display: block !important;
+    margin-top: 0.12em !important;
+  }
+
+  body.index-page #tracks .shorts-info .note {
+    margin-top: clamp(14px, 2.2vw, 26px) !important;
+    padding-top: clamp(52px, 7vw, 88px) !important;
+  }
+
+  body.index-page #tracks .shorts-info .note::before {
+    font-size: clamp(1.28rem, 2.2vw, 1.62rem) !important;
+    line-height: 1.14 !important;
+    margin-top: clamp(10px, 1.6vw, 18px) !important;
+    margin-bottom: clamp(40px, 5.6vw, 72px) !important;
+  }
+
+  body.index-page .site-header .hero-actions.hero-actions-paired .action-block .cta,
+  body.index-page .site-header .hero-actions.hero-actions-paired .action-block .ghost {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    font-size: clamp(1.02rem, 1.55vw, 1.32rem) !important;
+    min-height: 66px !important;
+    line-height: 1.1 !important;
+    padding: 10px 12px !important;
+    white-space: nowrap !important;
+    word-break: keep-all !important;
+    overflow-wrap: normal !important;
+    overflow: hidden !important;
+    text-overflow: clip !important;
+  }
+
+  body.index-page .site-header .hero-actions.hero-actions-paired .action-block .hero-stats .stat {
+    font-size: clamp(2.4rem, 3.8vw, 3.1rem) !important;
+    line-height: 1.02 !important;
+  }
+
+  body.index-page .site-header .hero-actions.hero-actions-paired .action-block .hero-stats .label {
+    font-size: clamp(1.28rem, 2.2vw, 1.62rem) !important;
+    line-height: 1.12 !important;
+  }
+
+  body.index-page :is(#notes, #verse) .section-title h2 {
+    font-size: clamp(2.2rem, 4.8vw, 3.6rem) !important;
+    line-height: 1.06 !important;
+    white-space: nowrap !important;
+    word-break: keep-all !important;
+    overflow-wrap: normal !important;
+  }
+
+  body.index-page :is(#notes, #verse) .section-title p {
+    font-size: clamp(1.2rem, 2.2vw, 1.68rem) !important;
+    line-height: 1.16 !important;
+    white-space: nowrap !important;
+    word-break: keep-all !important;
+    overflow-wrap: normal !important;
+  }
+
+  body.index-page :is(#uefnCompactList, #verseCompactList) .compact-card .cta.demo-purchase {
+    font-size: clamp(1.14rem, 1.9vw, 1.42rem) !important;
+    line-height: 1.1 !important;
+    min-height: 62px !important;
+  }
+
+  body.index-page :is(#faq, #faq-en) .grid.faq {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+  }
+}
+
+/* Profile: keep UEFN/Verse published counts centered on every device */
+body.profile-page .creator-card-center,
+body.profile-page .creator-card-center .creator-publish-single,
+body.profile-page .creator-card-center .creator-publish-col,
+body.profile-page .creator-card-center .creator-publish-col strong,
+body.profile-page .creator-card-center .creator-publish-col strong span {
+  text-align: center !important;
+  justify-items: center !important;
+  align-items: center !important;
+}
+
+body.profile-page .creator-card-center .creator-publish-col strong span {
+  display: block !important;
+  width: 100% !important;
+  line-height: 1 !important;
+}
+
+/* Next Hub / Next Hub Max:
+   start summary text a bit higher under "あらすじ / ストーリー". */
+@media (width: 1024px) and (height: 600px),
+       (width: 600px) and (height: 1024px),
+       (width: 1280px) and (height: 800px),
+       (width: 800px) and (height: 1280px) {
+  body.index-page #tracks .shorts-info .note {
+    padding-top: clamp(30px, 4.2vw, 48px) !important;
+  }
+
+  body.index-page #tracks .shorts-info .note::before {
+    margin-bottom: clamp(18px, 2.6vw, 30px) !important;
   }
 }

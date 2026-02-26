@@ -113,6 +113,57 @@
       transform: translateY(-1px);
     }
 
+    /* Mobile/tablet/navigation-safe layout */
+    @media (max-width: 1280px) {
+      .latest-header .nav {
+        position: relative;
+        width: calc(100% - 10px);
+        margin: 6px auto;
+        padding: 56px 8px 8px;
+      }
+
+      .latest-header .nav-brand {
+        display: flex !important;
+        justify-content: center;
+        align-items: center;
+        position: absolute;
+        top: 8px;
+        right: 8px;
+        margin: 0;
+        z-index: 96;
+      }
+
+      .latest-header .nav-toggle {
+        display: inline-flex !important;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        border-radius: 10px;
+        border: 1px solid rgba(255, 255, 255, 0.46);
+        background: rgba(7, 12, 28, 0.86);
+        z-index: 95;
+      }
+
+      .latest-header .nav-links {
+        display: none !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+      }
+
+      .latest-header .nav-links.is-open,
+      .latest-header .nav-links.open,
+      .latest-header .nav-links.show {
+        display: grid !important;
+      }
+
+      .latest-header .nav-links a {
+        min-height: 42px;
+        padding: 8px 10px;
+        font-size: 0.88rem;
+      }
+    }
+
     .latest-wrap {
       width: min(1400px, calc(100% - 20px));
       margin: 12px auto 30px;
@@ -259,7 +310,7 @@
         radial-gradient(circle at 18% 18%, rgba(255, 79, 61, 0.26), transparent 44%),
         radial-gradient(circle at 82% 78%, rgba(77, 171, 247, 0.24), transparent 42%);
       box-shadow: 0 8px 18px rgba(10, 12, 18, 0.34), inset 0 0 0 1px rgba(255, 255, 255, 0.08);
-      font-size: clamp(1.9rem, 5vw, 3.5rem);
+      font-size: clamp(2.2rem, 5.6vw, 3.9rem);
       line-height: 1;
       letter-spacing: 0.08em;
       font-weight: 900;
@@ -286,7 +337,7 @@
     .hero-main p {
       margin: 0;
       max-width: min(100%, 1100px);
-      font-size: clamp(1.02rem, 2.1vw, 1.24rem);
+      font-size: clamp(1.12rem, 2.3vw, 1.4rem);
       line-height: 1.45;
       color: #1f2633;
       font-weight: 700;
@@ -573,16 +624,17 @@
       gap: 8px;
       margin-top: 18px;
       margin-bottom: 14px;
-      width: 100%;
-      max-width: 520px;
+      width: min(100%, 520px);
       margin-left: auto;
       margin-right: auto;
+      padding: 0 8px;
+      box-sizing: border-box;
     }
 
     .page-btn {
-      flex: 1 1 0;
-      min-width: 0;
-      max-width: 80px;
+      flex: 0 0 auto;
+      min-width: clamp(52px, 14vw, 72px);
+      max-width: clamp(72px, 18vw, 92px);
       height: 36px;
       border: 2px solid var(--nf-line);
       border-radius: 10px;
@@ -590,6 +642,10 @@
       color: #14243e;
       font-size: 0.84rem;
       font-weight: 800;
+      white-space: nowrap;
+      word-break: keep-all;
+      overflow-wrap: normal;
+      writing-mode: horizontal-tb;
       cursor: pointer;
     }
 
@@ -630,10 +686,7 @@
         padding: 8px;
       }
 
-      .latest-header .nav-links {
-        grid-template-columns: 1fr 1fr;
-        gap: 8px;
-      }
+      .latest-header .nav-links { grid-template-columns: 1fr 1fr; gap: 8px; }
 
       .latest-header .nav-links a {
         min-height: 42px;
@@ -650,7 +703,12 @@
       }
 
       .hero-main h1 {
-        font-size: clamp(1.5rem, 9vw, 2.4rem);
+        font-size: clamp(1.82rem, 9.8vw, 2.9rem);
+      }
+
+      .hero-main p.hero-lead {
+        font-size: clamp(1.06rem, 4.2vw, 1.26rem);
+        line-height: 1.62;
       }
 
       .hero-lead {
@@ -671,13 +729,295 @@
       }
 
       .board-pagination {
-        min-width: 0;
+        width: min(100%, 460px);
+        max-width: 100%;
+        gap: 6px;
+        padding: 0 6px;
+      }
+
+      .page-btn {
+        min-width: clamp(50px, 18vw, 66px);
+        max-width: clamp(66px, 22vw, 84px);
+        font-size: 0.8rem;
       }
     }
 
     @media (max-width: 430px) {
       .latest-header .nav-links {
         grid-template-columns: 1fr;
+      }
+
+      .board-pagination {
+        width: min(100%, 420px);
+        gap: 5px;
+        padding: 0 4px;
+      }
+
+      .page-btn {
+        min-width: clamp(48px, 20vw, 62px);
+        max-width: clamp(62px, 24vw, 80px);
+        font-size: 0.78rem;
+      }
+    }
+
+    @media (width: 768px) and (height: 1024px),
+           (width: 1024px) and (height: 768px),
+           (width: 744px) and (height: 1133px),
+           (width: 1133px) and (height: 744px),
+           (width: 820px) and (height: 1180px),
+           (width: 1180px) and (height: 820px),
+           (width: 834px) and (height: 1194px),
+           (width: 1194px) and (height: 834px),
+           (width: 1024px) and (height: 1366px),
+           (width: 1366px) and (height: 1024px) {
+      .latest-header .nav-links {
+        gap: 12px !important;
+      }
+
+      .latest-header .nav-links a {
+        font-size: clamp(1.08rem, 1.5vw, 1.24rem) !important;
+        min-height: 50px !important;
+        padding: 11px 18px !important;
+        white-space: nowrap !important;
+      }
+
+      .latest-header .nav-toggle {
+        width: 58px !important;
+        height: 58px !important;
+      }
+    }
+
+    @media (width: 768px) and (height: 1024px),
+           (width: 1024px) and (height: 768px),
+           (width: 820px) and (height: 1180px),
+           (width: 1180px) and (height: 820px),
+           (width: 834px) and (height: 1194px),
+           (width: 1194px) and (height: 834px),
+           (width: 1024px) and (height: 1366px),
+           (width: 1366px) and (height: 1024px) {
+      .hero-main p.hero-lead {
+        font-size: clamp(1.26rem, 2.05vw, 1.5rem);
+        line-height: 1.72;
+      }
+    }
+
+    @media (width: 768px) and (height: 1024px),
+           (width: 1024px) and (height: 768px),
+           (width: 744px) and (height: 1133px),
+           (width: 1133px) and (height: 744px),
+           (min-width: 740px) and (max-width: 780px) and (orientation: portrait),
+           (min-width: 1000px) and (max-width: 1140px) and (orientation: landscape) {
+      .hero-main h1 {
+        font-size: clamp(4.2rem, 9.8vw, 5.6rem) !important;
+        line-height: 1.02 !important;
+        letter-spacing: 0.04em !important;
+        padding: 12px 22px !important;
+      }
+
+      .hero-main p.hero-lead {
+        font-size: clamp(1.5rem, 2.7vw, 1.76rem) !important;
+        line-height: 1.8 !important;
+        width: min(100%, 980px) !important;
+        white-space: normal !important;
+      }
+    }
+
+    @media (width: 820px) and (height: 1180px),
+           (width: 1180px) and (height: 820px),
+           (width: 834px) and (height: 1194px),
+           (width: 1194px) and (height: 834px),
+           (width: 1024px) and (height: 1366px),
+           (width: 1366px) and (height: 1024px) {
+      .hero-main h1 {
+        font-size: clamp(4rem, 7.2vw, 5.4rem) !important;
+        line-height: 1.03 !important;
+        letter-spacing: 0.04em !important;
+        padding: 12px 22px !important;
+      }
+
+      .hero-main p.hero-lead {
+        font-size: clamp(1.52rem, 2.55vw, 1.9rem) !important;
+        line-height: 1.78 !important;
+      }
+
+      .board-head h2 {
+        font-size: clamp(1.7rem, 2.6vw, 2.2rem) !important;
+      }
+
+      .board-tools {
+        font-size: clamp(1.62rem, 2.45vw, 2.1rem) !important;
+      }
+
+      .board-title {
+        font-size: clamp(1.3rem, 2.05vw, 1.7rem) !important;
+        line-height: 1.5 !important;
+      }
+
+      .board-meta,
+      .board-note,
+      .board-link {
+        font-size: clamp(1.08rem, 1.6vw, 1.3rem) !important;
+        line-height: 1.65 !important;
+      }
+
+      .page-btn {
+        font-size: clamp(1rem, 1.5vw, 1.18rem) !important;
+      }
+    }
+
+    @media (width: 820px) and (height: 1180px),
+           (width: 1180px) and (height: 820px) {
+      .latest-header .nav-links {
+        gap: 12px !important;
+      }
+
+      .latest-header .nav-group {
+        gap: 12px !important;
+      }
+
+      .latest-header .nav-links a {
+        font-size: clamp(1.2rem, 1.8vw, 1.34rem) !important;
+        line-height: 1.22 !important;
+        min-height: 54px !important;
+        padding: 12px 18px !important;
+        border-radius: 14px !important;
+        white-space: nowrap !important;
+      }
+
+      .latest-header .nav-toggle {
+        width: 56px !important;
+        height: 56px !important;
+      }
+    }
+
+    @media (width: 834px) and (height: 1194px),
+           (width: 1194px) and (height: 834px),
+           (width: 1024px) and (height: 1366px),
+           (width: 1366px) and (height: 1024px) {
+      .latest-header .nav-links {
+        gap: 12px !important;
+      }
+
+      .latest-header .nav-group {
+        gap: 12px !important;
+      }
+
+      .latest-header .nav-links a {
+        font-size: clamp(1.2rem, 1.8vw, 1.34rem) !important;
+        line-height: 1.22 !important;
+        min-height: 54px !important;
+        padding: 12px 18px !important;
+        border-radius: 14px !important;
+        white-space: nowrap !important;
+      }
+
+      .latest-header .nav-toggle {
+        width: 56px !important;
+        height: 56px !important;
+      }
+    }
+
+    @media (max-width: 375px) {
+      .latest-header .nav {
+        width: calc(100% - 10px);
+        margin: 6px auto;
+        padding: 56px 8px 8px;
+      }
+
+      .latest-header .nav-brand {
+        display: flex !important;
+        justify-content: center;
+        align-items: center;
+        position: absolute;
+        top: 8px;
+        right: 8px;
+        margin: 0;
+        z-index: 96;
+      }
+
+      .latest-header .nav-toggle {
+        display: inline-flex !important;
+        align-items: center;
+        justify-content: center;
+        width: 42px;
+        height: 42px;
+        border-radius: 10px;
+        border: 1px solid rgba(255, 255, 255, 0.46);
+        background: rgba(7, 12, 28, 0.86);
+      }
+
+      .latest-header .nav-links {
+        display: none !important;
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+
+      .latest-header .nav-links.is-open,
+      .latest-header .nav-links.open,
+      .latest-header .nav-links.show {
+        display: grid !important;
+      }
+
+      .latest-header .nav-links a {
+        min-height: 44px;
+        font-size: 0.92rem;
+      }
+    }
+
+    @media (min-width: 410px) and (max-width: 430px) and (min-height: 840px) and (max-height: 920px) {
+      .latest-header {
+        z-index: 80;
+      }
+
+      .latest-header .nav {
+        position: relative;
+        width: calc(100% - 10px);
+        margin: 6px auto 10px;
+        padding: 56px 8px 12px;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+
+      .latest-header .nav-brand {
+        display: flex !important;
+        justify-content: center;
+        align-items: center;
+        min-height: 0;
+        position: absolute;
+        top: 8px;
+        right: 8px;
+        margin: 0;
+        z-index: 96;
+      }
+
+      .latest-header .nav-toggle {
+        display: inline-flex !important;
+        align-items: center;
+        justify-content: center;
+        width: 42px;
+        height: 42px;
+        border-radius: 10px;
+        border: 1px solid rgba(255, 255, 255, 0.46);
+        background: rgba(7, 12, 28, 0.86);
+        position: relative;
+        z-index: 90;
+      }
+
+      .latest-header .nav-links {
+        display: none !important;
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+
+      .latest-header .nav-links.is-open,
+      .latest-header .nav-links.open,
+      .latest-header .nav-links.show {
+        display: grid !important;
+      }
+
+      .latest-wrap {
+        margin-top: 16px;
       }
     }
 
@@ -691,6 +1031,68 @@
         animation: none !important;
       }
     }
+
+    /* Final lock: keep "最新情報" heading and lead clearly large */
+    .latest-live-page .hero-main h1 {
+      font-size: clamp(2.6rem, 6.2vw, 4.4rem) !important;
+      line-height: 1.04 !important;
+    }
+
+    .latest-live-page .hero-main p.hero-lead {
+      font-size: clamp(1.28rem, 2.8vw, 1.8rem) !important;
+      line-height: 1.74 !important;
+    }
+
+    @media (max-width: 640px) {
+      .latest-live-page .hero-main h1 {
+        font-size: clamp(2.1rem, 10.2vw, 3.2rem) !important;
+      }
+
+      .latest-live-page .hero-main p.hero-lead {
+        font-size: clamp(1.14rem, 4.8vw, 1.42rem) !important;
+        line-height: 1.64 !important;
+      }
+    }
+
+    /* Asus Zenbook Fold only: keep iPad-like layout and guarantee scroll past pagination */
+    @media (width: 853px) and (height: 1280px),
+           (width: 1280px) and (height: 853px),
+           (min-width: 840px) and (max-width: 860px) and (min-height: 1260px) and (max-height: 1300px),
+           (min-width: 1260px) and (max-width: 1300px) and (min-height: 840px) and (max-height: 860px) {
+      html,
+      body.latest-live-page {
+        height: auto !important;
+        min-height: 100% !important;
+        max-height: none !important;
+        overflow-y: auto !important;
+        overflow-x: hidden !important;
+        -webkit-overflow-scrolling: touch !important;
+      }
+
+      body.latest-live-page {
+        padding-bottom: clamp(180px, 18vh, 280px) !important;
+      }
+
+      .latest-wrap {
+        margin-bottom: clamp(120px, 13vh, 200px) !important;
+        padding-bottom: clamp(80px, 9vh, 140px) !important;
+      }
+
+      .board-shell {
+        overflow: visible !important;
+        padding-bottom: clamp(90px, 10vh, 150px) !important;
+      }
+
+      .board-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      }
+
+      .board-pagination {
+        margin-bottom: 0 !important;
+        padding-bottom: clamp(70px, 8vh, 120px) !important;
+      }
+    }
+
   </style>
 </head>
 <body class="latest-live-page">
@@ -718,7 +1120,7 @@
     <section class="hero-canvas" aria-label="最新情報ヘッダー">
       <div class="hero-main">
         <h1>最新情報</h1>
-        <p class="hero-lead">Fortnite（フォートナイト）のアップデート関連および有益な情報を掲載しています。</p>
+        <p class="hero-lead">Fortnite（フォートナイト）のアップデート関連<wbr>および有益な情報を掲載しています。</p>
       </div>
     </section>
 
@@ -749,6 +1151,38 @@
 
   <script>
     (function () {
+      function enforceLatestNavVisibility() {
+        const mobile = window.innerWidth <= 1280;
+        const nav = document.querySelector(".latest-header .nav");
+        const brand = document.querySelector(".latest-header .nav-brand");
+        const toggle = document.querySelector(".latest-header .nav-toggle");
+        const links = document.getElementById("navLinks");
+        if (!nav || !brand || !toggle || !links) return;
+
+        if (mobile) {
+          nav.style.position = "relative";
+          nav.style.paddingTop = "56px";
+          brand.style.display = "flex";
+          brand.style.position = "absolute";
+          brand.style.top = "8px";
+          brand.style.right = "8px";
+          brand.style.zIndex = "96";
+          toggle.style.display = "inline-flex";
+        } else {
+          nav.style.paddingTop = "";
+          brand.style.display = "none";
+          brand.style.position = "";
+          brand.style.top = "";
+          brand.style.right = "";
+          brand.style.zIndex = "";
+          toggle.style.display = "";
+          links.classList.remove("is-open", "open", "show");
+        }
+      }
+
+      enforceLatestNavVisibility();
+      window.addEventListener("resize", enforceLatestNavVisibility);
+
       const menuLinks = Array.from(document.querySelectorAll(".latest-header .nav-links a"));
       menuLinks.forEach((link, index) => {
         const baseHue = (index * 72 + 28) % 360;
@@ -862,14 +1296,16 @@
           pagination.innerHTML = "";
           return;
         }
-        const PAGE_SLOTS = 4;
+        const viewport = window.innerWidth || document.documentElement.clientWidth || 430;
+        const PAGE_SLOTS = viewport <= 375 ? 2 : viewport <= 430 ? 3 : viewport <= 640 ? 4 : 5;
+        const startPage = Math.max(1, Math.min(
+          currentPage - Math.floor(PAGE_SLOTS / 2),
+          totalPages - PAGE_SLOTS + 1
+        ));
+        const endPage = Math.min(totalPages, startPage + PAGE_SLOTS - 1);
         let html = '<button class="page-btn" data-page="' + (currentPage - 1) + '"' + (currentPage === 1 ? ' disabled' : '') + '>前へ</button>';
-        for (let i = 1; i <= PAGE_SLOTS; i += 1) {
-          if (i <= totalPages) {
-            html += '<button class="page-btn' + (i === currentPage ? ' is-active' : '') + '" data-page="' + i + '">' + i + '</button>';
-          } else {
-            html += '<span class="page-btn ghost" aria-hidden="true"></span>';
-          }
+        for (let i = startPage; i <= endPage; i += 1) {
+          html += '<button class="page-btn' + (i === currentPage ? ' is-active' : '') + '" data-page="' + i + '">' + i + '</button>';
         }
         html += '<button class="page-btn" data-page="' + (currentPage + 1) + '"' + (currentPage === totalPages ? ' disabled' : '') + '>次へ</button>';
         pagination.innerHTML = html;
@@ -958,6 +1394,14 @@
       window.addEventListener("storage", function (event) {
         if (!event.key || (event.key !== BOARD_KEY_V2 && event.key !== TOP_IMAGES_KEY)) return;
         refreshFromStorage();
+      });
+
+      let resizeTimer = null;
+      window.addEventListener("resize", function () {
+        window.clearTimeout(resizeTimer);
+        resizeTimer = window.setTimeout(function () {
+          render(allItems);
+        }, 120);
       });
 
       window.setInterval(refreshFromStorage, 2000);

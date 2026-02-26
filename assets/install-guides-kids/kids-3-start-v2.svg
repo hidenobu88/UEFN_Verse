@@ -14,7 +14,7 @@
 
   <text x="600" y="100" text-anchor="middle" fill="#d8b4fe" font-family="Arial, sans-serif" font-size="56" font-weight="700">3. 起動してチェック</text>
 
-  <g fill="#ede9fe" font-family="Arial, sans-serif" font-size="36" text-anchor="middle">
+  <g fill="#ede9fe" font-family="Arial, sans-serif" font-size="40" text-anchor="middle">
     <text x="600" y="220">・ログインできた</text>
     <text x="600" y="300">・更新が終わった</text>
     <text x="600" y="380">・ホーム画面まで進めた</text>

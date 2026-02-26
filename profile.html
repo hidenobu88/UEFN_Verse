@@ -5,57 +5,200 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>プロフィール | UEFN & Verse Studio</title>
   <link rel="stylesheet" href="styles.css" />
+  <style>
+    .profile-inline-menu {
+      display: none;
+    }
+
+    .profile-page .creator-card h2,
+    .profile-page .creator-islands h2 {
+      text-align: center !important;
+      justify-content: center !important;
+      margin-left: auto !important;
+      margin-right: auto !important;
+    }
+
+    .profile-page .creator-card-center {
+      text-align: center !important;
+    }
+
+    .profile-page .creator-card-center .creator-publish-single,
+    .profile-page .creator-card-center .creator-publish-col,
+    .profile-page .creator-card-center .creator-publish-col strong {
+      display: grid !important;
+      place-items: center !important;
+      justify-items: center !important;
+      align-items: center !important;
+      text-align: center !important;
+      width: 100% !important;
+    }
+
+    .profile-page .creator-card-center .creator-publish-col strong span {
+      display: block !important;
+      width: 100% !important;
+      text-align: center !important;
+      line-height: 1 !important;
+    }
+
+    /* iPhone 12 Pro / 14 Pro Max / iPad mini ～ Nest Hub Max */
+    @media (max-width: 1280px) {
+      .profile-page .creator-hero-cover {
+        position: relative !important;
+        overflow: visible !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        gap: 12px !important;
+      }
+
+      .profile-inline-menu-wrap {
+        position: static !important;
+        display: block !important;
+        width: 100% !important;
+        margin: 0 !important;
+      }
+
+      .profile-inline-menu {
+        display: flex !important;
+        justify-content: center !important;
+        align-items: center !important;
+        width: min(96%, 980px) !important;
+        margin: 0 auto !important;
+        position: relative !important;
+        z-index: 120 !important;
+      }
+
+      .profile-inline-menu-toggle {
+        display: inline-flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: center !important;
+        width: 62px !important;
+        height: 62px !important;
+        min-height: 62px !important;
+        border-radius: 12px !important;
+        border: 1px solid rgba(255,255,255,0.46) !important;
+        background: rgba(7,12,28,0.92) !important;
+        gap: 6px !important;
+        padding: 0 !important;
+        box-sizing: border-box !important;
+        line-height: 1 !important;
+        transform: none !important;
+        cursor: pointer !important;
+        z-index: 121 !important;
+        color: #f4f8ff !important;
+      }
+
+      .profile-inline-menu-toggle span {
+        display: block !important;
+        width: 26px !important;
+        height: 3px !important;
+        margin: 0 !important;
+        background: #f4f8ff !important;
+        border-radius: 999px !important;
+        line-height: 0 !important;
+      }
+
+      .profile-page .creator-mobile-toggle {
+        display: none !important;
+      }
+
+      .profile-page .creator-cover-menu,
+      .profile-page .creator-cover-menu.split {
+        display: none !important;
+        position: static !important;
+        transform: none !important;
+        margin: 0 auto 14px !important;
+        padding-top: 0 !important;
+        width: min(96%, 980px) !important;
+        max-width: 100% !important;
+        background: transparent !important;
+        border: 0 !important;
+        box-shadow: none !important;
+      }
+
+      .profile-page .creator-cover-menu.is-open,
+      .profile-page .creator-cover-menu.split.is-open {
+        display: grid !important;
+      }
+
+      .profile-page .creator-cover-menu.split .creator-menu-col,
+      .profile-page .creator-cover-menu.split .creator-menu-col:first-child,
+      .profile-page .creator-cover-menu.split .creator-menu-col:last-child {
+        width: 100% !important;
+        justify-self: center !important;
+      }
+
+      .profile-page .creator-cover-menu a {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        width: min(100%, 320px) !important;
+        font-size: clamp(1.24rem, 1.9vw, 1.48rem) !important;
+        min-height: 62px !important;
+        padding: 0 18px !important;
+        line-height: 1.02 !important;
+        box-sizing: border-box !important;
+        white-space: nowrap !important;
+      }
+
+      .profile-page .creator-hero-inner {
+        margin-top: 10px !important;
+      }
+    }
+
+    /* Asus Zenbook Fold only: final scroll reachability lock (100% zoom) */
+    @media (width: 853px) and (height: 1280px),
+           (width: 1280px) and (height: 853px) {
+      html,
+      body.profile-page {
+        height: auto !important;
+        min-height: 100% !important;
+        max-height: none !important;
+        overflow-y: auto !important;
+        overflow-x: hidden !important;
+        -webkit-overflow-scrolling: touch !important;
+      }
+
+      body.profile-page {
+        padding-bottom: clamp(140px, 15vh, 220px) !important;
+      }
+
+      .creator-main,
+      .creator-hero,
+      .creator-sections,
+      .creator-islands,
+      .creator-card,
+      .creator-stats-layout {
+        height: auto !important;
+        min-height: 0 !important;
+        max-height: none !important;
+        overflow: visible !important;
+      }
+    }
+
+    @media (min-width: 840px) and (max-width: 860px) and (min-height: 1260px) and (max-height: 1300px),
+           (min-width: 1260px) and (max-width: 1300px) and (min-height: 840px) and (max-height: 860px) {
+      body.profile-page {
+        padding-bottom: clamp(180px, 18vh, 280px) !important;
+      }
+
+      .creator-main {
+        margin-bottom: clamp(100px, 11vh, 170px) !important;
+      }
+    }
+  </style>
 </head>
 <body class="profile-page profile-creator">
   <main class="creator-main">
     <section class="creator-hero">
       <div class="creator-hero-cover">
-        <div class="creator-cover-illust" aria-hidden="true">
-          <svg viewBox="0 0 160 160" role="img" aria-hidden="true">
-            <defs>
-              <linearGradient id="codeGlow" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stop-color="#7aa3ff" />
-                <stop offset="1" stop-color="#7affd9" />
-              </linearGradient>
-            </defs>
-            <rect x="12" y="12" width="136" height="136" rx="22" fill="rgba(255,255,255,0.08)" stroke="url(#codeGlow)" stroke-width="3"/>
-            <path d="M60 52 L36 80 L60 108" fill="none" stroke="url(#codeGlow)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M100 52 L124 80 L100 108" fill="none" stroke="url(#codeGlow)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M72 44 L88 116" fill="none" stroke="url(#codeGlow)" stroke-width="6" stroke-linecap="round"/>
-            <circle cx="40" cy="32" r="4" fill="#7aa3ff"/>
-            <circle cx="120" cy="128" r="4" fill="#7affd9"/>
-          </svg>
-        </div>
-        <div class="creator-cover-illust creator-cover-illust-alt" aria-hidden="true">
-          <svg viewBox="0 0 160 160" role="img" aria-hidden="true">
-            <defs>
-              <linearGradient id="codeGlowAlt" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stop-color="#ffd36e" />
-                <stop offset="1" stop-color="#ff8aa8" />
-              </linearGradient>
-            </defs>
-            <rect x="14" y="18" width="132" height="124" rx="22" fill="rgba(255,255,255,0.08)" stroke="url(#codeGlowAlt)" stroke-width="3"/>
-            <circle cx="44" cy="48" r="6" fill="#ffd36e"/>
-            <circle cx="80" cy="48" r="6" fill="#ff8aa8"/>
-            <circle cx="116" cy="48" r="6" fill="#ffd36e"/>
-            <rect x="36" y="74" width="88" height="10" rx="5" fill="url(#codeGlowAlt)"/>
-            <rect x="36" y="94" width="64" height="10" rx="5" fill="url(#codeGlowAlt)"/>
-            <rect x="36" y="114" width="76" height="10" rx="5" fill="url(#codeGlowAlt)"/>
-          </svg>
-        </div>
-        <div class="creator-cover-illust creator-cover-illust-alt2" aria-hidden="true">
-          <svg viewBox="0 0 160 160" role="img" aria-hidden="true">
-            <defs>
-              <linearGradient id="codeGlowAlt2" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stop-color="#9cf7ff" />
-                <stop offset="1" stop-color="#b4ff9c" />
-              </linearGradient>
-            </defs>
-            <rect x="18" y="20" width="124" height="120" rx="20" fill="rgba(255,255,255,0.07)" stroke="url(#codeGlowAlt2)" stroke-width="3"/>
-            <path d="M48 60 L36 80 L48 100" fill="none" stroke="url(#codeGlowAlt2)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M112 60 L124 80 L112 100" fill="none" stroke="url(#codeGlowAlt2)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-            <rect x="54" y="114" width="52" height="8" rx="4" fill="url(#codeGlowAlt2)"/>
-          </svg>
+        <div class="profile-inline-menu-wrap">
+          <div class="profile-inline-menu">
+            <button id="profileInlineMenuToggle" class="profile-inline-menu-toggle" type="button" aria-controls="creatorCoverMenu" aria-expanded="false" title="メニュー">
+              <span></span><span></span><span></span>
+            </button>
+          </div>
         </div>
         <div id="creatorCoverMenu" class="creator-cover-menu split">
           <div class="creator-menu-col">
@@ -68,12 +211,6 @@
             <a class="menu-4" href="basic-info.html">基本情報</a>
             <a class="menu-5" href="temp-5.html">最新情報</a>
           </div>
-        </div>
-        <div class="creator-cover-title">CREATOR PROFILE</div>
-        <div class="creator-mobile-title" aria-hidden="true">
-          <span class="creator-mobile-left">CREATOR</span>
-          <span class="creator-mobile-star">✦</span>
-          <span class="creator-mobile-right">PROFILE</span>
         </div>
         <button class="creator-mobile-toggle" type="button" aria-expanded="false" aria-controls="creatorCoverMenu">
           <span></span><span></span><span></span>
@@ -228,7 +365,7 @@
               <path d="M82 38 L38 82" stroke="url(#xGrad)" stroke-width="8" stroke-linecap="round"/>
             </svg>
           </div>
-          <h3 class="sns-title">X /Twitter</h3>
+          <h3 class="sns-title">X / Twitter</h3>
           <div class="island-links">
             <a class="is-hidden" href="#" data-sns-link="1">リンク 1</a>
             <a class="is-hidden" href="#" data-sns-link="2">リンク 2</a>
@@ -281,5 +418,30 @@
 
   </main>
   <script src="app.js"></script>
+  <script>
+    (function () {
+      const inlineToggle = document.getElementById("profileInlineMenuToggle");
+      const menu = document.getElementById("creatorCoverMenu");
+      if (!inlineToggle || !menu) return;
+
+      const apply = () => {
+        const mobile = (window.innerWidth || document.documentElement.clientWidth || 9999) <= 1280;
+        inlineToggle.style.display = mobile ? "inline-flex" : "none";
+        if (!mobile) {
+          menu.classList.remove("is-open");
+          inlineToggle.setAttribute("aria-expanded", "false");
+        }
+      };
+
+      const toggleMenu = function () {
+        const isOpen = menu.classList.toggle("is-open");
+        inlineToggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
+      };
+
+      inlineToggle.addEventListener("click", toggleMenu);
+      apply();
+      window.addEventListener("resize", apply);
+    })();
+  </script>
 </body>
 </html>

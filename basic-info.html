@@ -339,27 +339,36 @@
 
     .topics {
       display: grid;
-      gap: 14px;
+      gap: 0;
+      min-width: 0;
     }
 
     .feature-gallery {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 10px;
+      gap: 0;
+      align-items: stretch;
+      min-width: 0;
     }
 
     .feature-card {
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      border-radius: 12px;
+      border: 0;
+      border-radius: 0;
       overflow: hidden;
       background: rgba(8, 16, 28, 0.84);
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
     }
 
 
     .feature-card img {
       width: 100%;
       height: auto;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
       display: block;
+      flex: 0 0 auto;
     }
 
     .feature-graphic {
@@ -392,6 +401,11 @@
       gap: 12px;
       scroll-margin-top: 90px;
       box-shadow: 0 14px 28px rgba(0, 0, 0, 0.26);
+      min-width: 0;
+    }
+
+    .topics > .topic {
+      margin-top: 14px;
     }
 
     .topic-head {
@@ -419,6 +433,11 @@
       font-size: 1.5rem;
       letter-spacing: 0.03em;
       color: #ffffff;
+      text-align: center;
+    }
+
+    .topic-head > div {
+      text-align: center;
     }
 
     .topic-sub {
@@ -449,264 +468,6 @@
       overflow: hidden;
       width: 100%;
       margin-inline: 0;
-    }
-
-    .roadmap-ui {
-      display: grid;
-      grid-template-columns: auto auto minmax(0, 1fr) auto auto;
-      gap: 12px;
-      align-items: center;
-      margin-bottom: 6px;
-      min-width: 0;
-    }
-
-    .roadmap-tv {
-      min-height: 62px;
-      border-radius: 14px;
-      border: 2px solid rgba(132, 229, 255, 0.86);
-      background:
-        radial-gradient(circle at 16% 50%, rgba(91, 225, 255, 0.18), transparent 34%),
-        radial-gradient(circle at 84% 50%, rgba(255, 151, 102, 0.16), transparent 34%),
-        linear-gradient(145deg, rgba(7, 17, 34, 0.98), rgba(13, 33, 62, 0.96));
-      box-shadow:
-        inset 0 0 0 2px rgba(165, 236, 255, 0.28),
-        inset 0 -10px 28px rgba(5, 15, 31, 0.55),
-        0 12px 22px rgba(0, 0, 0, 0.38);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .roadmap-tv::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(90deg, rgba(7, 16, 32, 0.52) 0%, rgba(7, 16, 32, 0.02) 14%, rgba(7, 16, 32, 0.02) 86%, rgba(7, 16, 32, 0.52) 100%);
-      pointer-events: none;
-      z-index: 2;
-    }
-
-    .roadmap-tv-scroll {
-      position: absolute;
-      left: 0;
-      right: 0;
-      top: 0;
-      bottom: 0;
-      display: flex;
-      align-items: center;
-      overflow: hidden;
-      z-index: 1;
-      pointer-events: none;
-    }
-
-    .roadmap-tv-track {
-      display: inline-flex;
-      align-items: center;
-      gap: 56px;
-      white-space: nowrap;
-      min-width: max-content;
-      padding-left: 100%;
-      animation: roadmapTickerLoop 120s linear infinite;
-    }
-
-    .roadmap-tv-track span {
-      color: #ddf7ff;
-      font-size: clamp(1.5rem, 3.4vw, 2.2rem);
-      font-weight: 800;
-      letter-spacing: 0.14em;
-      text-transform: none;
-      line-height: 1;
-      text-shadow: 0 0 12px rgba(122, 224, 255, 0.62);
-      white-space: nowrap;
-      flex: 0 0 auto;
-    }
-
-    @keyframes roadmapTickerLoop {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
-    }
-
-    .roadmap-pad {
-      width: 96px;
-      height: 62px;
-      border-radius: 24px;
-      border: 2px solid rgba(161, 220, 255, 0.78);
-      background:
-        radial-gradient(circle at 28% 50%, rgba(170, 233, 255, 0.28) 0 8px, transparent 9px),
-        radial-gradient(circle at 72% 38%, rgba(255, 196, 139, 0.38) 0 4px, transparent 5px),
-        radial-gradient(circle at 79% 50%, rgba(255, 196, 139, 0.38) 0 4px, transparent 5px),
-        radial-gradient(circle at 72% 62%, rgba(255, 196, 139, 0.38) 0 4px, transparent 5px),
-        radial-gradient(circle at 65% 50%, rgba(255, 196, 139, 0.38) 0 4px, transparent 5px),
-        linear-gradient(145deg, rgba(13, 26, 45, 0.98), rgba(20, 45, 74, 0.96));
-      position: relative;
-      box-shadow: inset 0 0 0 1px rgba(211, 241, 255, 0.22), 0 10px 18px rgba(0, 0, 0, 0.34);
-    }
-
-    .roadmap-pad::before,
-    .roadmap-pad::after {
-      content: "";
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-    }
-
-    .roadmap-pad::before {
-      left: 11px;
-      width: 24px;
-      height: 24px;
-      border-radius: 6px;
-      background:
-        linear-gradient(0deg, transparent 9px, #c9efff 9px 15px, transparent 15px),
-        linear-gradient(90deg, transparent 9px, #c9efff 9px 15px, transparent 15px);
-      opacity: 0.88;
-      box-shadow: 0 0 8px rgba(152, 223, 255, 0.5);
-    }
-
-    .roadmap-pad::after {
-      left: 42px;
-      width: 12px;
-      height: 12px;
-      border-radius: 50%;
-      background: #d8f7ff;
-      box-shadow:
-        0 0 8px rgba(152, 223, 255, 0.5),
-        0 14px 0 -1px rgba(216, 247, 255, 0.9);
-      opacity: 0.9;
-    }
-
-    .roadmap-keys {
-      width: 180px;
-      height: 62px;
-      border-radius: 12px;
-      border: 2px solid rgba(161, 220, 255, 0.78);
-      background:
-        linear-gradient(145deg, rgba(12, 24, 42, 0.98), rgba(21, 43, 71, 0.96));
-      box-shadow: inset 0 0 0 1px rgba(211, 241, 255, 0.22), 0 10px 18px rgba(0, 0, 0, 0.34);
-      position: relative;
-      display: grid;
-      place-items: center;
-    }
-
-    .roadmap-keys::before {
-      content: "W   A   S   D";
-      position: absolute;
-      top: 8px;
-      left: 10px;
-      right: 10px;
-      height: 22px;
-      border-radius: 6px;
-      border: 1px solid rgba(172, 229, 255, 0.46);
-      background:
-        repeating-linear-gradient(
-          90deg,
-          rgba(168, 226, 255, 0.18) 0 18px,
-          rgba(11, 21, 37, 0.9) 18px 22px
-        );
-      color: #dff6ff;
-      font-size: 0.58rem;
-      font-weight: 800;
-      letter-spacing: 0.22em;
-      line-height: 22px;
-      text-align: center;
-      text-shadow: 0 0 6px rgba(141, 221, 255, 0.45);
-      box-sizing: border-box;
-    }
-
-    .roadmap-keys::after {
-      content: "SPACE";
-      position: absolute;
-      left: 26px;
-      right: 26px;
-      bottom: 8px;
-      height: 18px;
-      border-radius: 6px;
-      border: 1px solid rgba(172, 229, 255, 0.46);
-      background: rgba(169, 226, 255, 0.14);
-      color: #dff6ff;
-      font-size: 0.56rem;
-      font-weight: 800;
-      letter-spacing: 0.16em;
-      line-height: 18px;
-      text-align: center;
-      text-shadow: 0 0 6px rgba(141, 221, 255, 0.45);
-      box-sizing: border-box;
-    }
-
-    .roadmap-mouse {
-      width: 58px;
-      height: 62px;
-      border-radius: 28px;
-      border: 2px solid rgba(161, 220, 255, 0.78);
-      background:
-        radial-gradient(circle at 50% 28%, rgba(224, 249, 255, 0.3) 0 6px, transparent 7px),
-        linear-gradient(145deg, rgba(12, 24, 42, 0.98), rgba(21, 43, 71, 0.96));
-      box-shadow: inset 0 0 0 1px rgba(211, 241, 255, 0.22), 0 10px 18px rgba(0, 0, 0, 0.34);
-      position: relative;
-    }
-
-    .roadmap-mouse::before {
-      content: "";
-      position: absolute;
-      top: 11px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 2px;
-      height: 16px;
-      border-radius: 999px;
-      background: rgba(215, 246, 255, 0.9);
-      box-shadow: 0 0 8px rgba(152, 223, 255, 0.48);
-      opacity: 0.92;
-    }
-
-    .roadmap-mouse::after {
-      content: "";
-      position: absolute;
-      top: 7px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 22px;
-      height: 24px;
-      border-bottom: 1px solid rgba(173, 231, 255, 0.45);
-      border-radius: 10px;
-      opacity: 0.85;
-    }
-
-    .roadmap-headphones {
-      width: 142px;
-      height: 62px;
-      border-radius: 14px;
-      border: 2px solid rgba(161, 220, 255, 0.78);
-      background:
-        linear-gradient(145deg, rgba(12, 24, 42, 0.98), rgba(21, 43, 71, 0.96));
-      box-shadow: inset 0 0 0 1px rgba(211, 241, 255, 0.22), 0 10px 18px rgba(0, 0, 0, 0.34);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .roadmap-headphones::before {
-      content: "";
-      position: absolute;
-      left: 32px;
-      right: 32px;
-      top: 8px;
-      height: 24px;
-      border: 3px solid rgba(214, 247, 255, 0.82);
-      border-bottom: none;
-      border-radius: 26px 26px 0 0;
-      box-shadow: 0 0 8px rgba(152, 223, 255, 0.42);
-    }
-
-    .roadmap-headphones::after {
-      content: "";
-      position: absolute;
-      left: 18px;
-      right: 18px;
-      bottom: 8px;
-      height: 24px;
-      background:
-        radial-gradient(circle at 18% 50%, rgba(215, 246, 255, 0.9) 0 8px, rgba(215, 246, 255, 0.2) 9px, transparent 12px),
-        radial-gradient(circle at 82% 50%, rgba(215, 246, 255, 0.9) 0 8px, rgba(215, 246, 255, 0.2) 9px, transparent 12px),
-        linear-gradient(90deg, transparent 0 36%, rgba(215, 246, 255, 0.45) 36% 64%, transparent 64% 100%);
-      border-radius: 999px;
     }
 
     .roadmap h2 {
@@ -741,19 +502,6 @@
         linear-gradient(145deg, rgba(10, 24, 42, 0.95), rgba(16, 37, 63, 0.93)),
         repeating-linear-gradient(90deg, rgba(132, 206, 255, 0.08) 0 10px, rgba(132, 206, 255, 0) 10px 20px);
       box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
-    }
-
-    @media (max-width: 860px) {
-      .roadmap-ui {
-        grid-template-columns: 1fr;
-      }
-
-      .roadmap-pad,
-      .roadmap-keys,
-      .roadmap-mouse,
-      .roadmap-headphones {
-        width: 100%;
-      }
     }
 
     .micro-steps {
@@ -863,7 +611,31 @@
       font-weight: 700;
     }
 
+    .only-se {
+      display: none;
+    }
+
+    .not-se {
+      display: inline;
+    }
+
+    .quick-jump-pc {
+      display: inline;
+    }
+
+    .quick-jump-nonpc {
+      display: none;
+    }
+
     @media (max-width: 1100px) {
+      .quick-jump-pc {
+        display: none;
+      }
+
+      .quick-jump-nonpc {
+        display: inline;
+      }
+
       .sns-main {
         width: min(1200px, calc(100% - 16px));
       }
@@ -903,17 +675,6 @@
 
       .feature-gallery {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-
-      .roadmap-ui {
-        grid-template-columns: 1fr;
-      }
-
-      .roadmap-pad,
-      .roadmap-keys,
-      .roadmap-mouse,
-      .roadmap-headphones {
-        width: 100%;
       }
 
       .topics {
@@ -997,6 +758,28 @@
         width: min(100%, 260px);
         height: auto;
       }
+
+      .quick-nav {
+        padding: 12px !important;
+        gap: 10px !important;
+      }
+
+      .quick-nav h2 {
+        font-size: clamp(1.32rem, 5vw, 1.7rem) !important;
+      }
+
+      .quick-links {
+        gap: 10px !important;
+      }
+
+      .quick-link {
+        min-height: 52px !important;
+        width: 100% !important;
+        padding: 0 14px !important;
+        font-size: clamp(1.02rem, 3.9vw, 1.2rem) !important;
+        line-height: 1.22 !important;
+        white-space: nowrap !important;
+      }
     }
 
     @media (max-width: 900px) {
@@ -1038,8 +821,7 @@
       .hero,
       .topic-head,
       .feature-gallery,
-      .micro-steps,
-      .roadmap-ui {
+      .micro-steps {
         grid-template-columns: 1fr;
       }
 
@@ -1055,11 +837,6 @@
       .hero-brand-logo {
         width: min(100%, 240px);
         height: auto;
-      }
-
-      .roadmap-tv-track {
-        gap: 24px;
-        animation-duration: 180s;
       }
 
       .roadmap-lead {
@@ -1091,6 +868,215 @@
         font-size: 0.95rem;
         line-height: 1.7;
       }
+
+      .quick-nav {
+        padding: 10px !important;
+      }
+
+      .quick-links {
+        gap: 8px !important;
+      }
+
+      .quick-link {
+        min-height: 50px !important;
+        padding: 0 12px !important;
+        font-size: clamp(0.98rem, 4.2vw, 1.1rem) !important;
+      }
+    }
+
+    @media (width: 390px) and (height: 844px) and (orientation: portrait),
+           (width: 430px) and (height: 932px) and (orientation: portrait) {
+      .sns-main {
+        width: 100%;
+        margin: 14px 0 28px;
+      }
+
+      .topics {
+        gap: 0;
+        margin: 0;
+      }
+
+      .feature-gallery {
+        gap: 0;
+        margin: 0;
+      }
+    }
+
+    @media (width: 412px) and (height: 915px) and (orientation: portrait) {
+      .sns-main {
+        width: 100%;
+        margin: 14px 0 28px;
+      }
+
+      .topics {
+        gap: 0;
+        margin: 0;
+      }
+
+      .feature-gallery {
+        gap: 0;
+        margin: 0;
+      }
+    }
+
+    @media only screen
+      and (device-width: 414px)
+      and (device-height: 896px)
+      and (-webkit-device-pixel-ratio: 2)
+      and (orientation: portrait) {
+      .sns-main {
+        width: 100%;
+        margin: 14px 0 28px;
+      }
+
+      .topics {
+        gap: 0;
+        margin: 0;
+      }
+
+      .feature-gallery {
+        gap: 0;
+        margin: 0;
+      }
+
+      .feature-card {
+        border: 0;
+        border-radius: 0;
+      }
+
+      .hanging-quote {
+        padding: 28px 8px 24px;
+      }
+
+      #basic-fortnite .topic-head,
+      #basic-uefn .topic-head,
+      #basic-verse .topic-head {
+        text-align: center;
+        justify-items: center;
+      }
+
+      #basic-fortnite .topic-head h3,
+      #basic-uefn .topic-head h3,
+      #basic-verse .topic-head h3 {
+        text-align: center;
+      }
+
+      .hanging-quote p {
+        font-size: clamp(1.12rem, 4.8vw, 1.28rem) !important;
+        line-height: 1.4;
+        white-space: nowrap !important;
+        letter-spacing: 0;
+      }
+
+      .hanging-quote .jp {
+        font-size: clamp(0.98rem, 4.2vw, 1.14rem) !important;
+        line-height: 1.4;
+        white-space: nowrap !important;
+        letter-spacing: 0;
+      }
+    }
+
+    @media (max-width: 375px) {
+      .topics {
+        margin-left: -4px;
+        margin-right: -4px;
+        gap: 0;
+      }
+
+      .feature-gallery {
+        gap: 0;
+        width: calc(100% + 8px);
+        margin-left: -4px;
+        margin-right: -4px;
+        background: #fff;
+      }
+
+      .feature-card {
+        background: #fff;
+        border: 0;
+        border-radius: 0;
+      }
+
+      .feature-card img {
+        width: 100%;
+        height: auto;
+        object-fit: contain;
+        display: block;
+      }
+
+      .hero-panel-card {
+        text-align: center;
+      }
+
+      .hero-kicker,
+      .hero h1 {
+        text-align: center;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .hero-kicker {
+        text-transform: none;
+      }
+
+      .roadmap h2 {
+        font-size: 1.38rem;
+        white-space: nowrap;
+        letter-spacing: 0;
+        padding: 12px 10px;
+      }
+
+      .roadmap-lead {
+        font-size: 0.98rem;
+        line-height: 1.56;
+      }
+
+      #basic-fortnite .topic-head,
+      #basic-uefn .topic-head,
+      #basic-verse .topic-head {
+        text-align: center;
+        justify-items: center;
+      }
+
+      #basic-fortnite .topic-head h3,
+      #basic-uefn .topic-head h3,
+      #basic-verse .topic-head h3 {
+        text-align: center;
+      }
+
+      .hanging-quote {
+        padding: 28px 8px 24px;
+      }
+
+      .hanging-quote::before,
+      .hanging-quote::after {
+        left: 8px;
+        right: 8px;
+        height: 8px;
+      }
+
+      .hanging-quote p {
+        font-size: clamp(0.96rem, 4.2vw, 1.08rem) !important;
+        line-height: 1.4;
+        white-space: nowrap !important;
+        letter-spacing: 0;
+      }
+
+      .hanging-quote .jp {
+        font-size: clamp(0.84rem, 3.8vw, 0.98rem) !important;
+        margin-top: 8px;
+        line-height: 1.4;
+        white-space: nowrap !important;
+        letter-spacing: 0;
+      }
+
+      .only-se {
+        display: inline !important;
+      }
+
+      .not-se {
+        display: none !important;
+      }
     }
 
     @media (max-width: 1100px) {
@@ -1119,6 +1105,747 @@
         word-break: break-word;
       }
     }
+
+    .hanging-quote p {
+      font-size: clamp(1.2rem, 3.9vw, 2.7rem) !important;
+      line-height: 1.45;
+      white-space: nowrap !important;
+      letter-spacing: 0.02em;
+    }
+
+    .hanging-quote .jp {
+      font-size: clamp(1.05rem, 3.1vw, 1.95rem) !important;
+      line-height: 1.5;
+      white-space: nowrap !important;
+      letter-spacing: 0.01em;
+    }
+
+    @media (width: 768px) and (height: 1024px),
+           (width: 1024px) and (height: 768px),
+           (width: 744px) and (height: 1133px),
+           (width: 1133px) and (height: 744px),
+           (width: 820px) and (height: 1180px),
+           (width: 1180px) and (height: 820px),
+           (width: 834px) and (height: 1194px),
+           (width: 1194px) and (height: 834px),
+           (width: 1024px) and (height: 1366px),
+           (width: 1366px) and (height: 1024px) {
+      .sns-main {
+        width: 100%;
+        margin: 14px 0 28px;
+      }
+
+      .topics,
+      .feature-gallery {
+        margin: 0;
+        gap: 0;
+      }
+
+      .feature-card {
+        margin: 0;
+      }
+
+      .feature-card img {
+        display: block;
+        width: 100%;
+      }
+
+      .quick-nav {
+        padding: 16px !important;
+        gap: 14px !important;
+        overflow: hidden !important;
+      }
+
+      .quick-nav h2 {
+        font-size: clamp(1.7rem, 2.6vw, 2.2rem) !important;
+        line-height: 1.2 !important;
+        white-space: nowrap !important;
+      }
+
+      .quick-links {
+        gap: 14px !important;
+      }
+
+      .quick-link {
+        min-height: 58px !important;
+        padding: 0 18px !important;
+        font-size: clamp(1.16rem, 1.8vw, 1.42rem) !important;
+        line-height: 1.25 !important;
+        border-radius: 13px !important;
+        white-space: nowrap !important;
+        overflow: hidden !important;
+        text-overflow: clip !important;
+      }
+
+      .quick-link::after {
+        font-size: 1.05em !important;
+      }
+
+      .hero-kicker {
+        text-transform: none !important;
+      }
+    }
+
+    @media (width: 820px) and (height: 1180px),
+           (width: 1180px) and (height: 820px),
+           (width: 834px) and (height: 1194px),
+           (width: 1194px) and (height: 834px),
+           (width: 1024px) and (height: 1366px),
+           (width: 1366px) and (height: 1024px) {
+      .hero h1 {
+        font-size: clamp(2.5rem, 5vw, 3.5rem) !important;
+        line-height: 1.1 !important;
+      }
+
+      .hero-kicker {
+        font-size: clamp(0.98rem, 1.55vw, 1.2rem) !important;
+        text-transform: none !important;
+        white-space: nowrap !important;
+      }
+
+      .hero-lead,
+      .hero-impact,
+      .hero-jump,
+      .topic-sub,
+      .topic ul,
+      .micro-body p,
+      .roadmap-lead {
+        font-size: clamp(1.18rem, 1.95vw, 1.44rem) !important;
+        line-height: 1.8 !important;
+      }
+
+      .roadmap-lead {
+        font-size: clamp(1.32rem, 2.15vw, 1.62rem) !important;
+        line-height: 1.72 !important;
+      }
+
+      .roadmap-lead {
+        white-space: nowrap !important;
+        overflow: hidden !important;
+        text-overflow: clip !important;
+      }
+
+      .roadmap-lead br {
+        display: none !important;
+      }
+
+      .topic h3,
+      .roadmap h2 {
+        font-size: clamp(2rem, 3.4vw, 2.7rem) !important;
+        line-height: 1.2 !important;
+      }
+
+      .micro-body h4 {
+        font-size: clamp(1.26rem, 2.05vw, 1.6rem) !important;
+      }
+
+      .micro-step .micro-body h4 {
+        font-size: clamp(1.52rem, 2.55vw, 2rem) !important;
+        line-height: 1.24 !important;
+        letter-spacing: 0.01em !important;
+      }
+
+      .micro-step .micro-body p {
+        font-size: clamp(1.24rem, 2.05vw, 1.58rem) !important;
+        line-height: 1.84 !important;
+      }
+
+      #basic-fortnite .topic-head h3,
+      #basic-uefn .topic-head h3,
+      #basic-verse .topic-head h3 {
+        font-size: clamp(2.05rem, 3.4vw, 2.7rem) !important;
+        line-height: 1.14 !important;
+        white-space: normal !important;
+        overflow-wrap: anywhere !important;
+        word-break: break-word !important;
+      }
+
+      #basic-fortnite .topic-head .topic-sub,
+      #basic-uefn .topic-head .topic-sub,
+      #basic-verse .topic-head .topic-sub {
+        font-size: clamp(1.18rem, 1.95vw, 1.48rem) !important;
+        line-height: 1.34 !important;
+        white-space: normal !important;
+        overflow-wrap: anywhere !important;
+        word-break: break-word !important;
+      }
+    }
+
+    @media (width: 820px) and (height: 1180px),
+           (width: 1180px) and (height: 820px) {
+      .nav-links {
+        gap: 12px !important;
+      }
+
+      .nav-group {
+        gap: 12px !important;
+      }
+
+      .nav-links a {
+        font-size: clamp(1.2rem, 1.8vw, 1.34rem) !important;
+        line-height: 1.22 !important;
+        min-height: 54px !important;
+        padding: 12px 18px !important;
+        border-radius: 14px !important;
+        white-space: nowrap !important;
+      }
+
+      .nav-toggle {
+        width: 56px !important;
+        height: 56px !important;
+      }
+
+      .nav-toggle span {
+        width: 26px !important;
+      }
+    }
+
+    @media (width: 834px) and (height: 1194px),
+           (width: 1194px) and (height: 834px),
+           (width: 1024px) and (height: 1366px),
+           (width: 1366px) and (height: 1024px) {
+      .nav-links {
+        gap: 12px !important;
+      }
+
+      .nav-group {
+        gap: 12px !important;
+      }
+
+      .nav-links a {
+        font-size: clamp(1.2rem, 1.8vw, 1.34rem) !important;
+        line-height: 1.22 !important;
+        min-height: 54px !important;
+        padding: 12px 18px !important;
+        border-radius: 14px !important;
+        white-space: nowrap !important;
+      }
+
+      .nav-toggle {
+        width: 56px !important;
+        height: 56px !important;
+      }
+
+      .nav-toggle span {
+        width: 26px !important;
+      }
+
+      /* iPad Pro: keep reliable footer reach at 100% zoom */
+      html,
+      body,
+      body.sns-page {
+        overflow-y: auto !important;
+      }
+
+      body.sns-page {
+        padding-bottom: 22vh !important;
+      }
+
+      .sns-main {
+        margin-bottom: 18vh !important;
+      }
+    }
+
+    @media (width: 768px) and (height: 1024px),
+           (width: 1024px) and (height: 768px),
+           (width: 744px) and (height: 1133px),
+           (width: 1133px) and (height: 744px),
+           (width: 820px) and (height: 1180px),
+           (width: 1180px) and (height: 820px),
+           (width: 834px) and (height: 1194px),
+           (width: 1194px) and (height: 834px),
+           (width: 1024px) and (height: 1366px),
+           (width: 1366px) and (height: 1024px) {
+      .sns-main,
+      .panel,
+      .topic,
+      .roadmap,
+      .feature-gallery,
+      .feature-card,
+      .topic-head,
+      .micro-steps,
+      .micro-step {
+        min-width: 0 !important;
+        overflow: visible !important;
+      }
+
+      #basic-fortnite .topic-head h3,
+      #basic-uefn .topic-head h3,
+      #basic-verse .topic-head h3 {
+        font-size: clamp(2.2rem, 3.7vw, 2.95rem) !important;
+        line-height: 1.12 !important;
+        white-space: normal !important;
+        overflow-wrap: anywhere !important;
+        word-break: break-word !important;
+      }
+
+      #basic-fortnite .topic-head .topic-sub,
+      #basic-uefn .topic-head .topic-sub,
+      #basic-verse .topic-head .topic-sub {
+        font-size: clamp(1.32rem, 2.15vw, 1.68rem) !important;
+        line-height: 1.34 !important;
+        white-space: normal !important;
+        overflow-wrap: anywhere !important;
+        word-break: break-word !important;
+      }
+
+      .micro-step .micro-body h4 {
+        font-size: clamp(1.72rem, 2.9vw, 2.28rem) !important;
+        line-height: 1.22 !important;
+      }
+
+      .micro-step .micro-body p {
+        font-size: clamp(1.34rem, 2.18vw, 1.72rem) !important;
+        line-height: 1.86 !important;
+      }
+
+      #basic-fortnite .topic-head h3,
+      #basic-uefn .topic-head h3,
+      #basic-verse .topic-head h3 {
+        margin-bottom: 18px !important;
+      }
+
+      #basic-fortnite .topic-head .topic-sub,
+      #basic-uefn .topic-head .topic-sub,
+      #basic-verse .topic-head .topic-sub {
+        margin-top: 18px !important;
+      }
+    }
+
+    /* iPad Air / Pro: show full roadmap lead text (no clipping) */
+    @media (width: 820px) and (height: 1180px),
+           (width: 1180px) and (height: 820px),
+           (width: 834px) and (height: 1194px),
+           (width: 1194px) and (height: 834px),
+           (width: 1024px) and (height: 1366px),
+           (width: 1366px) and (height: 1024px) {
+      .roadmap-lead {
+        white-space: normal !important;
+        overflow: visible !important;
+        text-overflow: unset !important;
+        overflow-wrap: anywhere !important;
+        word-break: break-word !important;
+        text-wrap: pretty !important;
+      }
+    }
+
+    /* Surface Pro 7 only:
+       fill extra gaps around the 8 feature images */
+    @media (width: 912px) and (height: 1368px),
+           (width: 1368px) and (height: 912px) {
+      .quick-nav {
+        padding: 18px !important;
+        gap: 14px !important;
+      }
+
+      .quick-nav h2 {
+        font-size: clamp(2rem, 2.9vw, 2.5rem) !important;
+        line-height: 1.14 !important;
+      }
+
+      .quick-links {
+        gap: 12px !important;
+      }
+
+      .quick-link {
+        min-height: 72px !important;
+        padding: 0 20px !important;
+        font-size: clamp(1.44rem, 2.1vw, 1.86rem) !important;
+        line-height: 1.1 !important;
+        border-radius: 14px !important;
+      }
+
+      #basic-fortnite .topic-head h3,
+      #basic-uefn .topic-head h3,
+      #basic-verse .topic-head h3 {
+        margin-bottom: 18px !important;
+      }
+
+      #basic-fortnite .topic-head .topic-sub,
+      #basic-uefn .topic-head .topic-sub,
+      #basic-verse .topic-head .topic-sub {
+        margin-top: 14px !important;
+      }
+
+      .feature-gallery {
+        gap: 0 !important;
+        margin: -16px !important;
+        width: calc(100% + 32px) !important;
+      }
+
+      .feature-card {
+        border-radius: 0 !important;
+        border: 0 !important;
+        margin: 0 !important;
+      }
+
+      .feature-card img,
+      .feature-graphic {
+        display: block !important;
+        width: 100% !important;
+        height: 100% !important;
+        min-height: 280px !important;
+        aspect-ratio: auto !important;
+        object-fit: cover !important;
+        object-position: center center !important;
+      }
+    }
+
+    /* Surface Duo only:
+       fill left/right gaps around human image blocks */
+    @media (width: 540px) and (height: 720px),
+           (width: 720px) and (height: 540px) {
+      .nav {
+        width: calc(100% - 12px) !important;
+        margin: 0 auto !important;
+      }
+
+      .nav-brand {
+        position: relative !important;
+        display: flex !important;
+        justify-content: flex-start !important;
+        align-items: center !important;
+        min-height: 56px !important;
+        width: 100% !important;
+      }
+
+      .logo {
+        width: auto !important;
+        justify-content: flex-start !important;
+      }
+
+      .nav-toggle {
+        display: inline-flex !important;
+        position: absolute !important;
+        top: 0 !important;
+        right: 0 !important;
+        left: auto !important;
+        margin: 0 !important;
+        width: 46px !important;
+        height: 46px !important;
+        justify-content: center !important;
+        align-items: center !important;
+        flex-direction: column !important;
+        gap: 4px !important;
+      }
+
+      .nav-toggle span {
+        display: block !important;
+        width: 22px !important;
+        height: 2px !important;
+        margin: 0 !important;
+      }
+
+      .nav-links {
+        justify-items: center !important;
+        align-items: stretch !important;
+      }
+
+      .nav-group {
+        width: 100% !important;
+      }
+
+      .nav-links a {
+        width: min(100%, 520px) !important;
+        margin: 0 auto !important;
+        display: flex !important;
+        align-items: center !important;
+        text-align: center !important;
+        justify-content: center !important;
+        min-height: 48px !important;
+        padding-top: 0 !important;
+        padding-bottom: 0 !important;
+        line-height: 1.2 !important;
+        box-sizing: border-box !important;
+      }
+
+      .topics,
+      .feature-gallery {
+        gap: 0 !important;
+        margin: 0 !important;
+      }
+
+      .feature-gallery {
+        width: calc(100% + 24px) !important;
+        margin-left: -12px !important;
+        margin-right: -12px !important;
+      }
+
+      .feature-card {
+        margin: 0 !important;
+        border: 0 !important;
+        border-radius: 0 !important;
+        background: transparent !important;
+      }
+
+      .feature-card img,
+      .feature-graphic {
+        display: block !important;
+        width: 100% !important;
+        height: 100% !important;
+        object-fit: cover !important;
+        object-position: center center !important;
+      }
+
+      #basic-fortnite .topic-head h3,
+      #basic-uefn .topic-head h3,
+      #basic-verse .topic-head h3 {
+        margin-bottom: 18px !important;
+      }
+
+      #basic-fortnite .topic-head .topic-sub,
+      #basic-uefn .topic-head .topic-sub,
+      #basic-verse .topic-head .topic-sub {
+        margin-top: 14px !important;
+      }
+    }
+
+    /* Asus Zenbook Fold only:
+       remove horizontal/vertical gaps around the 8 human images */
+    @media (width: 853px) and (height: 1280px),
+           (width: 1280px) and (height: 853px) {
+      html,
+      body.sns-page {
+        height: auto !important;
+        min-height: 100% !important;
+        max-height: none !important;
+        overflow-y: auto !important;
+        overflow-x: hidden !important;
+        -webkit-overflow-scrolling: touch !important;
+      }
+
+      body.sns-page {
+        padding-bottom: clamp(145px, 15vh, 230px) !important;
+      }
+
+      .sns-main {
+        width: 100% !important;
+        margin: 14px 0 clamp(88px, 10vh, 150px) !important;
+        overflow: visible !important;
+      }
+
+      .sns-header,
+      .sns-main,
+      .hero,
+      .panel,
+      .topic,
+      .roadmap,
+      .hanging-quote {
+        height: auto !important;
+        min-height: 0 !important;
+        max-height: none !important;
+        overflow: visible !important;
+      }
+
+      .quick-nav {
+        padding: 20px !important;
+        gap: 14px !important;
+      }
+
+      .quick-nav h2 {
+        font-size: clamp(2rem, 2.9vw, 2.5rem) !important;
+        line-height: 1.12 !important;
+      }
+
+      .quick-links {
+        gap: 12px !important;
+      }
+
+      .quick-link {
+        min-height: 74px !important;
+        padding: 0 20px !important;
+        font-size: clamp(1.44rem, 2.05vw, 1.82rem) !important;
+        line-height: 1.12 !important;
+        border-radius: 14px !important;
+      }
+
+      #basic-fortnite .topic-head h3,
+      #basic-uefn .topic-head h3,
+      #basic-verse .topic-head h3 {
+        margin-bottom: 22px !important;
+      }
+
+      .topics,
+      .feature-gallery {
+        gap: 0 !important;
+        margin: 0 !important;
+      }
+
+      .feature-gallery {
+        width: calc(100% + 24px) !important;
+        margin-left: -12px !important;
+        margin-right: -12px !important;
+      }
+
+      .feature-card {
+        margin: 0 !important;
+        padding: 0 !important;
+        border: 0 !important;
+        border-radius: 0 !important;
+        background: transparent !important;
+        overflow: hidden !important;
+      }
+
+      .feature-card img,
+      .feature-graphic {
+        display: block !important;
+        width: 100% !important;
+        height: 100% !important;
+        min-height: 280px !important;
+        aspect-ratio: auto !important;
+        object-fit: cover !important;
+        object-position: center center !important;
+      }
+    }
+
+    @media (min-width: 840px) and (max-width: 860px) and (min-height: 1260px) and (max-height: 1300px),
+           (min-width: 1260px) and (max-width: 1300px) and (min-height: 840px) and (max-height: 860px) {
+      html,
+      body.sns-page {
+        height: auto !important;
+        min-height: 100% !important;
+        max-height: none !important;
+        overflow-y: auto !important;
+        overflow-x: hidden !important;
+      }
+
+      body.sns-page {
+        padding-bottom: clamp(180px, 18vh, 280px) !important;
+      }
+
+      .sns-main,
+      .hero,
+      .topics,
+      .topic,
+      .roadmap,
+      .hanging-quote {
+        height: auto !important;
+        min-height: 0 !important;
+        max-height: none !important;
+        overflow: visible !important;
+      }
+
+      #basic-fortnite .topic-head h3,
+      #basic-uefn .topic-head h3,
+      #basic-verse .topic-head h3 {
+        margin-bottom: 22px !important;
+      }
+    }
+
+    /* Samsung Galaxy A51/71 only:
+       remove left/right gaps around the 8 human images */
+    @media (width: 412px) and (height: 915px) and (orientation: portrait),
+           (width: 412px) and (height: 914px) and (orientation: portrait) {
+      .sns-main {
+        width: 100% !important;
+        margin: 14px 0 28px !important;
+      }
+
+      .topics,
+      .feature-gallery {
+        gap: 0 !important;
+        margin: 0 !important;
+      }
+
+      .feature-gallery {
+        width: calc(100% + 24px) !important;
+        margin-left: -12px !important;
+        margin-right: -12px !important;
+      }
+
+      .feature-card {
+        margin: 0 !important;
+        padding: 0 !important;
+        border: 0 !important;
+        border-radius: 0 !important;
+        background: transparent !important;
+        overflow: hidden !important;
+      }
+
+      .feature-card img,
+      .feature-graphic {
+        display: block !important;
+        width: 100% !important;
+        height: 100% !important;
+        object-fit: cover !important;
+        object-position: center center !important;
+      }
+    }
+
+    /* Nest Hub / Nest Hub Max only:
+       remove horizontal/vertical gaps around the 8 human images */
+    @media (width: 1024px) and (height: 600px),
+           (width: 600px) and (height: 1024px),
+           (width: 1280px) and (height: 800px),
+           (width: 800px) and (height: 1280px) {
+      .sns-main {
+        width: 100% !important;
+        margin: 14px 0 28px !important;
+      }
+
+      .quick-nav {
+        padding: 18px !important;
+        gap: 12px !important;
+      }
+
+      .quick-nav h2 {
+        font-size: clamp(2rem, 3.2vw, 2.6rem) !important;
+        line-height: 1.12 !important;
+      }
+
+      .quick-links {
+        gap: 12px !important;
+      }
+
+      .quick-link {
+        min-height: 68px !important;
+        font-size: clamp(1.36rem, 2.1vw, 1.8rem) !important;
+        line-height: 1.1 !important;
+        padding: 0 18px !important;
+      }
+
+      #basic-fortnite .topic-head h3,
+      #basic-uefn .topic-head h3,
+      #basic-verse .topic-head h3 {
+        margin-bottom: 18px !important;
+      }
+
+      #basic-fortnite .topic-head .topic-sub,
+      #basic-uefn .topic-head .topic-sub,
+      #basic-verse .topic-head .topic-sub {
+        margin-top: 12px !important;
+      }
+
+      .topics,
+      .feature-gallery {
+        gap: 0 !important;
+        margin: 0 !important;
+      }
+
+      .feature-gallery {
+        width: calc(100% + 24px) !important;
+        margin-left: -12px !important;
+        margin-right: -12px !important;
+      }
+
+      .feature-card {
+        margin: 0 !important;
+        padding: 0 !important;
+        border: 0 !important;
+        border-radius: 0 !important;
+        overflow: hidden !important;
+      }
+
+      .feature-card img,
+      .feature-graphic {
+        display: block !important;
+        width: 100% !important;
+        height: 100% !important;
+        object-fit: cover !important;
+        object-position: center center !important;
+      }
+    }
+
   </style>
 </head>
 <body class="sns-page">
@@ -1151,23 +1878,18 @@
   <main class="sns-main">
     <section class="hero">
       <article class="panel hero-panel-card">
-        <p class="hero-kicker">Fortnite / UEFN / Verse</p>
+        <p class="hero-kicker" style="text-transform:none;">Fortnite / UEFN / Verse</p>
         <h1>島制作スタートガイド</h1>
         <p class="hero-lead">まずはフォートナイト（Fortnite）とUEFNをインストールしましょう。<br />そして全体像をつかみ、あなただけのオリジナルの島を作ろう！</p>
-        <div class="hero-brand-logos" aria-label="ブランドロゴ">
-          <figure class="hero-brand-logo">
-            <img src="Image/Fortnite_Logo_A.jpg" alt="フォートナイトロゴ" loading="lazy" />
-          </figure>
-          <figure class="hero-brand-logo">
-            <img src="Image/Fortnite_UEFN_Logo.jpg" alt="UEFNロゴ" loading="lazy" />
-          </figure>
-        </div>
         <p class="hero-impact">完成は才能ではなく、順番です。<br />小さく作る → 試す → 直す。<br />このサイクルを回した人から、確実に前へ進みます。</p>
-        <p class="hero-jump">右側の <strong>Quick Navigator</strong> をクリックすると、見たい項目へそのまま下にジャンプできます。</p>
+        <p class="hero-jump">
+          <span class="quick-jump-pc">右側の <strong>Quick Navigator</strong> をクリックすると、見たい項目へそのまま下にジャンプできます。</span>
+          <span class="quick-jump-nonpc">＊下記にある <strong>Quick Navigator</strong> をクリックすると、見たい項目へジャンプできます。</span>
+        </p>
       </article>
 
       <aside class="quick-nav">
-        <h2>Quick Navigator</h2>
+        <h2><span class="not-se">Quick Navigator</span><span class="only-se">＊Quick Navigator</span></h2>
         <div class="quick-links">
           <a class="quick-link" href="#basic-fortnite">フォートナイトとは？</a>
           <a class="quick-link" href="#basic-uefn">UEFNとは？</a>
@@ -1254,30 +1976,8 @@
     </section>
 
     <section class="roadmap">
-      <div class="roadmap-ui" aria-hidden="true">
-        <div class="roadmap-keys"></div>
-        <div class="roadmap-mouse"></div>
-        <div class="roadmap-tv">
-          <div class="roadmap-tv-scroll">
-            <div class="roadmap-tv-track">
-              <span>Fortnite</span>
-              <span>UEFN</span>
-              <span>Verse</span>
-              <span>フォートナイト</span>
-              <span>TORANOBU_GAME</span>
-              <span>Fortnite</span>
-              <span>UEFN</span>
-              <span>Verse</span>
-              <span>フォートナイト</span>
-              <span>TORANOBU_GAME</span>
-            </div>
-          </div>
-        </div>
-        <div class="roadmap-pad"></div>
-        <div class="roadmap-headphones"></div>
-      </div>
-      <h2>完成までのステップ（初心者編）</h2>
-      <p class="roadmap-lead">ゲーム作成から公開までを、初心者向けに【8つのステップ】でまとめました！<br>何をすべきかすぐに分かります。</p>
+      <h2>完成までのステップ<br>（初心者編）</h2>
+      <p class="roadmap-lead">ゲーム作成から公開までを、初心者向けに【8つのステップ】でまとめました！何をすべきかすぐに分かります。</p>
       <div class="micro-steps">
         <article class="micro-step">
           <img src="Image/basic-step1.svg" alt="STEP1 ゲームジャンルを決める" loading="lazy" />
@@ -1290,7 +1990,7 @@
           <img src="Image/basic-step2.svg" alt="STEP2 テンプレートの島を決める" loading="lazy" />
           <div class="micro-body">
             <h4>2. テンプレートの島を決める</h4>
-            <p>決めたゲームジャンルを軸に、最初からある程度用意されたテンプレートを選びます。<br>ゼロから作る負担を減らし、制作をスムーズに始められるようにします。<br>テンプレートは「近い雰囲気」と「作りやすい地形」のものを選べばいいです。<br>最初の土台が安定していると、後半の調整が楽になり、公開までのスピードも上がります。</p>
+            <p>決めたゲームジャンルを軸に、最初からある程度用意されたテンプレートを選びます。<br>ゼロから作る負担を減らし、制作をスムーズに始められるようにします。<br>テンプレートは「近い雰囲気」と「作りやすい地形」のものを選べばいいです。<br>最初の土台が安定していると、<span class="not-se">後半の調整が楽になり、公開までのスピードも上がります。</span><span class="only-se">後半の調整が楽になり公開までのスピードも上がります。</span></p>
           </div>
         </article>
         <article class="micro-step">
@@ -1318,7 +2018,7 @@
           <img src="Image/basic-step6.svg" alt="STEP6 プレイとテストの繰り返し" loading="lazy" />
           <div class="micro-body">
             <h4>6. プレイ&amp;テストの繰り返し</h4>
-            <p>ある程度できたら実際に遊んでテストし、足りない要素を見つけます。<br>必要なものを追加して再テストを繰り返し、完成度を上げていきます。そしてこだわりすぎず、スタートからゴールまで問題なく進めたら完成品として作業を終了します。<br>確認ポイントは「スタートからゴールまで迷わず進めるか」の1点だけで大丈夫です。<br>1回ごとに修正点をメモして順に潰していけば、短時間でも完成度を安定して上げられます。</p>
+            <p>ある程度できたら実際に遊んでテストし、足りない要素を見つけます。<br>必要なものを追加して再テストを繰り返し、完成度を上げていきます。そしてこだわりすぎず、スタートからゴールまで問題なく進めたら完成品として作業を終了します。<br>確認ポイントは「スタートからゴールまで迷わず進めるか」の1点だけで大丈夫です。<br><span class="not-se">1回ごとに修正点をメモして順に潰していけば、短時間でも完成度を安定して上げられます。</span><span class="only-se">修正点をメモして順に潰していけば、短時間でも完成度を安定して上げられます。</span></p>
           </div>
         </article>
         <article class="micro-step">
