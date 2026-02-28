@@ -12,6 +12,423 @@
   --border: rgba(255, 255, 255, 0.14);
 }
 
+/* PC ONLY ABSOLUTE END: FORCE hero-main-sub redesign */
+@media (min-width: 1200px) and (hover: hover) and (pointer: fine) {
+  body.index-page .site-header .hero-main-title > .hero-main-sub {
+    display: inline-block !important;
+    width: fit-content !important;
+    max-width: min(100%, 980px) !important;
+    margin: 16px auto 0 !important;
+    padding: 10px 20px !important;
+    border-radius: 999px !important;
+    border: 3px solid #f7fbff !important;
+    background: linear-gradient(135deg, #121c3a 0%, #2a2f6b 52%, #1b4a72 100%) !important;
+    box-shadow:
+      0 0 0 2px rgba(129, 203, 255, 0.36),
+      0 12px 22px rgba(0, 0, 0, 0.34) !important;
+    color: #ffffff !important;
+    font-size: clamp(1.26rem, 1.68vw, 1.5rem) !important;
+    line-height: 1.08 !important;
+    letter-spacing: 0.012em !important;
+    text-shadow: 0 1px 0 rgba(6, 10, 20, 0.9) !important;
+    clip-path: none !important;
+    text-align: center !important;
+  }
+
+  body.index-page .site-header .hero-main-title > .hero-main-sub::before,
+  body.index-page .site-header .hero-main-title > .hero-main-sub::after {
+    content: none !important;
+    background: none !important;
+  }
+}
+
+/* PC ONLY ABSOLUTE END ID LOCK: guaranteed heroMainSub redesign */
+@media (min-width: 1200px) and (hover: hover) and (pointer: fine) {
+  #heroMainSub {
+    display: inline-block !important;
+    width: fit-content !important;
+    max-width: min(100%, 980px) !important;
+    margin: 16px auto 0 !important;
+    padding: 10px 12px !important;
+    border-radius: 999px !important;
+    border: 3px solid #f7fbff !important;
+    background: linear-gradient(135deg, #121c3a 0%, #2a2f6b 52%, #1b4a72 100%) !important;
+    box-shadow:
+      0 0 0 2px rgba(129, 203, 255, 0.36),
+      0 12px 22px rgba(0, 0, 0, 0.34) !important;
+    color: #ffffff !important;
+    font-size: clamp(1.26rem, 1.68vw, 1.5rem) !important;
+    line-height: 1.08 !important;
+    letter-spacing: 0.012em !important;
+    text-shadow: 0 1px 0 rgba(6, 10, 20, 0.9) !important;
+    clip-path: none !important;
+    text-align: center !important;
+  }
+
+  #heroMainSub::before,
+  #heroMainSub::after {
+    content: none !important;
+    background: none !important;
+  }
+}
+
+/* PC only ABSOLUTE EOF: force large single hero caption */
+@media (min-width: 1200px) and (hover: hover) and (pointer: fine) {
+  body.index-page .site-header p.hero-caption {
+    font-size: clamp(3.4rem, 5.4vw, 4.4rem) !important;
+    line-height: 1.01 !important;
+    letter-spacing: 0.02em !important;
+    white-space: nowrap !important;
+  }
+
+  body.index-page .site-header p.hero-caption::before,
+  body.index-page .site-header p.hero-caption::after {
+    content: none !important;
+    display: none !important;
+  }
+}
+
+/* PC only ABSOLUTE EOF: center each UEFN/Verse action set */
+@media (min-width: 1200px) and (hover: hover) and (pointer: fine) {
+  body.index-page .site-header .hero-actions.hero-actions-paired {
+    justify-content: center !important;
+    align-items: stretch !important;
+    gap: 20px !important;
+  }
+
+  body.index-page .site-header .hero-actions.hero-actions-paired .action-block {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+  }
+
+  body.index-page .site-header .hero-actions.hero-actions-paired .action-block .cta,
+  body.index-page .site-header .hero-actions.hero-actions-paired .action-block .ghost {
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  body.index-page .site-header .hero-actions.hero-actions-paired .action-block .hero-stats {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    width: 100% !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  body.index-page .site-header .hero-main-title {
+    margin-top: 12px !important;
+    padding-top: 14px !important;
+  }
+}
+
+/* PC only ABSOLUTE EOF: caption fit + hero block upward */
+@media (min-width: 1200px) and (hover: hover) and (pointer: fine) {
+  body.index-page .site-header .hero.hero-stage .hero-text.hero-spotlight {
+    transform: translateY(-34px) !important;
+  }
+
+  body.index-page .site-header .hero.hero-stage .hero-text.hero-spotlight > .hero-caption {
+    font-size: clamp(2.46rem, 3.7vw, 3.22rem) !important;
+    line-height: 1.08 !important;
+    letter-spacing: 0.01em !important;
+    white-space: nowrap !important;
+    max-width: min(100%, 1040px) !important;
+    overflow: hidden !important;
+    text-overflow: clip !important;
+    margin-top: 36px !important;
+    margin-bottom: 10px !important;
+    text-align: center !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  body.index-page .site-header .hero.hero-stage .hero-text.hero-spotlight {
+    text-align: center !important;
+    align-items: center !important;
+  }
+
+  body.index-page .site-header .hero.hero-stage .hero-text.hero-spotlight > .hero-icons {
+    margin-top: 4px !important;
+    margin-bottom: 6px !important;
+  }
+
+  body.index-page .site-header .hero.hero-stage .hero-text.hero-spotlight > .hero-main-title {
+    margin-top: 0 !important;
+    margin-bottom: 8px !important;
+  }
+
+  body.index-page .site-header .hero.hero-stage .hero-text.hero-spotlight > .lead {
+    margin-top: 8px !important;
+    margin-bottom: 10px !important;
+  }
+
+  body.index-page .site-header .hero.hero-stage .hero-text.hero-spotlight > .hero-actions.hero-actions-paired {
+    margin-top: 6px !important;
+  }
+}
+
+/* PC only ABSOLUTE EOF: remove lead frame and keep vertical spacing */
+@media (min-width: 1200px) and (hover: hover) and (pointer: fine) {
+  body.index-page .site-header .hero.hero-stage .hero-text.hero-spotlight > .lead {
+    background: transparent !important;
+    border: 0 !important;
+    outline: 0 !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    clip-path: none !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    margin-top: 18px !important;
+    margin-bottom: 20px !important;
+  }
+
+  body.index-page .site-header .hero.hero-stage .hero-text.hero-spotlight > .lead::before,
+  body.index-page .site-header .hero.hero-stage .hero-text.hero-spotlight > .lead::after {
+    content: none !important;
+    display: none !important;
+    background: none !important;
+  }
+}
+
+/* PC only ABSOLUTE EOF: fit caption in frame and move hero set upward */
+@media (min-width: 1200px) and (hover: hover) and (pointer: fine) {
+  body.index-page .site-header p.hero-caption {
+    font-size: clamp(1.9rem, 3vw, 2.5rem) !important;
+    line-height: 1.06 !important;
+    letter-spacing: 0.012em !important;
+    white-space: nowrap !important;
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow: hidden !important;
+    text-align: center !important;
+  }
+
+  body.index-page .site-header .hero-text {
+    margin-top: -24px !important;
+  }
+
+  body.index-page .site-header .hero-icons {
+    margin-top: 6px !important;
+    margin-bottom: 8px !important;
+  }
+
+  body.index-page .site-header .hero-main-title {
+    margin-top: 2px !important;
+    margin-bottom: 8px !important;
+  }
+
+  body.index-page .site-header .lead {
+    margin-top: 10px !important;
+    margin-bottom: 12px !important;
+  }
+
+  body.index-page .site-header .hero-actions.hero-actions-paired {
+    margin-top: 8px !important;
+  }
+}
+
+/* PC only ABSOLUTE FINAL: keep hero caption as single text node */
+@media (min-width: 1200px) and (hover: hover) and (pointer: fine) {
+  body.index-page .site-header .hero-caption {
+    font-size: clamp(2.7rem, 4.2vw, 3.4rem) !important;
+    line-height: 1.05 !important;
+    letter-spacing: 0.02em !important;
+  }
+
+  body.index-page .site-header .hero-caption::before,
+  body.index-page .site-header .hero-caption::after {
+    content: none !important;
+    display: none !important;
+  }
+}
+
+/* PC only ABSOLUTE END: extra large single hero caption */
+@media (min-width: 1200px) and (hover: hover) and (pointer: fine) {
+  body.index-page .site-header p.hero-caption {
+    font-size: clamp(3.1rem, 4.8vw, 3.9rem) !important;
+    line-height: 1.02 !important;
+    letter-spacing: 0.018em !important;
+  }
+}
+
+/* PC only ABSOLUTE END: enforce lead vertical spacing */
+@media (min-width: 1200px) and (hover: hover) and (pointer: fine) {
+  body.index-page .site-header .lead {
+    margin-top: 28px !important;
+    margin-bottom: 28px !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+  }
+}
+
+/* PC only absolute final: force vivid red for intermediate title */
+@media (min-width: 1200px) and (hover: hover) and (pointer: fine) {
+  body.index-page .site-header .hero-main-title > #heroTitleIntermediate.hero-title-intermediate {
+    background: linear-gradient(
+      138deg,
+      #ff2f55 0%,
+      #ff1461 26%,
+      #ff3b8b 48%,
+      #ff5a2a 72%,
+      #ff9a18 100%
+    ) !important;
+    border: 4px solid #ffd2da !important;
+    box-shadow:
+      0 0 0 2px rgba(120, 16, 20, 0.32),
+      0 0 26px rgba(255, 73, 102, 0.45),
+      0 14px 24px rgba(0, 0, 0, 0.44) !important;
+    color: #fffafc !important;
+  }
+
+  body.index-page .site-header .hero-main-title > #heroTitleIntermediate.hero-title-intermediate::before,
+  body.index-page .site-header .hero-main-title > #heroTitleIntermediate.hero-title-intermediate::after {
+    content: none !important;
+    background: none !important;
+  }
+}
+
+/* PC only absolute final: ultra-bold redesign for hero-main-sub */
+@media (min-width: 1200px) and (hover: hover) and (pointer: fine) {
+  body.index-page .site-header .hero-main-title > #heroMainSub.hero-main-sub {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: fit-content !important;
+    max-width: min(100%, 980px) !important;
+    margin: 16px auto 0 !important;
+    padding: 13px 30px !important;
+    border: 2px solid rgba(230, 246, 255, 0.92) !important;
+    border-radius: 0 !important;
+    clip-path: polygon(2% 0, 98% 0, 100% 22%, 96% 50%, 100% 78%, 98% 100%, 2% 100%, 0 78%, 4% 50%, 0 22%) !important;
+    background:
+      radial-gradient(circle at 12% 18%, rgba(255, 0, 170, 0.42) 0, rgba(255, 0, 170, 0) 36%),
+      radial-gradient(circle at 86% 82%, rgba(0, 255, 225, 0.44) 0, rgba(0, 255, 225, 0) 40%),
+      linear-gradient(128deg, #12032e 0%, #092450 36%, #3f005f 68%, #003d3a 100%) !important;
+    box-shadow:
+      0 0 0 2px rgba(28, 255, 236, 0.42),
+      0 0 34px rgba(28, 255, 236, 0.38),
+      0 0 64px rgba(255, 69, 191, 0.3),
+      0 14px 28px rgba(0, 0, 0, 0.46) !important;
+    color: #f8fdff !important;
+    font-size: clamp(1.24rem, 1.7vw, 1.52rem) !important;
+    font-weight: 850 !important;
+    line-height: 1.14 !important;
+    letter-spacing: 0.02em !important;
+    text-shadow:
+      0 1px 0 rgba(0, 0, 0, 0.82),
+      0 0 16px rgba(191, 255, 246, 0.48) !important;
+    text-align: center !important;
+    white-space: normal !important;
+    position: relative !important;
+    overflow: hidden !important;
+    isolation: isolate !important;
+  }
+
+  body.index-page .site-header .hero-main-title > #heroMainSub.hero-main-sub::before {
+    content: "" !important;
+    position: absolute !important;
+    inset: 1px !important;
+    pointer-events: none !important;
+    background:
+      repeating-linear-gradient(
+        -18deg,
+        rgba(255, 255, 255, 0.14) 0 2px,
+        rgba(255, 255, 255, 0) 2px 11px
+      ) !important;
+    mix-blend-mode: screen !important;
+    opacity: 0.42 !important;
+    z-index: 1 !important;
+  }
+
+  body.index-page .site-header .hero-main-title > #heroMainSub.hero-main-sub::after {
+    content: "" !important;
+    position: absolute !important;
+    left: 5% !important;
+    right: 5% !important;
+    bottom: -3px !important;
+    height: 14px !important;
+    border-radius: 999px !important;
+    background: linear-gradient(90deg, rgba(0, 255, 231, 0.18), rgba(255, 85, 201, 0.54), rgba(0, 255, 231, 0.18)) !important;
+    filter: blur(1px) !important;
+    z-index: 1 !important;
+  }
+}
+
+/* PC only absolute final: slightly enlarge hero caption */
+@media (min-width: 1200px) and (hover: hover) and (pointer: fine) {
+  body.index-page .site-header .hero-caption {
+    font-size: clamp(1.24rem, 1.5vw, 1.42rem) !important;
+    letter-spacing: 0.04em !important;
+    line-height: 1.1 !important;
+  }
+}
+
+/* PC only absolute final: add balanced vertical spacing around lead text */
+@media (min-width: 1200px) and (hover: hover) and (pointer: fine) {
+  body.index-page .site-header .lead {
+    margin-top: 18px !important;
+    margin-bottom: 22px !important;
+    padding-top: 6px !important;
+    padding-bottom: 6px !important;
+  }
+}
+
+/* PC only absolute final: refresh intermediate title to vivid red */
+@media (min-width: 1200px) and (hover: hover) and (pointer: fine) {
+  #heroTitleIntermediate {
+    background: linear-gradient(
+      138deg,
+      #ff3a54 0%,
+      #ff1f6b 34%,
+      #ff4d2d 66%,
+      #ff7a18 100%
+    ) !important;
+    border-color: rgba(255, 224, 224, 0.95) !important;
+    box-shadow:
+      0 0 0 2px rgba(120, 24, 24, 0.34),
+      0 14px 26px rgba(0, 0, 0, 0.44),
+      0 0 28px rgba(255, 74, 108, 0.38) !important;
+    color: #fff9fa !important;
+  }
+}
+
+/* PC ONLY ABSOLUTE END: make beginner/intermediate text stand out more */
+@media (min-width: 1200px) and (hover: hover) and (pointer: fine) {
+  body.index-page .site-header .hero-main-title > .hero-title-beginner,
+  body.index-page .site-header .hero-main-title > .hero-title-intermediate {
+    font-family: "Space Grotesk", "Manrope", sans-serif !important;
+    font-weight: 900 !important;
+    letter-spacing: 0.028em !important;
+    -webkit-text-stroke: 1px rgba(6, 10, 20, 0.42) !important;
+    text-shadow:
+      0 2px 0 rgba(6, 10, 20, 0.95),
+      0 0 12px rgba(255, 255, 255, 0.36),
+      0 0 26px rgba(0, 0, 0, 0.28) !important;
+    position: relative !important;
+    overflow: hidden !important;
+  }
+
+  body.index-page .site-header .hero-main-title > .hero-title-beginner::before,
+  body.index-page .site-header .hero-main-title > .hero-title-intermediate::before {
+    content: "" !important;
+    position: absolute !important;
+    inset: 26% 12% !important;
+    border-radius: 999px !important;
+    pointer-events: none !important;
+    z-index: 1 !important;
+    background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.3) 0%, rgba(255, 255, 255, 0) 72%) !important;
+    mix-blend-mode: screen !important;
+    opacity: 0.72 !important;
+  }
+}
+
 * {
   box-sizing: border-box;
 }
@@ -20254,5 +20671,3091 @@ body.profile-page .creator-card-center .creator-publish-col strong span {
 
   body.index-page #tracks .shorts-info .note::before {
     margin-bottom: clamp(18px, 2.6vw, 30px) !important;
+  }
+}
+
+/* PC only: restore star-frame style for beginner/intermediate badges */
+@media (min-width: 1200px) and (hover: hover) and (pointer: fine) {
+  body.index-page .site-header .hero-main-title .hero-title-beginner,
+  body.index-page .site-header .hero-main-title .hero-title-intermediate {
+    position: relative !important;
+    display: inline-grid !important;
+    place-items: center !important;
+    min-width: 300px !important;
+    min-height: 60px !important;
+    padding: 0.56em 1.72em !important;
+    clip-path: none !important;
+    overflow: visible !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    font-size: clamp(1.26rem, 1.54vw, 1.58rem) !important;
+    letter-spacing: 0.015em !important;
+    line-height: 1.14 !important;
+    color: #ffffff !important;
+    text-shadow: 0 2px 0 rgba(8, 14, 34, 0.72), 0 0 12px rgba(0, 0, 0, 0.34) !important;
+    -webkit-text-stroke: 0.5px rgba(7, 14, 36, 0.45);
+  }
+
+  body.index-page .site-header .hero-main-title .hero-title-beginner {
+    background:
+      radial-gradient(115% 140% at 14% 18%, rgba(210, 255, 250, 0.82) 0%, rgba(210, 255, 250, 0) 44%),
+      radial-gradient(100% 120% at 84% 86%, rgba(112, 255, 222, 0.36) 0%, rgba(112, 255, 222, 0) 52%),
+      linear-gradient(128deg, #b8fff1 0%, #42d9c8 38%, #1f9c8d 74%, #115f57 100%) !important;
+  }
+
+  body.index-page .site-header .hero-main-title .hero-title-intermediate {
+    background:
+      radial-gradient(118% 138% at 14% 18%, rgba(255, 226, 182, 0.8) 0%, rgba(255, 226, 182, 0) 42%),
+      radial-gradient(104% 122% at 86% 84%, rgba(255, 130, 194, 0.34) 0%, rgba(255, 130, 194, 0) 54%),
+      linear-gradient(128deg, #ffd59a 0%, #ff9f64 40%, #ff6fb6 74%, #9a4fd6 100%) !important;
+  }
+
+  body.index-page .site-header .hero-main-title .hero-title-beginner::after,
+  body.index-page .site-header .hero-main-title .hero-title-intermediate::after {
+    content: "" !important;
+    position: absolute !important;
+    inset: -10px !important;
+    pointer-events: none !important;
+    z-index: -1 !important;
+    clip-path: polygon(
+      50% 0%,
+      57% 16%,
+      74% 9%,
+      68% 28%,
+      88% 34%,
+      72% 48%,
+      100% 50%,
+      72% 52%,
+      88% 66%,
+      68% 72%,
+      74% 91%,
+      57% 84%,
+      50% 100%,
+      43% 84%,
+      26% 91%,
+      32% 72%,
+      12% 66%,
+      28% 52%,
+      0% 50%,
+      28% 48%,
+      12% 34%,
+      32% 28%,
+      26% 9%,
+      43% 16%
+    ) !important;
+    border: 2px solid rgba(255, 255, 255, 0.82) !important;
+    box-sizing: border-box !important;
+    opacity: 0.98 !important;
+  }
+}
+
+/* PC only final: star kept + neo-prismatic static UI layer */
+@media (min-width: 1200px) and (hover: hover) and (pointer: fine) {
+  body.index-page .site-header .hero-main-title .hero-title-beginner,
+  body.index-page .site-header .hero-main-title .hero-title-intermediate {
+    position: relative !important;
+    isolation: isolate !important;
+    clip-path: polygon(
+      50% 1%,
+      57% 16%,
+      77% 6%,
+      72% 24%,
+      96% 22%,
+      80% 38%,
+      100% 50%,
+      80% 62%,
+      96% 78%,
+      72% 76%,
+      77% 94%,
+      57% 84%,
+      50% 99%,
+      43% 84%,
+      23% 94%,
+      28% 76%,
+      4% 78%,
+      20% 62%,
+      0% 50%,
+      20% 38%,
+      4% 22%,
+      28% 24%,
+      23% 6%,
+      43% 16%
+    ) !important;
+    border: 2px solid rgba(240, 247, 255, 0.9) !important;
+    box-shadow:
+      0 14px 26px rgba(0, 0, 0, 0.42),
+      inset 0 1px 0 rgba(255, 255, 255, 0.34),
+      inset 0 -12px 22px rgba(0, 0, 0, 0.18) !important;
+    color: #ffffff !important;
+    font-size: clamp(1.7rem, 2.15vw, 2.08rem) !important;
+    line-height: 1.04 !important;
+    text-shadow:
+      0 2px 0 rgba(6, 10, 20, 0.92),
+      0 0 10px rgba(0, 0, 0, 0.34) !important;
+  }
+
+  body.index-page .site-header .hero-main-title .hero-title-beginner {
+    background:
+      linear-gradient(145deg, rgba(26, 72, 120, 0.96) 0%, rgba(44, 116, 171, 0.94) 56%, rgba(85, 154, 194, 0.94) 100%) !important;
+  }
+
+  body.index-page .site-header .hero-main-title .hero-title-intermediate {
+    background:
+      linear-gradient(145deg, rgba(104, 42, 30, 0.96) 0%, rgba(167, 86, 44, 0.94) 56%, rgba(206, 132, 66, 0.94) 100%) !important;
+  }
+
+  body.index-page .site-header .hero-main-title .hero-title-beginner::before,
+  body.index-page .site-header .hero-main-title .hero-title-intermediate::before {
+    content: "" !important;
+    position: absolute !important;
+    inset: 0 !important;
+    pointer-events: none !important;
+    z-index: -1 !important;
+    clip-path: inherit !important;
+    background:
+      repeating-linear-gradient(
+        112deg,
+        rgba(255, 255, 255, 0.18) 0 2px,
+        rgba(255, 255, 255, 0) 2px 11px
+      ),
+      linear-gradient(180deg, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0) 42%) !important;
+    mix-blend-mode: screen !important;
+    opacity: 0.58 !important;
+  }
+
+  body.index-page .site-header .hero-main-title .hero-title-beginner::after,
+  body.index-page .site-header .hero-main-title .hero-title-intermediate::after {
+    content: "" !important;
+    position: absolute !important;
+    left: 50% !important;
+    top: 50% !important;
+    width: 132% !important;
+    height: 180% !important;
+    transform: translate(-50%, -50%) !important;
+    border-radius: 999px !important;
+    pointer-events: none !important;
+    z-index: -2 !important;
+    opacity: 0.74 !important;
+  }
+
+  body.index-page .site-header .hero-main-title .hero-title-beginner::after {
+    background: radial-gradient(circle at 50% 50%, rgba(120, 196, 230, 0.34) 0%, rgba(120, 196, 230, 0.14) 56%, rgba(120, 196, 230, 0) 100%) !important;
+  }
+
+  body.index-page .site-header .hero-main-title .hero-title-intermediate::after {
+    background: radial-gradient(circle at 50% 50%, rgba(223, 170, 104, 0.34) 0%, rgba(223, 170, 104, 0.14) 56%, rgba(223, 170, 104, 0) 100%) !important;
+  }
+}
+
+/* PC only final: ultra-bold standout star design */
+@media (min-width: 1200px) and (hover: hover) and (pointer: fine) {
+  body.index-page .site-header .hero-main-title .hero-title-beginner,
+  body.index-page .site-header .hero-main-title .hero-title-intermediate {
+    border: 3px solid rgba(255, 255, 255, 0.96) !important;
+    box-shadow:
+      0 0 0 3px rgba(255, 255, 255, 0.18),
+      0 0 28px rgba(255, 255, 255, 0.25),
+      0 18px 30px rgba(0, 0, 0, 0.46) !important;
+    font-size: clamp(1.78rem, 2.25vw, 2.18rem) !important;
+    letter-spacing: 0.02em !important;
+    text-shadow:
+      0 2px 0 rgba(5, 8, 18, 0.95),
+      0 0 14px rgba(255, 255, 255, 0.42) !important;
+  }
+
+  body.index-page .site-header .hero-main-title .hero-title-beginner {
+    background:
+      conic-gradient(from 210deg, #00f0ff 0deg, #00ff8f 80deg, #8dff00 140deg, #00f0ff 360deg) !important;
+  }
+
+  body.index-page .site-header .hero-main-title .hero-title-intermediate {
+    background:
+      conic-gradient(from 25deg, #ff2a2a 0deg, #ff7a00 90deg, #ffd400 170deg, #ff2a2a 360deg) !important;
+  }
+
+  body.index-page .site-header .hero-main-title .hero-title-beginner::before,
+  body.index-page .site-header .hero-main-title .hero-title-intermediate::before {
+    content: "" !important;
+    position: absolute !important;
+    inset: 0 !important;
+    clip-path: inherit !important;
+    z-index: -1 !important;
+    background:
+      repeating-linear-gradient(
+        -35deg,
+        rgba(255, 255, 255, 0.36) 0 3px,
+        rgba(255, 255, 255, 0) 3px 11px
+      ) !important;
+    opacity: 0.62 !important;
+    mix-blend-mode: screen !important;
+  }
+
+  body.index-page .site-header .hero-main-title .hero-title-beginner::after,
+  body.index-page .site-header .hero-main-title .hero-title-intermediate::after {
+    width: 146% !important;
+    height: 196% !important;
+    opacity: 0.92 !important;
+  }
+
+  body.index-page .site-header .hero-main-title .hero-title-beginner::after {
+    background: radial-gradient(circle at 50% 50%, rgba(0, 255, 220, 0.55) 0%, rgba(0, 255, 220, 0.24) 54%, rgba(0, 255, 220, 0) 100%) !important;
+  }
+
+  body.index-page .site-header .hero-main-title .hero-title-intermediate::after {
+    background: radial-gradient(circle at 50% 50%, rgba(255, 120, 0, 0.56) 0%, rgba(255, 120, 0, 0.24) 54%, rgba(255, 120, 0, 0) 100%) !important;
+  }
+}
+
+/* PC only exact-like star rollback lock */
+@media (min-width: 1200px) and (hover: hover) and (pointer: fine) {
+  body.index-page .site-header .hero-main-title .hero-title-beginner,
+  body.index-page .site-header .hero-main-title .hero-title-intermediate {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: auto !important;
+    min-width: 332px !important;
+    min-height: 84px !important;
+    padding: 0.56em 1.86em !important;
+    font-size: clamp(1.24rem, 1.5vw, 1.48rem) !important;
+    letter-spacing: 0.01em !important;
+    line-height: 1.12 !important;
+    white-space: nowrap !important;
+    clip-path: polygon(
+      50% 0%,
+      57% 16%,
+      74% 9%,
+      68% 28%,
+      88% 34%,
+      72% 48%,
+      100% 50%,
+      72% 52%,
+      88% 66%,
+      68% 72%,
+      74% 91%,
+      57% 84%,
+      50% 100%,
+      43% 84%,
+      26% 91%,
+      32% 72%,
+      12% 66%,
+      28% 52%,
+      0% 50%,
+      28% 48%,
+      12% 34%,
+      32% 28%,
+      26% 9%,
+      43% 16%
+    ) !important;
+    border: 3px solid rgba(255, 255, 255, 0.86) !important;
+    border-radius: 0 !important;
+    overflow: hidden !important;
+    box-shadow: 0 10px 18px rgba(0, 0, 0, 0.45) !important;
+  }
+
+  body.index-page .site-header .hero-main-title .hero-title-beginner {
+    background:
+      radial-gradient(120% 140% at 16% 18%, rgba(236, 255, 248, 0.82) 0%, rgba(236, 255, 248, 0) 42%),
+      linear-gradient(126deg, #d9fff2 0%, #7de8c8 42%, #6f56d8 100%) !important;
+  }
+
+  body.index-page .site-header .hero-main-title .hero-title-intermediate {
+    background:
+      radial-gradient(120% 140% at 16% 18%, rgba(255, 249, 224, 0.8) 0%, rgba(255, 249, 224, 0) 42%),
+      linear-gradient(126deg, #fff2bf 0%, #b9ff8d 42%, #8a62dc 100%) !important;
+  }
+
+  body.index-page .site-header .hero-main-title .hero-title-beginner::after,
+  body.index-page .site-header .hero-main-title .hero-title-intermediate::after {
+    content: none !important;
+  }
+
+  body.index-page .site-header .hero-main-title .hero-title-beginner {
+    background: linear-gradient(128deg, #8dd7ff 0%, #3c92ff 52%, #1f57d8 100%) !important;
+  }
+
+  body.index-page .site-header .hero-main-title .hero-title-intermediate {
+    background: linear-gradient(128deg, #ff9aa3 0%, #ff5868 50%, #c81f34 100%) !important;
+  }
+}
+
+/* PC only final lock:
+   large star frame + full readable text + space/spacecraft palette (no blue/red base) */
+@media (min-width: 1200px) and (hover: hover) and (pointer: fine) {
+  body.index-page .site-header .hero-main-title .hero-title-beginner,
+  body.index-page .site-header .hero-main-title .hero-title-intermediate {
+    position: relative !important;
+    display: inline-grid !important;
+    place-items: center !important;
+    min-width: 320px !important;
+    min-height: 74px !important;
+    padding: 0.62em 1.84em !important;
+    clip-path: none !important;
+    overflow: visible !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    font-size: clamp(1.3rem, 1.56vw, 1.62rem) !important;
+    letter-spacing: 0.01em !important;
+    line-height: 1.12 !important;
+    color: #ffffff !important;
+    text-shadow:
+      0 2px 0 rgba(10, 16, 30, 0.72),
+      0 0 10px rgba(0, 0, 0, 0.32) !important;
+    box-shadow:
+      0 10px 16px rgba(0, 0, 0, 0.36),
+      inset 0 1px 0 rgba(255, 255, 255, 0.26) !important;
+  }
+
+  body.index-page .site-header .hero-main-title .hero-title-beginner {
+    background:
+      radial-gradient(120% 140% at 16% 18%, rgba(236, 255, 248, 0.8) 0%, rgba(236, 255, 248, 0) 42%),
+      linear-gradient(126deg, #d6fff3 0%, #7af2cd 42%, #2f9a7b 100%) !important;
+  }
+
+  body.index-page .site-header .hero-main-title .hero-title-intermediate {
+    background:
+      radial-gradient(120% 140% at 16% 18%, rgba(255, 246, 214, 0.8) 0%, rgba(255, 246, 214, 0) 42%),
+      linear-gradient(126deg, #ffe6b0 0%, #c8ff73 40%, #7a6bff 100%) !important;
+  }
+
+  body.index-page .site-header .hero-main-title .hero-title-beginner::after,
+  body.index-page .site-header .hero-main-title .hero-title-intermediate::after {
+    content: "" !important;
+    position: absolute !important;
+    inset: -14px !important;
+    pointer-events: none !important;
+    z-index: -1 !important;
+    clip-path: polygon(
+      50% 0%,
+      57% 16%,
+      74% 9%,
+      68% 28%,
+      88% 34%,
+      72% 48%,
+      100% 50%,
+      72% 52%,
+      88% 66%,
+      68% 72%,
+      74% 91%,
+      57% 84%,
+      50% 100%,
+      43% 84%,
+      26% 91%,
+      32% 72%,
+      12% 66%,
+      28% 52%,
+      0% 50%,
+      28% 48%,
+      12% 34%,
+      32% 28%,
+      26% 9%,
+      43% 16%
+    ) !important;
+    border: 3px solid rgba(236, 246, 255, 0.9) !important;
+    box-sizing: border-box !important;
+    opacity: 0.98 !important;
+  }
+}
+
+/* PC only absolute final: restore clear star silhouette badges */
+@media (min-width: 1200px) and (hover: hover) and (pointer: fine) {
+  body.index-page .site-header .hero-main-title .hero-title-beginner,
+  body.index-page .site-header .hero-main-title .hero-title-intermediate {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: auto !important;
+    min-width: 0 !important;
+    padding: 0.2em 0.7em !important;
+    font-size: clamp(1.52rem, 2.08vw, 2rem) !important;
+    letter-spacing: 0.05em !important;
+    line-height: 1.04 !important;
+    clip-path: polygon(
+      50% 0%,
+      57% 16%,
+      74% 9%,
+      68% 28%,
+      88% 34%,
+      72% 48%,
+      100% 50%,
+      72% 52%,
+      88% 66%,
+      68% 72%,
+      74% 91%,
+      57% 84%,
+      50% 100%,
+      43% 84%,
+      26% 91%,
+      32% 72%,
+      12% 66%,
+      28% 52%,
+      0% 50%,
+      28% 48%,
+      12% 34%,
+      32% 28%,
+      26% 9%,
+      43% 16%
+    ) !important;
+    border: 2px solid rgba(255, 255, 255, 0.78) !important;
+    border-radius: 0 !important;
+    overflow: hidden !important;
+    box-shadow: 0 8px 14px rgba(0, 0, 0, 0.45) !important;
+  }
+
+  body.index-page .site-header .hero-main-title .hero-title-beginner {
+    background:
+      radial-gradient(120% 140% at 16% 18%, rgba(236, 255, 248, 0.82) 0%, rgba(236, 255, 248, 0) 42%),
+      linear-gradient(126deg, #d9fff2 0%, #7de8c8 42%, #6f56d8 100%) !important;
+  }
+
+  body.index-page .site-header .hero-main-title .hero-title-intermediate {
+    background:
+      radial-gradient(120% 140% at 16% 18%, rgba(255, 249, 224, 0.8) 0%, rgba(255, 249, 224, 0) 42%),
+      linear-gradient(126deg, #fff2bf 0%, #b9ff8d 42%, #8a62dc 100%) !important;
+  }
+
+  body.index-page .site-header .hero-main-title .hero-title-beginner::after,
+  body.index-page .site-header .hero-main-title .hero-title-intermediate::after {
+    content: none !important;
+  }
+
+  body.index-page .site-header .hero-icons .hero-chip {
+    font-size: clamp(0.9rem, 1vw, 1.04rem) !important;
+    padding: 6px 13px !important;
+  }
+}
+
+/* PC only final lock: force lead second line break */
+@media (min-width: 1200px) and (hover: hover) and (pointer: fine) {
+  body.index-page .site-header .lead .lead-break-nesthub {
+    display: block !important;
+    margin-top: 0.1em !important;
+  }
+}
+
+/* PC only absolute final star size lock */
+@media (min-width: 1200px) and (hover: hover) and (pointer: fine) {
+  body.index-page .site-header .hero-main-title .hero-title-beginner,
+  body.index-page .site-header .hero-main-title .hero-title-intermediate {
+    min-width: 380px !important;
+    min-height: 102px !important;
+    padding: 0.72em 2.2em !important;
+    font-size: clamp(1.34rem, 1.64vw, 1.62rem) !important;
+    line-height: 1.08 !important;
+    letter-spacing: 0.01em !important;
+    clip-path: polygon(
+      50% 0%,
+      60% 34%,
+      96% 35%,
+      67% 56%,
+      78% 92%,
+      50% 72%,
+      22% 92%,
+      33% 56%,
+      4% 35%,
+      40% 34%
+    ) !important;
+    border: 3px solid rgba(244, 251, 255, 0.95) !important;
+    color: #f7f9ff !important;
+    text-shadow:
+      0 2px 0 rgba(8, 10, 24, 0.82),
+      0 0 14px rgba(152, 123, 255, 0.34) !important;
+    box-shadow:
+      0 12px 22px rgba(0, 0, 0, 0.46),
+      inset 0 1px 0 rgba(255, 255, 255, 0.2) !important;
+    overflow: hidden !important;
+    white-space: nowrap !important;
+  }
+
+  body.index-page .site-header .hero-main-title .hero-title-beginner {
+    background:
+      radial-gradient(120% 140% at 16% 18%, rgba(238, 224, 255, 0.42) 0%, rgba(238, 224, 255, 0) 44%),
+      linear-gradient(126deg, #4b2b7d 0%, #2a184d 44%, #090713 100%) !important;
+  }
+
+  body.index-page .site-header .hero-main-title .hero-title-intermediate {
+    background:
+      radial-gradient(120% 140% at 16% 18%, rgba(210, 188, 255, 0.4) 0%, rgba(210, 188, 255, 0) 44%),
+      linear-gradient(126deg, #5b2f8a 0%, #321b59 44%, #07050f 100%) !important;
+  }
+}
+
+/* PC only absolute final lock: traffic-signal palette + balanced roomy 5-point star */
+@media (min-width: 1200px) and (hover: hover) and (pointer: fine) {
+  body.index-page .site-header .hero-main-title .hero-title-beginner,
+  body.index-page .site-header .hero-main-title .hero-title-intermediate {
+    min-width: 400px !important;
+    min-height: 112px !important;
+    padding: 0.72em 2.34em !important;
+    font-size: clamp(1.34rem, 1.62vw, 1.6rem) !important;
+    line-height: 1.1 !important;
+    letter-spacing: 0.01em !important;
+    clip-path: polygon(
+      50% 0%,
+      60% 30%,
+      92% 30%,
+      66% 50%,
+      76% 84%,
+      50% 66%,
+      24% 84%,
+      34% 50%,
+      8% 30%,
+      40% 30%
+    ) !important;
+    border: 3px solid rgba(247, 252, 255, 0.96) !important;
+    color: #ffffff !important;
+    text-shadow:
+      0 2px 0 rgba(8, 14, 34, 0.8),
+      0 0 10px rgba(0, 0, 0, 0.32) !important;
+    box-shadow:
+      0 14px 24px rgba(0, 0, 0, 0.46),
+      inset 0 1px 0 rgba(255, 255, 255, 0.24) !important;
+    overflow: hidden !important;
+    white-space: nowrap !important;
+  }
+
+  body.index-page .site-header .hero-main-title .hero-title-beginner {
+    background:
+      radial-gradient(118% 138% at 16% 18%, rgba(218, 244, 255, 0.74) 0%, rgba(218, 244, 255, 0) 42%),
+      radial-gradient(102% 120% at 86% 84%, rgba(196, 155, 255, 0.34) 0%, rgba(196, 155, 255, 0) 52%),
+      linear-gradient(126deg, #8ed3ff 0%, #47a8ff 28%, #46e0c2 54%, #6f63e4 78%, #3d4fca 100%) !important;
+  }
+
+  body.index-page .site-header .hero-main-title .hero-title-intermediate {
+    background:
+      radial-gradient(118% 138% at 16% 18%, rgba(255, 226, 197, 0.76) 0%, rgba(255, 226, 197, 0) 42%),
+      radial-gradient(102% 120% at 86% 84%, rgba(188, 255, 147, 0.3) 0%, rgba(188, 255, 147, 0) 54%),
+      linear-gradient(126deg, #ff9db0 0%, #ff6e86 26%, #ffa95c 52%, #caff6c 76%, #9c6bff 100%) !important;
+  }
+
+  body.index-page .site-header .hero-main-title .amp-stack {
+    display: inline-grid !important;
+    place-items: center !important;
+    min-width: 82px !important;
+    height: 82px !important;
+    margin: 0 4px !important;
+    align-self: center !important;
+    transform: translateY(3px) !important;
+    font-size: clamp(2.1rem, 2.46vw, 2.56rem) !important;
+    line-height: 1 !important;
+    background: linear-gradient(180deg, #fff6b8 0%, #ffe45f 56%, #efb71f 100%) !important;
+    -webkit-background-clip: text !important;
+    background-clip: text !important;
+    color: transparent !important;
+    text-shadow:
+      0 0 18px rgba(255, 228, 95, 0.74),
+      0 2px 0 rgba(72, 52, 6, 0.42) !important;
+  }
+}
+
+/* PC only absolute final size bump: wider and taller stars */
+@media (min-width: 1200px) and (hover: hover) and (pointer: fine) {
+  body.index-page .site-header .hero-main-title .hero-title-beginner,
+  body.index-page .site-header .hero-main-title .hero-title-intermediate {
+    min-width: 456px !important;
+    min-height: 138px !important;
+    padding: 0.88em 2.82em !important;
+    font-size: clamp(1.38rem, 1.62vw, 1.58rem) !important;
+    line-height: 1.1 !important;
+    letter-spacing: 0.01em !important;
+    clip-path: polygon(
+      50% 0%,
+      60% 30%,
+      92% 30%,
+      66% 50%,
+      76% 84%,
+      50% 66%,
+      24% 84%,
+      34% 50%,
+      8% 30%,
+      40% 30%
+    ) !important;
+  }
+}
+
+/* PC only final shine lock: add glow/highlight without moving layout */
+@media (min-width: 1200px) and (hover: hover) and (pointer: fine) {
+  body.index-page .site-header .hero-main-title .hero-title-beginner,
+  body.index-page .site-header .hero-main-title .hero-title-intermediate {
+    box-shadow:
+      0 0 18px rgba(255, 255, 255, 0.22),
+      0 0 32px rgba(160, 190, 255, 0.32),
+      0 12px 22px rgba(0, 0, 0, 0.42),
+      inset 0 1px 0 rgba(255, 255, 255, 0.34) !important;
+  }
+
+  body.index-page .site-header .hero-main-title .hero-title-beginner::before,
+  body.index-page .site-header .hero-main-title .hero-title-intermediate::before {
+    content: "" !important;
+    position: absolute !important;
+    inset: 0 !important;
+    pointer-events: none !important;
+    background: linear-gradient(120deg, rgba(255,255,255,0.32) 0%, rgba(255,255,255,0) 44%) !important;
+    mix-blend-mode: screen !important;
+    opacity: 0.55 !important;
+  }
+}
+
+/* PC only absolute position reset lock */
+@media (min-width: 1200px) and (hover: hover) and (pointer: fine) {
+  body.index-page .site-header .hero-main-title {
+    margin-top: 6px !important;
+    margin-bottom: 10px !important;
+  }
+
+  body.index-page .site-header .hero-main-title .hero-title-beginner,
+  body.index-page .site-header .hero-main-title .hero-title-intermediate {
+    width: auto !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    padding: 0.2em 0.7em !important;
+    font-size: clamp(1.52rem, 2.08vw, 2rem) !important;
+    line-height: 1.04 !important;
+    letter-spacing: 0.05em !important;
+    transform: none !important;
+    position: relative !important;
+  }
+
+  body.index-page .site-header .hero-main-title .amp-stack {
+    transform: none !important;
+    margin: 0 0.18em !important;
+    min-width: 0 !important;
+    height: auto !important;
+  }
+}
+
+/* PC only absolute final: flamboyant burst-star frame with roomy text area */
+@media (min-width: 1200px) and (hover: hover) and (pointer: fine) {
+  body.index-page .site-header .hero-main-title .hero-title-beginner,
+  body.index-page .site-header .hero-main-title .hero-title-intermediate {
+    position: relative !important;
+    display: inline-grid !important;
+    place-items: center !important;
+    min-width: 360px !important;
+    min-height: 96px !important;
+    padding: 0.64em 1.96em !important;
+    font-size: clamp(1.3rem, 1.56vw, 1.52rem) !important;
+    line-height: 1.1 !important;
+    letter-spacing: 0.01em !important;
+    white-space: nowrap !important;
+    clip-path: none !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    overflow: visible !important;
+    color: #ffffff !important;
+    text-shadow:
+      0 2px 0 rgba(8, 14, 34, 0.84),
+      0 0 10px rgba(0, 0, 0, 0.34) !important;
+    box-shadow:
+      0 10px 18px rgba(0, 0, 0, 0.42),
+      inset 0 1px 0 rgba(255, 255, 255, 0.26) !important;
+  }
+
+  body.index-page .site-header .hero-main-title .hero-title-beginner {
+    background:
+      radial-gradient(120% 140% at 16% 18%, rgba(217, 243, 255, 0.76) 0%, rgba(217, 243, 255, 0) 42%),
+      linear-gradient(126deg, #8ecbff 0%, #4f97ff 32%, #6f6bff 64%, #8a59d8 100%) !important;
+  }
+
+  body.index-page .site-header .hero-main-title .hero-title-intermediate {
+    background:
+      radial-gradient(120% 140% at 16% 18%, rgba(255, 224, 196, 0.76) 0%, rgba(255, 224, 196, 0) 42%),
+      linear-gradient(126deg, #ff9eb0 0%, #ff6f7f 32%, #ff9e59 64%, #d1ff6f 100%) !important;
+  }
+
+  body.index-page .site-header .hero-main-title .hero-title-beginner::before,
+  body.index-page .site-header .hero-main-title .hero-title-intermediate::before {
+    content: "" !important;
+    position: absolute !important;
+    inset: 0 !important;
+    pointer-events: none !important;
+    background: linear-gradient(120deg, rgba(255,255,255,0.28) 0%, rgba(255,255,255,0) 46%) !important;
+    mix-blend-mode: screen !important;
+    opacity: 0.56 !important;
+  }
+
+  body.index-page .site-header .hero-main-title .hero-title-beginner::after,
+  body.index-page .site-header .hero-main-title .hero-title-intermediate::after {
+    content: "" !important;
+    position: absolute !important;
+    inset: -22px !important;
+    pointer-events: none !important;
+    z-index: -1 !important;
+    clip-path: polygon(
+      50% 0%,
+      57% 15%,
+      72% 4%,
+      70% 22%,
+      88% 12%,
+      80% 30%,
+      100% 28%,
+      86% 44%,
+      100% 50%,
+      86% 56%,
+      100% 72%,
+      80% 70%,
+      88% 88%,
+      70% 78%,
+      72% 96%,
+      57% 85%,
+      50% 100%,
+      43% 85%,
+      28% 96%,
+      30% 78%,
+      12% 88%,
+      20% 70%,
+      0% 72%,
+      14% 56%,
+      0% 50%,
+      14% 44%,
+      0% 28%,
+      20% 30%,
+      12% 12%,
+      30% 22%,
+      28% 4%,
+      43% 15%
+    ) !important;
+    border: 3px solid rgba(244, 250, 255, 0.96) !important;
+    box-sizing: border-box !important;
+    opacity: 0.98 !important;
+    filter: drop-shadow(0 0 14px rgba(255, 255, 255, 0.22));
+  }
+}
+
+/* PC only absolute top-priority star shape lock */
+@media (min-width: 1200px) and (hover: hover) and (pointer: fine) {
+  body.index-page .site-header .hero-main-title .hero-title-beginner,
+  body.index-page .site-header .hero-main-title .hero-title-intermediate {
+    height: 96px !important;
+    min-height: 96px !important;
+    padding: 0.64em 1.96em !important;
+    font-size: clamp(1.44rem, 1.74vw, 1.64rem) !important;
+    line-height: 1.1 !important;
+    transform: none !important;
+    transform-origin: center center !important;
+    top: 0 !important;
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+    vertical-align: middle !important;
+    clip-path: polygon(
+      50% 1%,
+      57% 16%,
+      77% 6%,
+      72% 24%,
+      96% 22%,
+      80% 38%,
+      100% 50%,
+      80% 62%,
+      96% 78%,
+      72% 76%,
+      77% 94%,
+      57% 84%,
+      50% 99%,
+      43% 84%,
+      23% 94%,
+      28% 76%,
+      4% 78%,
+      20% 62%,
+      0% 50%,
+      20% 38%,
+      4% 22%,
+      28% 24%,
+      23% 6%,
+      43% 16%
+    ) !important;
+    border: 3px solid rgba(248, 252, 255, 0.98) !important;
+    overflow: hidden !important;
+    border-radius: 0 !important;
+    color: #f6fbff !important;
+    text-shadow:
+      0 2px 0 rgba(8, 12, 26, 0.9),
+      0 0 12px rgba(20, 255, 209, 0.25) !important;
+    box-shadow:
+      0 12px 20px rgba(0, 0, 0, 0.4),
+      inset 0 1px 0 rgba(255, 255, 255, 0.28) !important;
+  }
+
+  body.index-page .site-header .hero-main-title .hero-title-beginner {
+    background:
+      radial-gradient(54% 82% at 50% 52%, rgba(43, 113, 219, 0.82) 0%, rgba(43, 113, 219, 0.76) 26%, rgba(43, 113, 219, 0.2) 58%, rgba(43, 113, 219, 0) 100%),
+      radial-gradient(34% 56% at 12% 24%, rgba(157, 255, 236, 0.42) 0%, rgba(157, 255, 236, 0) 100%),
+      radial-gradient(32% 54% at 86% 20%, rgba(201, 191, 255, 0.4) 0%, rgba(201, 191, 255, 0) 100%),
+      radial-gradient(34% 56% at 16% 82%, rgba(255, 194, 236, 0.34) 0%, rgba(255, 194, 236, 0) 100%),
+      radial-gradient(34% 56% at 84% 82%, rgba(187, 225, 255, 0.38) 0%, rgba(187, 225, 255, 0) 100%),
+      linear-gradient(94deg, #3d7fc2 0%, #4e63c2 46%, #8a63bb 100%) !important;
+  }
+
+  body.index-page .site-header .hero-main-title .hero-title-intermediate {
+    background:
+      radial-gradient(56% 84% at 50% 52%, rgba(219, 47, 67, 0.84) 0%, rgba(219, 47, 67, 0.78) 28%, rgba(219, 47, 67, 0.24) 60%, rgba(219, 47, 67, 0) 100%),
+      radial-gradient(34% 58% at 10% 22%, rgba(255, 126, 46, 0.52) 0%, rgba(255, 126, 46, 0) 100%),
+      radial-gradient(34% 58% at 90% 20%, rgba(172, 72, 255, 0.56) 0%, rgba(172, 72, 255, 0) 100%),
+      radial-gradient(34% 58% at 14% 84%, rgba(255, 66, 176, 0.46) 0%, rgba(255, 66, 176, 0) 100%),
+      radial-gradient(34% 58% at 86% 84%, rgba(47, 219, 255, 0.46) 0%, rgba(47, 219, 255, 0) 100%),
+      linear-gradient(94deg, #c73b44 0%, #b03575 44%, #6c3ea6 100%) !important;
+  }
+}
+
+/* PC only: unique hero tabs (non-pill prism style) */
+@media (min-width: 1200px) and (hover: hover) and (pointer: fine) {
+  body.index-page .site-header .hero-icons {
+    gap: 10px !important;
+  }
+
+  body.index-page .site-header .hero-icons .hero-chip {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    padding: 7px 12px !important;
+    border-radius: 999px !important;
+    border: 1px solid rgba(255, 255, 255, 0.16) !important;
+    background:
+      rgba(255, 255, 255, 0.08) !important;
+    box-shadow:
+      0 4px 10px rgba(5, 8, 20, 0.28),
+      inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+    color: var(--text) !important;
+    font-size: 0.88rem !important;
+    letter-spacing: 0.01em !important;
+    line-height: 1.2 !important;
+    clip-path: none !important;
+    transform: none !important;
+  }
+
+  body.index-page .site-header .hero-icons .hero-chip svg {
+    width: 16px !important;
+    height: 16px !important;
+    color: #7afcff !important;
+    filter: none !important;
+  }
+}
+
+/* Index hero count text final size lock */
+body.index-page .site-header .hero-actions.hero-actions-paired .action-block .hero-stats .stat {
+  font-size: clamp(1.62rem, 3vw, 2.08rem) !important;
+  line-height: 1 !important;
+  font-weight: 800 !important;
+}
+
+body.index-page .site-header .hero-actions.hero-actions-paired .action-block .hero-stats .label {
+  font-size: clamp(0.84rem, 1.56vw, 1.04rem) !important;
+  line-height: 1.1 !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.02em !important;
+  white-space: nowrap !important;
+}
+
+/* PC only: add large top space above hero main sub text */
+@media (min-width: 1200px) and (hover: hover) and (pointer: fine) {
+  body.index-page .site-header .hero-main-title .hero-main-sub {
+    display: block !important;
+    margin-top: 44px !important;
+  }
+}
+
+/* PC only final lock: clean ampersand spacing + refreshed star colors */
+@media (min-width: 1200px) and (hover: hover) and (pointer: fine) {
+  body.index-page .site-header .hero-main-title > br {
+    display: none !important;
+  }
+
+  body.index-page .site-header .hero-main-title .amp-stack {
+    display: inline-block !important;
+    min-width: 0 !important;
+    width: auto !important;
+    height: auto !important;
+    margin: 0 0.08em !important;
+    padding: 0 !important;
+    transform: none !important;
+    align-self: center !important;
+    line-height: 1 !important;
+    background: none !important;
+    color: #ffd762 !important;
+    text-shadow: none !important;
+  }
+
+  body.index-page .site-header .hero-main-title .hero-title-beginner::before {
+    background:
+      radial-gradient(56% 84% at 50% 52%, rgba(128, 168, 118, 0.84) 0%, rgba(128, 168, 118, 0.74) 28%, rgba(128, 168, 118, 0.2) 60%, rgba(128, 168, 118, 0) 100%),
+      radial-gradient(34% 56% at 12% 24%, rgba(198, 223, 180, 0.4) 0%, rgba(198, 223, 180, 0) 100%),
+      radial-gradient(32% 54% at 86% 20%, rgba(173, 184, 148, 0.36) 0%, rgba(173, 184, 148, 0) 100%),
+      linear-gradient(94deg, #6d7f5f 0%, #7f7a62 46%, #5d6f61 100%) !important;
+  }
+
+  body.index-page .site-header .hero-main-title .hero-title-intermediate::before {
+    background:
+      radial-gradient(56% 84% at 50% 52%, rgba(171, 140, 92, 0.86) 0%, rgba(171, 140, 92, 0.76) 28%, rgba(171, 140, 92, 0.22) 60%, rgba(171, 140, 92, 0) 100%),
+      radial-gradient(34% 58% at 10% 22%, rgba(214, 188, 130, 0.42) 0%, rgba(214, 188, 130, 0) 100%),
+      radial-gradient(34% 58% at 90% 20%, rgba(156, 131, 110, 0.36) 0%, rgba(156, 131, 110, 0) 100%),
+      linear-gradient(94deg, #8a7050 0%, #8c7d61 44%, #6e5f4d 100%) !important;
+  }
+
+  body.index-page .site-header .hero-main-title .hero-title-beginner::after {
+    background: radial-gradient(circle at 50% 50%, rgba(160, 178, 142, 0.34) 0%, rgba(160, 178, 142, 0.18) 50%, rgba(160, 178, 142, 0.04) 76%, rgba(160, 178, 142, 0) 100%) !important;
+  }
+
+  body.index-page .site-header .hero-main-title .hero-title-intermediate::after {
+    background: radial-gradient(circle at 50% 50%, rgba(184, 158, 122, 0.34) 0%, rgba(184, 158, 122, 0.18) 50%, rgba(184, 158, 122, 0.04) 76%, rgba(184, 158, 122, 0) 100%) !important;
+  }
+
+  body.index-page .site-header .hero-main-title .hero-title-beginner {
+    color: #ffffff !important;
+    text-shadow:
+      0 2px 0 rgba(10, 12, 20, 0.9),
+      0 0 10px rgba(0, 0, 0, 0.35) !important;
+  }
+
+  body.index-page .site-header .hero-main-title .hero-title-intermediate {
+    color: #ffffff !important;
+    text-shadow:
+      0 2px 0 rgba(10, 12, 20, 0.9),
+      0 0 10px rgba(0, 0, 0, 0.35) !important;
+  }
+
+  body.index-page .site-header .hero-main-title .hero-title-beginner .title-word-main,
+  body.index-page .site-header .hero-main-title .hero-title-intermediate .title-word-main {
+    color: #4ea6ff !important;
+    white-space: nowrap !important;
+  }
+
+  body.index-page .site-header .hero-main-title .hero-title-beginner .title-word-sub,
+  body.index-page .site-header .hero-main-title .hero-title-intermediate .title-word-sub {
+    color: #ffffff !important;
+    white-space: nowrap !important;
+    margin-left: 0.04em !important;
+  }
+
+  body.index-page .site-header .hero-main-title .hero-title-beginner,
+  body.index-page .site-header .hero-main-title .hero-title-intermediate {
+    white-space: nowrap !important;
+  }
+}
+
+/* Global copy/select safety: keep text selectable across pages */
+html,
+body,
+h1, h2, h3, h4, h5, h6,
+p, span, li, dt, dd,
+a, strong, em, small,
+label, figcaption,
+input, textarea {
+  -webkit-user-select: text !important;
+  user-select: text !important;
+}
+
+button,
+.nav-toggle {
+  -webkit-user-select: none !important;
+  user-select: none !important;
+}
+
+/* PC only final lock: keep title words in one line */
+@media (min-width: 1200px) and (hover: hover) and (pointer: fine) {
+  body.index-page .site-header .hero-main-title .hero-title-beginner,
+  body.index-page .site-header .hero-main-title .hero-title-intermediate {
+    display: inline-block !important;
+    white-space: nowrap !important;
+  }
+
+  body.index-page .site-header .hero-main-title .hero-title-beginner .title-word-main,
+  body.index-page .site-header .hero-main-title .hero-title-beginner .title-word-sub,
+  body.index-page .site-header .hero-main-title .hero-title-intermediate .title-word-main,
+  body.index-page .site-header .hero-main-title .hero-title-intermediate .title-word-sub {
+    display: inline-block !important;
+    white-space: nowrap !important;
+  }
+}
+
+
+/* PC only: circular halo behind current star badges */
+@media (min-width: 1200px) and (hover: hover) and (pointer: fine) {
+  body.index-page .site-header .hero-main-title .hero-title-beginner,
+  body.index-page .site-header .hero-main-title .hero-title-intermediate {
+    isolation: isolate !important;
+  }
+
+  body.index-page .site-header .hero-main-title .hero-title-beginner::after,
+  body.index-page .site-header .hero-main-title .hero-title-intermediate::after {
+    content: "" !important;
+    position: absolute !important;
+    left: 50% !important;
+    top: 50% !important;
+    width: 142% !important;
+    height: 178% !important;
+    transform: translate(-50%, -50%) !important;
+    border-radius: 999px !important;
+    z-index: -1 !important;
+    pointer-events: none !important;
+    opacity: 0.68 !important;
+    box-shadow: 0 10px 22px rgba(0, 0, 0, 0.26) !important;
+  }
+
+  body.index-page .site-header .hero-main-title .hero-title-beginner::after {
+    background: radial-gradient(circle at 50% 50%, rgba(164, 179, 152, 0.42) 0%, rgba(164, 179, 152, 0.22) 48%, rgba(164, 179, 152, 0.04) 78%, rgba(164, 179, 152, 0) 100%) !important;
+  }
+
+  body.index-page .site-header .hero-main-title .hero-title-intermediate::after {
+    background: radial-gradient(circle at 50% 50%, rgba(188, 160, 122, 0.4) 0%, rgba(188, 160, 122, 0.2) 48%, rgba(188, 160, 122, 0.04) 78%, rgba(188, 160, 122, 0) 100%) !important;
+  }
+}
+
+/* PC only: visible circular halo + star palette tuned to earth background */
+@media (min-width: 1200px) and (hover: hover) and (pointer: fine) {
+  body.index-page .site-header .hero-icons {
+    margin-bottom: 16px !important;
+  }
+
+  body.index-page .site-header .hero-main-title {
+    margin-top: 18px !important;
+    margin-bottom: 44px !important;
+  }
+
+  body.index-page .site-header .lead {
+    margin-top: 0 !important;
+    position: relative !important;
+    z-index: 2 !important;
+  }
+
+  body.index-page .site-header .hero-main-title .hero-title-beginner,
+  body.index-page .site-header .hero-main-title .hero-title-intermediate {
+    background: transparent !important;
+    clip-path: none !important;
+    border: 0 !important;
+    overflow: visible !important;
+    position: relative !important;
+    z-index: 0 !important;
+  }
+
+  body.index-page .site-header .hero-main-title .hero-title-beginner::before,
+  body.index-page .site-header .hero-main-title .hero-title-intermediate::before {
+    content: "" !important;
+    position: absolute !important;
+    inset: 0 !important;
+    z-index: -1 !important;
+    clip-path: polygon(
+      50% 1%,
+      57% 16%,
+      77% 6%,
+      72% 24%,
+      96% 22%,
+      80% 38%,
+      100% 50%,
+      80% 62%,
+      96% 78%,
+      72% 76%,
+      77% 94%,
+      57% 84%,
+      50% 99%,
+      43% 84%,
+      23% 94%,
+      28% 76%,
+      4% 78%,
+      20% 62%,
+      0% 50%,
+      20% 38%,
+      4% 22%,
+      28% 24%,
+      23% 6%,
+      43% 16%
+    ) !important;
+    border: 3px solid rgba(236, 244, 255, 0.92) !important;
+    box-sizing: border-box !important;
+  }
+
+  body.index-page .site-header .hero-main-title .hero-title-beginner::before {
+    background:
+      radial-gradient(54% 82% at 50% 52%, rgba(128, 168, 118, 0.84) 0%, rgba(128, 168, 118, 0.74) 26%, rgba(128, 168, 118, 0.2) 58%, rgba(128, 168, 118, 0) 100%),
+      radial-gradient(34% 56% at 12% 24%, rgba(198, 223, 180, 0.4) 0%, rgba(198, 223, 180, 0) 100%),
+      radial-gradient(32% 54% at 86% 20%, rgba(173, 184, 148, 0.36) 0%, rgba(173, 184, 148, 0) 100%),
+      linear-gradient(94deg, #6d7f5f 0%, #7f7a62 46%, #5d6f61 100%) !important;
+  }
+
+  body.index-page .site-header .hero-main-title .hero-title-intermediate::before {
+    background:
+      radial-gradient(56% 84% at 50% 52%, rgba(171, 140, 92, 0.86) 0%, rgba(171, 140, 92, 0.76) 28%, rgba(171, 140, 92, 0.22) 60%, rgba(171, 140, 92, 0) 100%),
+      radial-gradient(34% 58% at 10% 22%, rgba(214, 188, 130, 0.42) 0%, rgba(214, 188, 130, 0) 100%),
+      radial-gradient(34% 58% at 90% 20%, rgba(156, 131, 110, 0.36) 0%, rgba(156, 131, 110, 0) 100%),
+      linear-gradient(94deg, #8a7050 0%, #8c7d61 44%, #6e5f4d 100%) !important;
+  }
+
+  body.index-page .site-header .hero-main-title .hero-title-beginner::after,
+  body.index-page .site-header .hero-main-title .hero-title-intermediate::after {
+    content: "" !important;
+    position: absolute !important;
+    left: 50% !important;
+    top: 50% !important;
+    width: 126% !important;
+    height: 190% !important;
+    transform: translate(-50%, -50%) !important;
+    border-radius: 999px !important;
+    z-index: -2 !important;
+    pointer-events: none !important;
+    opacity: 0.82 !important;
+  }
+
+  body.index-page .site-header .hero-main-title .hero-title-beginner::after {
+    background: radial-gradient(circle at 50% 50%, rgba(160, 178, 142, 0.34) 0%, rgba(160, 178, 142, 0.18) 50%, rgba(160, 178, 142, 0.04) 76%, rgba(160, 178, 142, 0) 100%) !important;
+  }
+
+  body.index-page .site-header .hero-main-title .hero-title-intermediate::after {
+    background: radial-gradient(circle at 50% 50%, rgba(184, 158, 122, 0.34) 0%, rgba(184, 158, 122, 0.18) 50%, rgba(184, 158, 122, 0.04) 76%, rgba(184, 158, 122, 0) 100%) !important;
+  }
+}
+
+/* PC only final lock: center text in each title frame */
+@media (min-width: 1200px) and (hover: hover) and (pointer: fine) {
+  body.index-page .site-header .hero-main-title .hero-title-beginner,
+  body.index-page .site-header .hero-main-title .hero-title-intermediate {
+    display: inline-grid !important;
+    place-items: center !important;
+    align-content: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    vertical-align: middle !important;
+    white-space: nowrap !important;
+    line-height: 1.1 !important;
+  }
+}
+
+/* PC only final design: futuristic star glass with orbital halo */
+@media (min-width: 1200px) and (hover: hover) and (pointer: fine) {
+  body.index-page .site-header .hero-main-title .hero-title-beginner,
+  body.index-page .site-header .hero-main-title .hero-title-intermediate {
+    position: relative !important;
+    isolation: isolate !important;
+    color: #f8fbff !important;
+    text-shadow:
+      0 2px 0 rgba(8, 12, 22, 0.88),
+      0 0 14px rgba(255, 255, 255, 0.28),
+      0 0 28px rgba(0, 0, 0, 0.24) !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.02em !important;
+  }
+
+  body.index-page .site-header .hero-main-title .hero-title-beginner::before,
+  body.index-page .site-header .hero-main-title .hero-title-intermediate::before {
+    content: "" !important;
+    position: absolute !important;
+    inset: -2px !important;
+    z-index: -1 !important;
+    clip-path: polygon(
+      50% 1%,
+      57% 16%,
+      77% 6%,
+      72% 24%,
+      96% 22%,
+      80% 38%,
+      100% 50%,
+      80% 62%,
+      96% 78%,
+      72% 76%,
+      77% 94%,
+      57% 84%,
+      50% 99%,
+      43% 84%,
+      23% 94%,
+      28% 76%,
+      4% 78%,
+      20% 62%,
+      0% 50%,
+      20% 38%,
+      4% 22%,
+      28% 24%,
+      23% 6%,
+      43% 16%
+    ) !important;
+    border: 2px solid rgba(230, 240, 255, 0.9) !important;
+    box-sizing: border-box !important;
+    box-shadow:
+      0 12px 26px rgba(0, 0, 0, 0.38),
+      inset 0 1px 0 rgba(255, 255, 255, 0.34),
+      inset 0 -8px 20px rgba(0, 0, 0, 0.16) !important;
+    transform-origin: 50% 50% !important;
+  }
+
+  body.index-page .site-header .hero-main-title .hero-title-beginner::before {
+    background:
+      radial-gradient(120% 120% at 20% 18%, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0) 40%),
+      conic-gradient(from 220deg, #67d8c8 0deg, #63a9e3 110deg, #8c8ce7 220deg, #67d8c8 360deg) !important;
+  }
+
+  body.index-page .site-header .hero-main-title .hero-title-intermediate::before {
+    background:
+      radial-gradient(120% 120% at 20% 18%, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0) 40%),
+      conic-gradient(from 30deg, #e2b36b 0deg, #d58f7d 120deg, #9e7bc2 240deg, #e2b36b 360deg) !important;
+  }
+
+  body.index-page .site-header .hero-main-title .hero-title-beginner::after,
+  body.index-page .site-header .hero-main-title .hero-title-intermediate::after {
+    content: "" !important;
+    position: absolute !important;
+    left: 50% !important;
+    top: 50% !important;
+    width: 134% !important;
+    height: 184% !important;
+    transform: translate(-50%, -50%) !important;
+    border-radius: 999px !important;
+    z-index: -2 !important;
+    pointer-events: none !important;
+    opacity: 0.84 !important;
+  }
+
+  body.index-page .site-header .hero-main-title .hero-title-beginner::after {
+    background:
+      radial-gradient(circle at 50% 50%, rgba(119, 196, 210, 0.38) 0%, rgba(119, 196, 210, 0.16) 52%, rgba(119, 196, 210, 0.02) 80%, rgba(119, 196, 210, 0) 100%) !important;
+  }
+
+  body.index-page .site-header .hero-main-title .hero-title-intermediate::after {
+    background:
+      radial-gradient(circle at 50% 50%, rgba(188, 151, 112, 0.36) 0%, rgba(188, 151, 112, 0.15) 52%, rgba(188, 151, 112, 0.02) 80%, rgba(188, 151, 112, 0) 100%) !important;
+  }
+
+  body.index-page .site-header .hero-main-title .hero-title-beginner,
+  body.index-page .site-header .hero-main-title .hero-title-intermediate {
+    font-size: clamp(1.7rem, 2.15vw, 2.08rem) !important;
+    line-height: 1.04 !important;
+  }
+
+  body.index-page .site-header .hero-main-title .hero-title-beginner {
+    color: #47c8ff !important;
+    text-shadow:
+      0 2px 0 rgba(6, 10, 24, 0.92),
+      0 0 14px rgba(71, 200, 255, 0.62),
+      0 0 26px rgba(71, 200, 255, 0.34) !important;
+  }
+
+  body.index-page .site-header .hero-main-title .hero-title-intermediate {
+    color: #ff6a3d !important;
+    text-shadow:
+      0 2px 0 rgba(14, 8, 4, 0.9),
+      0 0 14px rgba(255, 106, 61, 0.62),
+      0 0 26px rgba(255, 106, 61, 0.34) !important;
+  }
+}
+
+/* PC only final override: modern high-contrast title cards (no animation) */
+@media (min-width: 1200px) and (hover: hover) and (pointer: fine) {
+  body.index-page .site-header .hero-main-title .hero-title-beginner,
+  body.index-page .site-header .hero-main-title .hero-title-intermediate {
+    position: relative !important;
+    display: inline-grid !important;
+    place-items: center !important;
+    min-width: 362px !important;
+    min-height: 104px !important;
+    padding: 0.7em 1.8em !important;
+    border-radius: 0 !important;
+    clip-path: polygon(
+      50% 1%,
+      57% 16%,
+      77% 6%,
+      72% 24%,
+      96% 22%,
+      80% 38%,
+      100% 50%,
+      80% 62%,
+      96% 78%,
+      72% 76%,
+      77% 94%,
+      57% 84%,
+      50% 99%,
+      43% 84%,
+      23% 94%,
+      28% 76%,
+      4% 78%,
+      20% 62%,
+      0% 50%,
+      20% 38%,
+      4% 22%,
+      28% 24%,
+      23% 6%,
+      43% 16%
+    ) !important;
+    border: 2px solid rgba(243, 248, 255, 0.88) !important;
+    box-shadow:
+      0 12px 24px rgba(0, 0, 0, 0.4),
+      inset 0 1px 0 rgba(255, 255, 255, 0.3) !important;
+    color: #ffffff !important;
+    font-size: clamp(1.78rem, 2.25vw, 2.14rem) !important;
+    line-height: 1.03 !important;
+    letter-spacing: 0.015em !important;
+    text-align: center !important;
+    white-space: nowrap !important;
+    text-shadow:
+      0 2px 0 rgba(8, 12, 20, 0.92),
+      0 0 8px rgba(0, 0, 0, 0.34) !important;
+    overflow: hidden !important;
+  }
+
+  body.index-page .site-header .hero-main-title .hero-title-beginner {
+    background:
+      linear-gradient(135deg, rgba(22, 56, 98, 0.95) 0%, rgba(42, 110, 162, 0.94) 54%, rgba(73, 132, 176, 0.94) 100%) !important;
+  }
+
+  body.index-page .site-header .hero-main-title .hero-title-intermediate {
+    background:
+      linear-gradient(135deg, rgba(98, 38, 26, 0.95) 0%, rgba(154, 79, 44, 0.94) 54%, rgba(186, 112, 58, 0.94) 100%) !important;
+  }
+
+}
+
+/* PC only absolute final: modern palette hard override (star kept) */
+@media (min-width: 1200px) and (hover: hover) and (pointer: fine) {
+  body.index-page .site-header .hero-main-title .hero-title-beginner,
+  body.index-page .site-header .hero-main-title .hero-title-intermediate {
+    clip-path: polygon(
+      50% 1%,
+      57% 16%,
+      77% 6%,
+      72% 24%,
+      96% 22%,
+      80% 38%,
+      100% 50%,
+      80% 62%,
+      96% 78%,
+      72% 76%,
+      77% 94%,
+      57% 84%,
+      50% 99%,
+      43% 84%,
+      23% 94%,
+      28% 76%,
+      4% 78%,
+      20% 62%,
+      0% 50%,
+      20% 38%,
+      4% 22%,
+      28% 24%,
+      23% 6%,
+      43% 16%
+    ) !important;
+    border: 2px solid rgba(245, 249, 255, 0.96) !important;
+    box-shadow:
+      0 0 0 2px rgba(255, 255, 255, 0.16),
+      0 16px 28px rgba(0, 0, 0, 0.46),
+      0 0 28px rgba(255, 255, 255, 0.16) !important;
+    color: #ffffff !important;
+    font-size: clamp(1.72rem, 2.1vw, 2.04rem) !important;
+    line-height: 1.03 !important;
+    text-shadow:
+      0 2px 0 rgba(10, 12, 22, 0.94),
+      0 0 10px rgba(0, 0, 0, 0.42) !important;
+  }
+
+  body.index-page .site-header .hero-main-title .hero-title-beginner {
+    background: linear-gradient(135deg, #0aa7ff 0%, #3e7bff 48%, #7a4dff 100%) !important;
+  }
+
+  body.index-page .site-header .hero-main-title .hero-title-intermediate {
+    background: linear-gradient(135deg, #ff3f8e 0%, #ff6f5e 48%, #ffae2b 100%) !important;
+  }
+
+  body.index-page .site-header .hero-main-title .hero-title-beginner::before,
+  body.index-page .site-header .hero-main-title .hero-title-beginner::after,
+  body.index-page .site-header .hero-main-title .hero-title-intermediate::before,
+  body.index-page .site-header .hero-main-title .hero-title-intermediate::after {
+    content: none !important;
+    background: none !important;
+  }
+}
+
+/* PC only ABSOLUTE FINAL: horror-style title design (non-star) */
+@media (min-width: 1200px) and (hover: hover) and (pointer: fine) {
+  body.index-page .site-header .hero-main-title .hero-title-beginner,
+  body.index-page .site-header .hero-main-title .hero-title-intermediate {
+    min-width: 408px !important;
+    min-height: 112px !important;
+    padding: 0.82em 2em !important;
+    clip-path: polygon(2% 8%, 10% 2%, 92% 4%, 98% 12%, 96% 90%, 88% 98%, 8% 96%, 2% 88%) !important;
+    border: 2px solid rgba(240, 220, 220, 0.5) !important;
+    border-radius: 0 !important;
+    box-shadow:
+      0 14px 28px rgba(0, 0, 0, 0.56),
+      inset 0 1px 0 rgba(255, 255, 255, 0.1) !important;
+    font-size: clamp(1.84rem, 2.25vw, 2.16rem) !important;
+    line-height: 1.03 !important;
+    letter-spacing: 0.03em !important;
+    color: #f9f0f0 !important;
+    text-shadow:
+      0 2px 0 rgba(0, 0, 0, 0.9),
+      1px 0 0 rgba(176, 20, 44, 0.55),
+      -1px 0 0 rgba(20, 128, 176, 0.45) !important;
+    position: relative !important;
+    overflow: hidden !important;
+  }
+
+  body.index-page .site-header .hero-main-title .hero-title-beginner {
+    background:
+      linear-gradient(150deg, #120f18 0%, #1f1428 45%, #0e2024 100%) !important;
+  }
+
+  body.index-page .site-header .hero-main-title .hero-title-intermediate {
+    background:
+      linear-gradient(150deg, #1a0e12 0%, #2b1118 45%, #24180d 100%) !important;
+  }
+
+  body.index-page .site-header .hero-main-title .hero-title-beginner::before,
+  body.index-page .site-header .hero-main-title .hero-title-intermediate::before {
+    content: "" !important;
+    position: absolute !important;
+    inset: 0 !important;
+    pointer-events: none !important;
+    background:
+      repeating-linear-gradient(
+        -18deg,
+        rgba(255, 255, 255, 0.09) 0 1px,
+        rgba(255, 255, 255, 0) 1px 9px
+      ),
+      radial-gradient(140% 120% at 8% 10%, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0) 42%) !important;
+    opacity: 0.6 !important;
+    z-index: 1 !important;
+  }
+
+  body.index-page .site-header .hero-main-title .hero-title-beginner::after,
+  body.index-page .site-header .hero-main-title .hero-title-intermediate::after {
+    content: "" !important;
+    position: absolute !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: -2px !important;
+    height: 14px !important;
+    background: linear-gradient(180deg, rgba(150, 20, 36, 0) 0%, rgba(150, 20, 36, 0.46) 100%) !important;
+    z-index: 1 !important;
+  }
+}
+
+/* PC only ABSOLUTE FINAL: keep hero copy larger (no shrink) */
+@media (min-width: 1200px) and (hover: hover) and (pointer: fine) {
+  body.index-page .site-header .hero-main-title .hero-main-sub {
+    font-size: clamp(1.34rem, 1.82vw, 1.62rem) !important;
+    line-height: 1.1 !important;
+  }
+
+  body.index-page .site-header .lead {
+    font-size: clamp(1.14rem, 1.5vw, 1.3rem) !important;
+    line-height: 1.38 !important;
+  }
+}
+
+/* PC only ABSOLUTE FINAL: star + new layered elements */
+@media (min-width: 1200px) and (hover: hover) and (pointer: fine) {
+  body.index-page .site-header .hero-main-title .hero-title-beginner,
+  body.index-page .site-header .hero-main-title .hero-title-intermediate {
+    overflow: visible !important;
+    isolation: isolate !important;
+  }
+
+  body.index-page .site-header .hero-main-title .hero-title-beginner::before,
+  body.index-page .site-header .hero-main-title .hero-title-intermediate::before {
+    content: "" !important;
+    position: absolute !important;
+    inset: 6px !important;
+    clip-path: inherit !important;
+    pointer-events: none !important;
+    z-index: 1 !important;
+    background:
+      repeating-linear-gradient(
+        112deg,
+        rgba(255, 255, 255, 0.22) 0 2px,
+        rgba(255, 255, 255, 0) 2px 10px
+      ),
+      repeating-linear-gradient(
+        -112deg,
+        rgba(255, 255, 255, 0.12) 0 1px,
+        rgba(255, 255, 255, 0) 1px 9px
+      ) !important;
+    mix-blend-mode: screen !important;
+    opacity: 0.45 !important;
+  }
+
+  body.index-page .site-header .hero-main-title .hero-title-beginner::after,
+  body.index-page .site-header .hero-main-title .hero-title-intermediate::after {
+    content: "" !important;
+    position: absolute !important;
+    right: 10px !important;
+    top: 8px !important;
+    width: 28px !important;
+    height: 6px !important;
+    border-radius: 999px !important;
+    pointer-events: none !important;
+    z-index: 2 !important;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.2) 100%) !important;
+    box-shadow:
+      -10px 0 0 rgba(255, 255, 255, 0.45),
+      -20px 0 0 rgba(255, 255, 255, 0.2) !important;
+    opacity: 0.9 !important;
+  }
+}
+
+/* PC only ABSOLUTE FINAL: restore time-capsule style for hero-main-sub */
+@media (min-width: 1200px) and (hover: hover) and (pointer: fine) {
+  body.index-page .site-header .hero-main-title .hero-main-sub {
+    display: inline-block !important;
+    width: fit-content !important;
+    max-width: min(100%, 980px) !important;
+    margin: 16px auto 0 !important;
+    padding: 10px 22px !important;
+    border-radius: 999px !important;
+    border: 1px solid rgba(216, 229, 248, 0.58) !important;
+    clip-path: none !important;
+    background: linear-gradient(135deg, rgba(20, 32, 58, 0.9) 0%, rgba(38, 40, 74, 0.86) 52%, rgba(24, 44, 62, 0.88) 100%) !important;
+    box-shadow:
+      0 10px 20px rgba(0, 0, 0, 0.3),
+      inset 0 1px 0 rgba(255, 255, 255, 0.16) !important;
+    color: #f4f8ff !important;
+    font-size: clamp(1.28rem, 1.72vw, 1.54rem) !important;
+    line-height: 1.1 !important;
+    letter-spacing: 0.008em !important;
+    text-shadow: 0 1px 0 rgba(8, 12, 20, 0.86) !important;
+    white-space: nowrap !important;
+    text-align: center !important;
+  }
+
+  body.index-page .site-header .hero-main-title .hero-main-sub::before {
+    content: "" !important;
+    position: absolute !important;
+    top: 9px !important;
+    left: 10px !important;
+    width: 8px !important;
+    height: 8px !important;
+    border-radius: 999px !important;
+    background: #4ae6ff !important;
+    box-shadow:
+      12px 0 0 #5ea0ff,
+      24px 0 0 #b47bff !important;
+    opacity: 0.95 !important;
+  }
+
+  body.index-page .site-header .hero-main-title .hero-main-sub::after {
+    content: "" !important;
+    position: absolute !important;
+    top: 9px !important;
+    right: 10px !important;
+    width: 8px !important;
+    height: 8px !important;
+    border-radius: 999px !important;
+    background: #ffd366 !important;
+    box-shadow:
+      -12px 0 0 #ff8fa8,
+      -24px 0 0 #ff6fd6 !important;
+    opacity: 0.95 !important;
+  }
+}
+
+/* PC ONLY LAST FINAL: new hero-main-sub design */
+@media (min-width: 1200px) and (hover: hover) and (pointer: fine) {
+  body.index-page .site-header .hero-main-title .hero-main-sub {
+    border-radius: 4px !important;
+    border: 2px solid rgba(223, 236, 255, 0.84) !important;
+    clip-path: polygon(0 0, 95% 0, 100% 30%, 100% 100%, 5% 100%, 0 70%) !important;
+    background:
+      linear-gradient(90deg, rgba(255, 255, 255, 0.16) 0 4px, transparent 4px 100%),
+      linear-gradient(140deg, rgba(12, 24, 46, 0.92) 0%, rgba(25, 30, 62, 0.88) 58%, rgba(13, 38, 60, 0.9) 100%) !important;
+    box-shadow:
+      0 0 0 1px rgba(85, 165, 255, 0.28),
+      0 10px 20px rgba(0, 0, 0, 0.34) !important;
+    color: #f6fbff !important;
+    font-size: clamp(1.24rem, 1.64vw, 1.46rem) !important;
+    letter-spacing: 0.01em !important;
+  }
+}
+
+/* PC only ABSOLUTE FINAL: high-impact title star design */
+@media (min-width: 1200px) and (hover: hover) and (pointer: fine) {
+  body.index-page .site-header .hero-main-title .hero-title-beginner,
+  body.index-page .site-header .hero-main-title .hero-title-intermediate {
+    min-width: 392px !important;
+    min-height: 114px !important;
+    padding: 0.76em 2.08em !important;
+    border: 3px solid rgba(255, 255, 255, 0.98) !important;
+    box-shadow:
+      0 0 0 3px rgba(255, 255, 255, 0.14),
+      0 0 34px rgba(255, 255, 255, 0.24),
+      0 18px 32px rgba(0, 0, 0, 0.5) !important;
+    font-size: clamp(1.88rem, 2.36vw, 2.3rem) !important;
+    line-height: 1.02 !important;
+    letter-spacing: 0.024em !important;
+    color: #ffffff !important;
+    text-shadow:
+      0 2px 0 rgba(5, 8, 18, 0.96),
+      0 0 16px rgba(255, 255, 255, 0.46) !important;
+  }
+
+  body.index-page .site-header .hero-main-title .hero-title-beginner {
+    background:
+      conic-gradient(from 235deg, #00f0ff 0deg, #00ff9c 100deg, #63d3ff 185deg, #7f65ff 280deg, #00f0ff 360deg) !important;
+  }
+
+  body.index-page .site-header .hero-main-title .hero-title-intermediate {
+    background:
+      conic-gradient(from 10deg, #ff255f 0deg, #ff4a2c 95deg, #ff9c26 190deg, #ff3aa9 300deg, #ff255f 360deg) !important;
+  }
+
+  body.index-page .site-header .hero-main-title .hero-title-beginner::before,
+  body.index-page .site-header .hero-main-title .hero-title-intermediate::before {
+    content: "" !important;
+    position: absolute !important;
+    inset: 0 !important;
+    clip-path: inherit !important;
+    pointer-events: none !important;
+    z-index: 1 !important;
+    background:
+      repeating-linear-gradient(
+        -24deg,
+        rgba(255, 255, 255, 0.34) 0 3px,
+        rgba(255, 255, 255, 0) 3px 10px
+      ) !important;
+    mix-blend-mode: screen !important;
+    opacity: 0.62 !important;
+  }
+
+  body.index-page .site-header .hero-main-title .hero-title-beginner::after,
+  body.index-page .site-header .hero-main-title .hero-title-intermediate::after {
+    content: "" !important;
+    position: absolute !important;
+    left: 50% !important;
+    top: 50% !important;
+    width: 150% !important;
+    height: 204% !important;
+    transform: translate(-50%, -50%) !important;
+    border-radius: 999px !important;
+    pointer-events: none !important;
+    z-index: -2 !important;
+    opacity: 0.94 !important;
+  }
+
+  body.index-page .site-header .hero-main-title .hero-title-beginner::after {
+    background: radial-gradient(circle at 50% 50%, rgba(0, 255, 214, 0.56) 0%, rgba(0, 255, 214, 0.22) 56%, rgba(0, 255, 214, 0) 100%) !important;
+  }
+
+  body.index-page .site-header .hero-main-title .hero-title-intermediate::after {
+    background: radial-gradient(circle at 50% 50%, rgba(255, 92, 46, 0.58) 0%, rgba(255, 92, 46, 0.22) 56%, rgba(255, 92, 46, 0) 100%) !important;
+  }
+}
+
+/* PC only absolute final: tighten hero-main-sub horizontal frame */
+@media (min-width: 1200px) and (hover: hover) and (pointer: fine) {
+  body.index-page .site-header .hero-main-title .hero-main-sub {
+    display: block !important;
+    width: auto !important;
+    margin-top: 44px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    letter-spacing: 0.005em !important;
+    font-size: clamp(1.42rem, 2.05vw, 1.86rem) !important;
+    line-height: 1.14 !important;
+    white-space: nowrap !important;
+    text-align: center !important;
+    font-weight: 700 !important;
+    color: #f7fbff !important;
+    background: none !important;
+    -webkit-background-clip: border-box !important;
+    background-clip: border-box !important;
+    -webkit-text-fill-color: currentColor !important;
+    text-fill-color: currentColor !important;
+    text-shadow: 0 2px 0 rgba(8, 12, 22, 0.78), 0 0 8px rgba(0, 0, 0, 0.28) !important;
+    font-family: inherit !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
+
+  body.index-page .site-header .hero-main-title .hero-main-sub::before,
+  body.index-page .site-header .hero-main-title .hero-main-sub::after {
+    content: none !important;
+  }
+}
+
+/* PC only absolute final: bold avant-garde star treatment */
+@media (min-width: 1200px) and (hover: hover) and (pointer: fine) {
+  body.index-page .site-header .hero-main-title .hero-title-beginner,
+  body.index-page .site-header .hero-main-title .hero-title-intermediate {
+    clip-path: polygon(
+      50% 1%,
+      57% 16%,
+      77% 6%,
+      72% 24%,
+      96% 22%,
+      80% 38%,
+      100% 50%,
+      80% 62%,
+      96% 78%,
+      72% 76%,
+      77% 94%,
+      57% 84%,
+      50% 99%,
+      43% 84%,
+      23% 94%,
+      28% 76%,
+      4% 78%,
+      20% 62%,
+      0% 50%,
+      20% 38%,
+      4% 22%,
+      28% 24%,
+      23% 6%,
+      43% 16%
+    ) !important;
+    border: 3px solid rgba(255, 255, 255, 0.98) !important;
+    box-shadow:
+      0 0 0 4px rgba(255, 255, 255, 0.14),
+      0 0 36px rgba(255, 255, 255, 0.24),
+      0 22px 34px rgba(0, 0, 0, 0.52) !important;
+    font-size: clamp(1.84rem, 2.35vw, 2.28rem) !important;
+    line-height: 1.02 !important;
+    letter-spacing: 0.024em !important;
+    color: #ffffff !important;
+    text-shadow:
+      0 2px 0 rgba(7, 10, 18, 0.96),
+      0 0 14px rgba(255, 255, 255, 0.44) !important;
+    overflow: visible !important;
+  }
+
+  body.index-page .site-header .hero-main-title .hero-title-beginner {
+    background:
+      conic-gradient(from 230deg, #00ffd5 0deg, #00b3ff 90deg, #6f52ff 190deg, #00ffd5 360deg) !important;
+  }
+
+  body.index-page .site-header .hero-main-title .hero-title-intermediate {
+    background:
+      conic-gradient(from 12deg, #ff174f 0deg, #ff2d2d 95deg, #ff4b3b 180deg, #ff174f 360deg) !important;
+  }
+
+  body.index-page .site-header .hero-main-title .hero-title-beginner::before,
+  body.index-page .site-header .hero-main-title .hero-title-intermediate::before {
+    content: "" !important;
+    position: absolute !important;
+    inset: 0 !important;
+    z-index: 1 !important;
+    pointer-events: none !important;
+    clip-path: inherit !important;
+    background:
+      repeating-linear-gradient(
+        -26deg,
+        rgba(255, 255, 255, 0.34) 0 3px,
+        rgba(255, 255, 255, 0) 3px 10px
+      ),
+      linear-gradient(180deg, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0) 44%) !important;
+    mix-blend-mode: screen !important;
+    opacity: 0.66 !important;
+  }
+
+  body.index-page .site-header .hero-main-title .hero-title-beginner::after,
+  body.index-page .site-header .hero-main-title .hero-title-intermediate::after {
+    content: "" !important;
+    position: absolute !important;
+    left: 50% !important;
+    top: 50% !important;
+    width: 152% !important;
+    height: 204% !important;
+    transform: translate(-50%, -50%) !important;
+    border-radius: 999px !important;
+    pointer-events: none !important;
+    z-index: -2 !important;
+    opacity: 0.95 !important;
+  }
+
+  body.index-page .site-header .hero-main-title .hero-title-beginner::after {
+    background: radial-gradient(circle at 50% 50%, rgba(0, 255, 214, 0.58) 0%, rgba(0, 255, 214, 0.24) 56%, rgba(0, 255, 214, 0) 100%) !important;
+  }
+
+  body.index-page .site-header .hero-main-title .hero-title-intermediate::after {
+    background: radial-gradient(circle at 50% 50%, rgba(255, 55, 55, 0.62) 0%, rgba(255, 55, 55, 0.24) 56%, rgba(255, 55, 55, 0) 100%) !important;
+  }
+}
+
+/* PC only final: bold frame for hero-main-sub */
+@media (min-width: 1200px) and (hover: hover) and (pointer: fine) {
+  body.index-page .site-header .hero-main-title .hero-main-sub {
+    display: inline-block !important;
+    width: fit-content !important;
+    max-width: 100% !important;
+    margin-top: 44px !important;
+    padding: 8px 14px !important;
+    border-radius: 0 !important;
+    clip-path: polygon(0 0, 94% 0, 100% 44%, 96% 100%, 6% 100%, 0 56%) !important;
+    border: 2px solid rgba(236, 246, 255, 0.94) !important;
+    background:
+      conic-gradient(from 180deg, rgba(0, 255, 214, 0.28) 0deg, rgba(122, 80, 255, 0.26) 120deg, rgba(255, 66, 170, 0.28) 240deg, rgba(0, 255, 214, 0.28) 360deg),
+      linear-gradient(132deg, rgba(17, 30, 62, 0.84) 0%, rgba(31, 22, 56, 0.82) 52%, rgba(13, 35, 63, 0.84) 100%) !important;
+    box-shadow:
+      0 0 0 2px rgba(255, 255, 255, 0.12),
+      0 10px 22px rgba(0, 0, 0, 0.34),
+      0 0 18px rgba(126, 185, 255, 0.28) !important;
+    color: #f7fbff !important;
+    font-size: clamp(1.34rem, 1.95vw, 1.72rem) !important;
+    line-height: 1.1 !important;
+    letter-spacing: 0.008em !important;
+    text-shadow:
+      0 2px 0 rgba(7, 10, 20, 0.86),
+      0 0 8px rgba(0, 0, 0, 0.24) !important;
+    white-space: nowrap !important;
+  }
+}
+
+/* PC only absolute final: strong dark/light contrast on title stars */
+@media (min-width: 1200px) and (hover: hover) and (pointer: fine) {
+  body.index-page .site-header .hero-main-title .hero-title-beginner {
+    background:
+      radial-gradient(120% 120% at 18% 16%, rgba(198, 255, 247, 0.42) 0%, rgba(198, 255, 247, 0) 44%),
+      linear-gradient(142deg, #026b78 0%, #0fa6b7 46%, #7cf4ff 100%) !important;
+  }
+
+  body.index-page .site-header .hero-main-title .hero-title-intermediate {
+    background:
+      radial-gradient(120% 120% at 18% 16%, rgba(255, 205, 205, 0.4) 0%, rgba(255, 205, 205, 0) 44%),
+      linear-gradient(142deg, #7a0f16 0%, #d52a36 46%, #ff8e96 100%) !important;
+  }
+}
+
+/* PC only final tweak: slightly larger hero action button text */
+@media (min-width: 1200px) and (hover: hover) and (pointer: fine) {
+  body.index-page .site-header .hero-actions.hero-actions-paired .action-block .cta,
+  body.index-page .site-header .hero-actions.hero-actions-paired .action-block .ghost {
+    font-size: clamp(1.1rem, 1.68vw, 1.4rem) !important;
+  }
+}
+
+/* PC only absolute final: refined modern design for hero lead text */
+@media (min-width: 1200px) and (hover: hover) and (pointer: fine) {
+  body.index-page .site-header .lead {
+    width: min(100%, 980px) !important;
+    margin: 18px auto 0 !important;
+    padding: 14px 16px !important;
+    border-radius: 10px !important;
+    border: 1px solid rgba(210, 226, 246, 0.28) !important;
+    border-left: 5px solid rgba(122, 192, 255, 0.86) !important;
+    background:
+      linear-gradient(95deg, rgba(11, 20, 39, 0.78) 0%, rgba(15, 26, 48, 0.74) 100%) !important;
+    box-shadow:
+      0 8px 18px rgba(0, 0, 0, 0.26) !important;
+    color: #edf6ff !important;
+    font-size: clamp(1.18rem, 1.62vw, 1.42rem) !important;
+    line-height: 1.36 !important;
+    letter-spacing: 0.003em !important;
+    text-align: left !important;
+    white-space: normal !important;
+    text-wrap: pretty !important;
+  }
+}
+
+/* PC only absolute final: totally different lead style (modern brutalist) */
+@media (min-width: 1200px) and (hover: hover) and (pointer: fine) {
+  body.index-page .site-header .lead {
+    width: min(100%, 980px) !important;
+    margin: 18px auto 0 !important;
+    padding: 14px 16px !important;
+    border-radius: 0 !important;
+    border: 3px solid #0c1426 !important;
+    border-left: 12px solid #0c1426 !important;
+    background: #f7fbff !important;
+    box-shadow:
+      8px 8px 0 #00d2ff,
+      16px 16px 0 rgba(0, 0, 0, 0.16) !important;
+    color: #0c1426 !important;
+    font-size: clamp(1.06rem, 1.42vw, 1.22rem) !important;
+    line-height: 1.34 !important;
+    letter-spacing: 0.001em !important;
+    text-align: left !important;
+    white-space: normal !important;
+    text-wrap: pretty !important;
+    font-weight: 700 !important;
+    transform: translateX(-2px) !important;
+  }
+}
+
+/* PC only absolute final: balanced composition from title to action buttons */
+@media (min-width: 1200px) and (hover: hover) and (pointer: fine) {
+  body.index-page .site-header .hero-main-title {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 0.16em !important;
+    margin-top: 14px !important;
+    margin-bottom: 18px !important;
+    line-height: 1.03 !important;
+  }
+
+  body.index-page .site-header .hero-main-title .hero-main-sub {
+    display: block !important;
+    width: fit-content !important;
+    max-width: min(100%, 980px) !important;
+    margin: 24px auto 0 !important;
+    transform: none !important;
+  }
+
+  body.index-page .site-header .lead {
+    width: min(100%, 980px) !important;
+    margin: 14px auto 0 !important;
+    transform: none !important;
+  }
+
+  body.index-page .site-header .hero-actions.hero-actions-paired {
+    width: min(100%, 980px) !important;
+    margin: 18px auto 0 !important;
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 14px !important;
+    align-items: start !important;
+  }
+
+  body.index-page .site-header .hero-actions.hero-actions-paired .action-block {
+    width: 100% !important;
+    gap: 8px !important;
+    justify-items: center !important;
+  }
+
+  body.index-page .site-header .hero-actions.hero-actions-paired .action-block .cta,
+  body.index-page .site-header .hero-actions.hero-actions-paired .action-block .ghost {
+    width: 100% !important;
+    min-height: 60px !important;
+    padding: 10px 14px !important;
+    line-height: 1.08 !important;
+    white-space: nowrap !important;
+  }
+
+  body.index-page .site-header .hero-actions.hero-actions-paired .action-block .hero-stats {
+    width: 100% !important;
+    gap: 2px !important;
+    justify-items: center !important;
+  }
+}
+
+/* PC only absolute final: keep hero action labels on one line */
+@media (min-width: 1200px) and (hover: hover) and (pointer: fine) {
+  body.index-page .site-header .hero-actions.hero-actions-paired .action-block .cta,
+  body.index-page .site-header .hero-actions.hero-actions-paired .action-block .ghost {
+    white-space: nowrap !important;
+    word-break: keep-all !important;
+    overflow-wrap: normal !important;
+    text-overflow: clip !important;
+  }
+}
+
+/* PC only absolute final: restore beginner design only */
+@media (min-width: 1200px) and (hover: hover) and (pointer: fine) {
+  body.index-page .site-header .hero-main-title .hero-title-beginner {
+    clip-path: polygon(
+      50% 1%,
+      57% 16%,
+      77% 6%,
+      72% 24%,
+      96% 22%,
+      80% 38%,
+      100% 50%,
+      80% 62%,
+      96% 78%,
+      72% 76%,
+      77% 94%,
+      57% 84%,
+      50% 99%,
+      43% 84%,
+      23% 94%,
+      28% 76%,
+      4% 78%,
+      20% 62%,
+      0% 50%,
+      20% 38%,
+      4% 22%,
+      28% 24%,
+      23% 6%,
+      43% 16%
+    ) !important;
+    border: 2px solid rgba(243, 248, 255, 0.92) !important;
+    box-shadow:
+      0 12px 24px rgba(0, 0, 0, 0.4),
+      inset 0 1px 0 rgba(255, 255, 255, 0.28) !important;
+    background:
+      radial-gradient(120% 120% at 18% 16%, rgba(198, 255, 247, 0.42) 0%, rgba(198, 255, 247, 0) 44%),
+      linear-gradient(142deg, #026b78 0%, #0fa6b7 46%, #7cf4ff 100%) !important;
+    color: #ffffff !important;
+    text-shadow:
+      0 2px 0 rgba(8, 12, 20, 0.92),
+      0 0 8px rgba(0, 0, 0, 0.34) !important;
+  }
+
+  body.index-page .site-header .hero-main-title .hero-title-beginner::before,
+  body.index-page .site-header .hero-main-title .hero-title-beginner::after {
+    content: none !important;
+    background: none !important;
+  }
+}
+
+/* PC only final tweak: restore beginner to previous preferred blue contrast */
+@media (min-width: 1200px) and (hover: hover) and (pointer: fine) {
+  body.index-page .site-header .hero-main-title .hero-title-beginner {
+    background:
+      radial-gradient(120% 120% at 18% 16%, rgba(198, 255, 247, 0.42) 0%, rgba(198, 255, 247, 0) 44%),
+      linear-gradient(142deg, #026b78 0%, #0fa6b7 46%, #7cf4ff 100%) !important;
+  }
+
+  body.index-page .site-header .hero-main-title .hero-title-intermediate {
+    background:
+      radial-gradient(120% 120% at 18% 16%, rgba(255, 214, 214, 0.42) 0%, rgba(255, 214, 214, 0) 44%),
+      linear-gradient(142deg, #7a0f16 0%, #d52a36 46%, #ff8e96 100%) !important;
+  }
+}
+
+/* PC only absolute final: modern hero sub + lead redesign */
+@media (min-width: 1200px) and (hover: hover) and (pointer: fine) {
+  body.index-page .site-header .hero-main-title .hero-main-sub {
+    display: inline-block !important;
+    width: fit-content !important;
+    max-width: min(100%, 980px) !important;
+    margin-top: 42px !important;
+    padding: 9px 15px !important;
+    border: 2px solid rgba(208, 228, 255, 0.86) !important;
+    border-radius: 0 !important;
+    clip-path: polygon(0 0, 96% 0, 100% 42%, 100% 100%, 4% 100%, 0 58%) !important;
+    background: rgba(7, 14, 30, 0.76) !important;
+    box-shadow:
+      0 0 0 1px rgba(86, 170, 255, 0.42),
+      0 8px 18px rgba(0, 0, 0, 0.34) !important;
+    color: #e8f4ff !important;
+    font-size: clamp(1.46rem, 2.05vw, 1.88rem) !important;
+    line-height: 1.1 !important;
+    letter-spacing: 0.018em !important;
+    text-shadow: 0 2px 0 rgba(8, 12, 22, 0.9) !important;
+    white-space: nowrap !important;
+    text-align: center !important;
+  }
+
+  body.index-page .site-header .lead {
+    display: block !important;
+    width: min(100%, 980px) !important;
+    margin-top: 18px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    padding: 16px 18px !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    border-radius: 18px !important;
+    background:
+      radial-gradient(120% 140% at 12% 10%, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0) 46%),
+      linear-gradient(140deg, rgba(20, 28, 48, 0.82) 0%, rgba(32, 24, 58, 0.78) 55%, rgba(18, 38, 54, 0.8) 100%) !important;
+    box-shadow:
+      0 12px 24px rgba(0, 0, 0, 0.3),
+      inset 0 1px 0 rgba(255, 255, 255, 0.1) !important;
+    font-size: clamp(1.3rem, 1.8vw, 1.62rem) !important;
+    line-height: 1.38 !important;
+    letter-spacing: 0.004em !important;
+    color: #ecf5ff !important;
+    text-wrap: pretty !important;
+    white-space: normal !important;
+  }
+}
+
+/* PC only absolute final: hard center lock for hero composition */
+@media (min-width: 1200px) and (hover: hover) and (pointer: fine) {
+  body.index-page .site-header .hero-text {
+    display: grid !important;
+    justify-items: center !important;
+    align-items: start !important;
+    text-align: center !important;
+  }
+
+  body.index-page .site-header .hero-main-title,
+  body.index-page .site-header .hero-main-title .hero-main-sub,
+  body.index-page .site-header .lead,
+  body.index-page .site-header .hero-actions.hero-actions-paired {
+    margin-left: auto !important;
+    margin-right: auto !important;
+    left: auto !important;
+    right: auto !important;
+    transform: none !important;
+  }
+
+  body.index-page .site-header .hero-main-title {
+    justify-content: center !important;
+    text-align: center !important;
+  }
+
+  body.index-page .site-header .hero-actions.hero-actions-paired {
+    justify-content: center !important;
+  }
+}
+
+/* PC only absolute final: restore center alignment */
+@media (min-width: 1200px) and (hover: hover) and (pointer: fine) {
+  body.index-page .site-header .hero-text,
+  body.index-page .site-header .hero-caption,
+  body.index-page .site-header .hero-icons,
+  body.index-page .site-header .hero-main-title,
+  body.index-page .site-header .hero-main-title .hero-main-sub,
+  body.index-page .site-header .lead,
+  body.index-page .site-header .hero-actions.hero-actions-paired {
+    margin-left: auto !important;
+    margin-right: auto !important;
+    left: auto !important;
+    right: auto !important;
+    transform: none !important;
+    text-align: center !important;
+    justify-content: center !important;
+    justify-items: center !important;
+  }
+
+  body.index-page .site-header .hero-actions.hero-actions-paired {
+    width: min(100%, 980px) !important;
+  }
+
+  body.index-page .site-header .lead {
+    text-align: center !important;
+  }
+}
+
+/* PC only absolute final: keep sub-title above lead and contain hero inside frame */
+@media (min-width: 1200px) and (hover: hover) and (pointer: fine) {
+  body.index-page .site-header .hero-text {
+    width: min(100%, 1080px) !important;
+    max-width: 100% !important;
+    padding-inline: 14px !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+  }
+
+  body.index-page .site-header .hero-main-title {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: center !important;
+    row-gap: 10px !important;
+    column-gap: 8px !important;
+    max-width: 100% !important;
+  }
+
+  body.index-page .site-header .hero-main-title .hero-main-sub {
+    order: 3 !important;
+    flex-basis: 100% !important;
+    display: block !important;
+    margin: 16px auto 0 !important;
+    max-width: min(100%, 980px) !important;
+    box-sizing: border-box !important;
+  }
+
+  body.index-page .site-header .lead {
+    display: block !important;
+    width: min(100%, 980px) !important;
+    max-width: 100% !important;
+    margin: 14px auto 0 !important;
+    box-sizing: border-box !important;
+    overflow-wrap: anywhere !important;
+    word-break: normal !important;
+  }
+
+  body.index-page .site-header .hero-actions.hero-actions-paired {
+    width: min(100%, 980px) !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+}
+
+/* PC only absolute final: hero-main-sub color refresh */
+@media (min-width: 1200px) and (hover: hover) and (pointer: fine) {
+  body.index-page .site-header .hero-main-title .hero-main-sub {
+    border: 1px solid rgba(211, 228, 255, 0.58) !important;
+    background:
+      linear-gradient(145deg, rgba(17, 33, 62, 0.9) 0%, rgba(28, 34, 74, 0.86) 54%, rgba(20, 42, 66, 0.88) 100%) !important;
+    box-shadow:
+      0 10px 20px rgba(0, 0, 0, 0.32),
+      inset 0 1px 0 rgba(255, 255, 255, 0.2) !important;
+    color: #f4f8ff !important;
+    text-shadow:
+      0 2px 0 rgba(8, 12, 24, 0.9),
+      0 0 8px rgba(125, 182, 255, 0.24) !important;
+  }
+}
+
+/* PC only absolute final: remove side padding from hero action buttons */
+@media (min-width: 1200px) and (hover: hover) and (pointer: fine) {
+  body.index-page .site-header .hero-actions.hero-actions-paired .action-block .cta,
+  body.index-page .site-header .hero-actions.hero-actions-paired .action-block .ghost {
+    width: fit-content !important;
+    min-width: 0 !important;
+    padding-left: 18px !important;
+    padding-right: 18px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+}
+
+/* PC only absolute final: totally different lead style (terminal panel) */
+@media (min-width: 1200px) and (hover: hover) and (pointer: fine) {
+  body.index-page .site-header .lead {
+    position: relative !important;
+    width: min(100%, 980px) !important;
+    margin: 16px auto 0 !important;
+    padding: 22px 18px 14px !important;
+    border-radius: 12px !important;
+    border: 1px solid rgba(114, 183, 255, 0.52) !important;
+    outline: 1px solid rgba(255, 170, 208, 0.4) !important;
+    outline-offset: -6px !important;
+    background: #eef6ff !important;
+    box-shadow:
+      0 10px 20px rgba(37, 84, 138, 0.2),
+      inset 0 0 0 1px rgba(255, 255, 255, 0.6) !important;
+    color: #143252 !important;
+    font-size: clamp(1.02rem, 1.36vw, 1.18rem) !important;
+    line-height: 1.38 !important;
+    letter-spacing: 0.002em !important;
+    text-align: left !important;
+    white-space: normal !important;
+    text-wrap: pretty !important;
+    font-weight: 600 !important;
+    transform: none !important;
+  }
+
+  body.index-page .site-header .lead::before {
+    content: none !important;
+  }
+
+  body.index-page .site-header .lead::after {
+    content: "" !important;
+    position: absolute !important;
+    top: 8px !important;
+    right: 12px !important;
+    width: 36px !important;
+    height: 8px !important;
+    border-radius: 999px !important;
+    background: linear-gradient(90deg, #5a8dff 0%, #7fe0ff 50%, #ff8cc5 100%) !important;
+    opacity: 0.86 !important;
+  }
+}
+
+/* PC only absolute final: mysterious dual-tone star colors */
+@media (min-width: 1200px) and (hover: hover) and (pointer: fine) {
+  body.index-page .site-header .hero-main-title .hero-title-beginner {
+    background:
+      radial-gradient(120% 120% at 18% 14%, rgba(214, 248, 255, 0.26) 0%, rgba(214, 248, 255, 0) 44%),
+      linear-gradient(142deg, #0d2b34 0%, #16364f 48%, #3b2c61 100%) !important;
+    color: #f5fbff !important;
+  }
+
+  body.index-page .site-header .hero-main-title .hero-title-intermediate {
+    background:
+      radial-gradient(120% 120% at 18% 14%, rgba(255, 219, 245, 0.22) 0%, rgba(255, 219, 245, 0) 44%),
+      linear-gradient(142deg, #2f1235 0%, #4a1f45 48%, #23315b 100%) !important;
+    color: #fff6ff !important;
+  }
+}
+
+/* PC only absolute final: center lock */
+@media (min-width: 1200px) and (hover: hover) and (pointer: fine) {
+  body.index-page .site-header .hero-text,
+  body.index-page .site-header .hero-main-title,
+  body.index-page .site-header .hero-main-title .hero-main-sub,
+  body.index-page .site-header .lead,
+  body.index-page .site-header .hero-actions.hero-actions-paired {
+    margin-left: auto !important;
+    margin-right: auto !important;
+    left: auto !important;
+    right: auto !important;
+    transform: none !important;
+    text-align: center !important;
+    justify-content: center !important;
+    justify-items: center !important;
+  }
+
+  body.index-page .site-header .hero-actions.hero-actions-paired {
+    width: min(100%, 980px) !important;
+  }
+}
+
+/* PC only absolute final: intermediate color refinement */
+@media (min-width: 1200px) and (hover: hover) and (pointer: fine) {
+  body.index-page .site-header .hero-main-title .hero-title-intermediate {
+    background:
+      radial-gradient(120% 120% at 18% 14%, rgba(255, 230, 244, 0.2) 0%, rgba(255, 230, 244, 0) 44%),
+      linear-gradient(142deg, #2b1426 0%, #4a1f35 46%, #2a355f 100%) !important;
+    color: #fff7fb !important;
+  }
+}
+
+/* PC ONLY ABSOLUTE END: no top gap for lead + distinct action button colors */
+@media (min-width: 1200px) and (hover: hover) and (pointer: fine) {
+  body.index-page .site-header .lead {
+    margin-top: 0 !important;
+  }
+
+  body.index-page .site-header .hero-main-title .hero-title-beginner {
+    background: linear-gradient(142deg, #0077ff 0%, #2c8dff 45%, #6aa9ff 100%) !important;
+    color: #f4f9ff !important;
+  }
+}
+
+/* PC ONLY ABSOLUTE END: make lead style similar to hero tags */
+@media (min-width: 1200px) and (hover: hover) and (pointer: fine) {
+  body.index-page .site-header .lead {
+    display: inline-block !important;
+    width: fit-content !important;
+    max-width: min(100%, 980px) !important;
+    margin: 0 auto !important;
+    padding: 10px 14px !important;
+    border-radius: 20px !important;
+    border: 1px solid rgba(255, 255, 255, 0.18) !important;
+    background: rgba(255, 255, 255, 0.08) !important;
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.24) !important;
+    color: var(--text) !important;
+    font-size: clamp(1.08rem, 1.44vw, 1.24rem) !important;
+    line-height: 1.34 !important;
+    letter-spacing: 0.004em !important;
+    text-align: center !important;
+    white-space: normal !important;
+    text-wrap: pretty !important;
+    border-left: 1px solid rgba(255, 255, 255, 0.18) !important;
+    outline: none !important;
+  }
+
+  body.index-page .site-header .lead::before,
+  body.index-page .site-header .lead::after {
+    content: none !important;
+    background: none !important;
+  }
+}
+
+/* PC ONLY ABSOLUTE END ID LOCK: guaranteed beginner/intermediate redesign */
+@media (min-width: 1200px) and (hover: hover) and (pointer: fine) {
+  #heroTitleBeginner,
+  #heroTitleIntermediate {
+    display: inline-grid !important;
+    place-items: center !important;
+    min-width: 392px !important;
+    min-height: 114px !important;
+    padding: 0.76em 2.08em !important;
+    clip-path: polygon(
+      50% 1%,
+      57% 16%,
+      77% 6%,
+      72% 24%,
+      96% 22%,
+      80% 38%,
+      100% 50%,
+      80% 62%,
+      96% 78%,
+      72% 76%,
+      77% 94%,
+      57% 84%,
+      50% 99%,
+      43% 84%,
+      23% 94%,
+      28% 76%,
+      4% 78%,
+      20% 62%,
+      0% 50%,
+      20% 38%,
+      4% 22%,
+      28% 24%,
+      23% 6%,
+      43% 16%
+    ) !important;
+    border: 3px solid rgba(255, 255, 255, 0.98) !important;
+    box-shadow:
+      0 0 0 3px rgba(255, 255, 255, 0.14),
+      0 0 34px rgba(255, 255, 255, 0.24),
+      0 18px 32px rgba(0, 0, 0, 0.5) !important;
+    font-size: clamp(1.88rem, 2.36vw, 2.3rem) !important;
+    line-height: 1.02 !important;
+    letter-spacing: 0.024em !important;
+    color: #ffffff !important;
+    text-shadow:
+      0 2px 0 rgba(5, 8, 18, 0.96),
+      0 0 16px rgba(255, 255, 255, 0.46) !important;
+  }
+
+  #heroTitleBeginner {
+    background: conic-gradient(from 235deg, #00f0ff 0deg, #00ff9c 100deg, #63d3ff 185deg, #7f65ff 280deg, #00f0ff 360deg) !important;
+  }
+
+  #heroTitleIntermediate {
+    background:
+      linear-gradient(145deg, #5a0016 0%, #9f0e22 42%, #ff3b52 78%, #ff8a92 100%) !important;
+  }
+
+  #heroTitleBeginner::before,
+  #heroTitleBeginner::after,
+  #heroTitleIntermediate::before,
+  #heroTitleIntermediate::after {
+    content: none !important;
+    background: none !important;
+  }
+}
+
+/* PC only ABSOLUTE FINAL: lock left/right dot colors to be clearly different */
+@media (min-width: 1200px) and (hover: hover) and (pointer: fine) {
+  body.index-page .site-header .hero-main-title .hero-main-sub::before {
+    background: #3ff0ff !important;
+    box-shadow:
+      12px 0 0 #4f8dff,
+      24px 0 0 #9a6bff !important;
+  }
+
+  body.index-page .site-header .hero-main-title .hero-main-sub::after {
+    background: #ffcd4d !important;
+    box-shadow:
+      -12px 0 0 #ff8e52,
+      -24px 0 0 #ff5f9a !important;
+  }
+}
+
+/* PC only ABSOLUTE FINAL: force visible redesign for beginner/intermediate */
+@media (min-width: 1200px) and (hover: hover) and (pointer: fine) {
+  body.index-page .site-header .hero-main-title .hero-title-beginner,
+  body.index-page .site-header .hero-main-title .hero-title-intermediate {
+    min-width: 396px !important;
+    min-height: 116px !important;
+    padding: 0.8em 2.1em !important;
+    border: 3px solid rgba(255, 255, 255, 0.96) !important;
+    box-shadow:
+      0 0 0 2px rgba(255, 255, 255, 0.2),
+      0 16px 30px rgba(0, 0, 0, 0.46) !important;
+    font-size: clamp(1.9rem, 2.4vw, 2.32rem) !important;
+    line-height: 1.02 !important;
+    letter-spacing: 0.02em !important;
+    color: #ffffff !important;
+    text-shadow:
+      0 2px 0 rgba(7, 10, 18, 0.96),
+      0 0 14px rgba(255, 255, 255, 0.4) !important;
+  }
+
+  body.index-page .site-header .hero-main-title .hero-title-beginner {
+    background: linear-gradient(142deg, #00d8b0 0%, #00a6ff 45%, #5c6dff 100%) !important;
+  }
+
+  body.index-page .site-header .hero-main-title .hero-title-intermediate {
+    background: linear-gradient(142deg, #ff255c 0%, #ff5f2d 45%, #ffb020 100%) !important;
+  }
+
+  body.index-page .site-header .hero-main-title .hero-title-beginner::before,
+  body.index-page .site-header .hero-main-title .hero-title-beginner::after,
+  body.index-page .site-header .hero-main-title .hero-title-intermediate::before,
+  body.index-page .site-header .hero-main-title .hero-title-intermediate::after {
+    content: none !important;
+    background: none !important;
+  }
+}
+
+/* PC only absolute final: trend-inspired modern sub-title block */
+@media (min-width: 1200px) and (hover: hover) and (pointer: fine) {
+  body.index-page .site-header .hero-main-title .hero-main-sub {
+    display: inline-block !important;
+    width: fit-content !important;
+    max-width: min(100%, 980px) !important;
+    margin: 16px auto 0 !important;
+    padding: 10px 18px !important;
+    border-radius: 8px !important;
+    clip-path: none !important;
+    border: 1px solid rgba(216, 228, 245, 0.56) !important;
+    background: linear-gradient(140deg, rgba(17, 26, 44, 0.9) 0%, rgba(28, 30, 56, 0.86) 58%, rgba(18, 34, 52, 0.88) 100%) !important;
+    box-shadow:
+      0 8px 18px rgba(0, 0, 0, 0.3),
+      inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
+    color: #f3f8ff !important;
+    font-size: clamp(1.24rem, 1.66vw, 1.48rem) !important;
+    line-height: 1.08 !important;
+    letter-spacing: 0.006em !important;
+    text-shadow: 0 1px 0 rgba(8, 12, 22, 0.82) !important;
+    white-space: nowrap !important;
+    text-align: center !important;
+  }
+}
+
+/* PC only absolute final: multi-color split gradients for title stars */
+@media (min-width: 1200px) and (hover: hover) and (pointer: fine) {
+  body.index-page .site-header .hero-main-title .hero-title-beginner {
+    background:
+      radial-gradient(120% 120% at 18% 14%, rgba(214, 255, 240, 0.34) 0%, rgba(214, 255, 240, 0) 44%),
+      radial-gradient(90% 90% at 82% 86%, rgba(255, 184, 255, 0.24) 0%, rgba(255, 184, 255, 0) 54%),
+      conic-gradient(from 220deg, rgba(0, 255, 215, 0.34) 0deg, rgba(0, 126, 255, 0.34) 120deg, rgba(145, 82, 255, 0.34) 260deg, rgba(0, 255, 215, 0.34) 360deg),
+      linear-gradient(142deg, #00d0ff 0%, #00efb5 20%, #2ea3ff 40%, #7a7dff 62%, #b24dff 82%, #ff6fd6 100%) !important;
+  }
+
+  body.index-page .site-header .hero-main-title .hero-title-intermediate {
+    background:
+      radial-gradient(120% 120% at 18% 14%, rgba(255, 231, 214, 0.34) 0%, rgba(255, 231, 214, 0) 44%),
+      radial-gradient(90% 90% at 82% 86%, rgba(255, 210, 140, 0.24) 0%, rgba(255, 210, 140, 0) 54%),
+      conic-gradient(from 40deg, rgba(255, 57, 120, 0.34) 0deg, rgba(255, 108, 42, 0.34) 120deg, rgba(255, 214, 60, 0.34) 250deg, rgba(255, 57, 120, 0.34) 360deg),
+      linear-gradient(142deg, #ff2f7c 0%, #ff5a3a 20%, #ff9530 40%, #ffd22f 62%, #ff7f4f 82%, #ff58b3 100%) !important;
+  }
+}
+
+/* PC only ABSOLUTE FINAL: force new hero-main-sub look */
+@media (min-width: 1200px) and (hover: hover) and (pointer: fine) {
+  body.index-page .site-header .hero-main-title .hero-main-sub {
+    display: inline-block !important;
+    width: fit-content !important;
+    max-width: min(100%, 980px) !important;
+    margin: 16px auto 0 !important;
+    padding: 8px 14px !important;
+    border-radius: 10px !important;
+    border: 1px solid rgba(216, 228, 245, 0.56) !important;
+    clip-path: none !important;
+    background: linear-gradient(140deg, rgba(17, 26, 44, 0.9) 0%, rgba(28, 30, 56, 0.86) 58%, rgba(18, 34, 52, 0.88) 100%) !important;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
+    color: #f3f8ff !important;
+    font-size: clamp(1.24rem, 1.66vw, 1.48rem) !important;
+    line-height: 1.08 !important;
+    letter-spacing: 0.006em !important;
+    text-shadow: 0 1px 0 rgba(8, 12, 22, 0.82) !important;
+    white-space: nowrap !important;
+    text-align: center !important;
+    transform: none !important;
+    left: auto !important;
+    right: auto !important;
+  }
+
+  body.index-page .site-header .hero-main-title .hero-main-sub::before,
+  body.index-page .site-header .hero-main-title .hero-main-sub::after {
+    content: none !important;
+    background: none !important;
+  }
+}
+
+/* PC only ABSOLUTE FINAL: replace hero-main-sub frame design */
+@media (min-width: 1200px) and (hover: hover) and (pointer: fine) {
+  body.index-page .site-header .hero-main-title .hero-main-sub {
+    position: relative !important;
+    border: 2px solid rgba(229, 239, 255, 0.86) !important;
+    border-radius: 0 !important;
+    clip-path: polygon(3% 0, 97% 0, 100% 22%, 100% 78%, 97% 100%, 3% 100%, 0 78%, 0 22%) !important;
+    background: linear-gradient(140deg, rgba(12, 24, 44, 0.9) 0%, rgba(24, 26, 56, 0.88) 55%, rgba(14, 34, 52, 0.9) 100%) !important;
+    box-shadow:
+      0 0 0 1px rgba(120, 186, 255, 0.28),
+      0 10px 20px rgba(0, 0, 0, 0.34) !important;
+    padding: 9px 18px !important;
+  }
+
+  body.index-page .site-header .hero-main-title .hero-main-sub::before {
+    content: "" !important;
+    position: absolute !important;
+    inset: 4px !important;
+    pointer-events: none !important;
+    border: 1px dashed rgba(170, 210, 255, 0.42) !important;
+    clip-path: inherit !important;
+    opacity: 0.9 !important;
+  }
+
+  body.index-page .site-header .hero-main-title .hero-main-sub::after {
+    content: "" !important;
+    position: absolute !important;
+    width: 8px !important;
+    height: 8px !important;
+    right: 8px !important;
+    top: 8px !important;
+    border-radius: 999px !important;
+    background: #9ed0ff !important;
+    box-shadow: -10px 0 0 #7bf0ff, -20px 0 0 #c9a5ff !important;
+    opacity: 0.9 !important;
+  }
+}
+
+/* PC only ABSOLUTE FINAL: retheme beginner/intermediate colors */
+@media (min-width: 1200px) and (hover: hover) and (pointer: fine) {
+  body.index-page .site-header .hero-main-title .hero-title-beginner {
+    background:
+      radial-gradient(120% 120% at 18% 14%, rgba(224, 255, 240, 0.26) 0%, rgba(224, 255, 240, 0) 44%),
+      linear-gradient(142deg, #0f5b4b 0%, #168274 48%, #4dd6a6 100%) !important;
+    color: #f5fff9 !important;
+  }
+
+  body.index-page .site-header .hero-main-title .hero-title-intermediate {
+    background:
+      radial-gradient(120% 120% at 18% 14%, rgba(255, 242, 220, 0.26) 0%, rgba(255, 242, 220, 0) 44%),
+      linear-gradient(142deg, #6a3f12 0%, #9f5a1f 48%, #f0a44f 100%) !important;
+    color: #fff8ee !important;
+  }
+
+  body.index-page .site-header .hero-main-title .hero-title-intermediate::before {
+    content: none !important;
+    background: none !important;
+  }
+
+  body.index-page .site-header .hero-main-title .hero-title-intermediate::after {
+    background: radial-gradient(circle at 50% 50%, rgba(240, 164, 79, 0.34) 0%, rgba(240, 164, 79, 0.14) 56%, rgba(240, 164, 79, 0) 100%) !important;
+  }
+}
+
+/* PC only ABSOLUTE FINAL: stable star render (no overlay conflicts) */
+@media (min-width: 1200px) and (hover: hover) and (pointer: fine) {
+  body.index-page .site-header .hero-main-title .hero-title-beginner,
+  body.index-page .site-header .hero-main-title .hero-title-intermediate {
+    position: relative !important;
+    display: inline-grid !important;
+    place-items: center !important;
+    min-width: 362px !important;
+    min-height: 104px !important;
+    padding: 0.7em 1.8em !important;
+    clip-path: polygon(
+      50% 1%,
+      57% 16%,
+      77% 6%,
+      72% 24%,
+      96% 22%,
+      80% 38%,
+      100% 50%,
+      80% 62%,
+      96% 78%,
+      72% 76%,
+      77% 94%,
+      57% 84%,
+      50% 99%,
+      43% 84%,
+      23% 94%,
+      28% 76%,
+      4% 78%,
+      20% 62%,
+      0% 50%,
+      20% 38%,
+      4% 22%,
+      28% 24%,
+      23% 6%,
+      43% 16%
+    ) !important;
+    border: 2px solid rgba(245, 249, 255, 0.96) !important;
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.4) !important;
+    color: #ffffff !important;
+    font-size: clamp(1.62rem, 2vw, 1.92rem) !important;
+    line-height: 1.05 !important;
+    text-align: center !important;
+    overflow: hidden !important;
+  }
+
+  body.index-page .site-header .hero-main-title .hero-title-beginner {
+    background: linear-gradient(142deg, #0f5b4b 0%, #168274 48%, #4dd6a6 100%) !important;
+  }
+
+  body.index-page .site-header .hero-main-title .hero-title-intermediate {
+    background: linear-gradient(142deg, #6a3f12 0%, #9f5a1f 48%, #f0a44f 100%) !important;
+  }
+
+  body.index-page .site-header .hero-main-title .hero-title-beginner::before,
+  body.index-page .site-header .hero-main-title .hero-title-beginner::after,
+  body.index-page .site-header .hero-main-title .hero-title-intermediate::before,
+  body.index-page .site-header .hero-main-title .hero-title-intermediate::after {
+    content: none !important;
+    background: none !important;
+  }
+}
+
+
+/* PC only absolute final: remove rainbow mark + fit lead frame to text width */
+@media (min-width: 1200px) and (hover: hover) and (pointer: fine) {
+  body.index-page .site-header .lead {
+    width: fit-content !important;
+    max-width: min(100%, 980px) !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    padding-left: 14px !important;
+    padding-right: 14px !important;
+  }
+
+  body.index-page .site-header .lead::after {
+    content: none !important;
+  }
+}
+
+/* PC only absolute final: refine hero-main-sub design */
+@media (min-width: 1200px) and (hover: hover) and (pointer: fine) {
+  body.index-page .site-header .hero-main-title .hero-main-sub {
+    width: fit-content !important;
+    max-width: min(100%, 980px) !important;
+    margin: 16px auto 0 !important;
+    padding: 8px 14px !important;
+    border-radius: 10px !important;
+    border: 1px solid rgba(198, 219, 247, 0.52) !important;
+    background:
+      linear-gradient(145deg, rgba(18, 30, 56, 0.86) 0%, rgba(28, 26, 58, 0.82) 54%, rgba(18, 38, 52, 0.84) 100%) !important;
+    box-shadow:
+      0 8px 18px rgba(0, 0, 0, 0.28),
+      inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
+    color: #f4f8ff !important;
+    font-size: clamp(1.26rem, 1.7vw, 1.5rem) !important;
+    line-height: 1.1 !important;
+    letter-spacing: 0.006em !important;
+    text-shadow: 0 1px 0 rgba(8, 12, 20, 0.86) !important;
+    white-space: nowrap !important;
+    text-align: center !important;
+    clip-path: none !important;
+  }
+}
+
+/* PC ONLY LAST OVERRIDE: force visible horror redesign */
+@media (min-width: 1200px) and (hover: hover) and (pointer: fine) {
+  body.index-page .site-header .hero-main-title .hero-title-beginner,
+  body.index-page .site-header .hero-main-title .hero-title-intermediate {
+    min-width: 420px !important;
+    min-height: 118px !important;
+    padding: 0.82em 2.1em !important;
+    clip-path: polygon(2% 9%, 12% 1%, 92% 4%, 98% 14%, 96% 90%, 86% 98%, 8% 96%, 2% 86%) !important;
+    border: 2px solid rgba(255, 230, 230, 0.56) !important;
+    border-radius: 0 !important;
+    box-shadow:
+      0 16px 30px rgba(0, 0, 0, 0.58),
+      inset 0 0 0 1px rgba(255, 255, 255, 0.08) !important;
+    font-size: clamp(1.86rem, 2.34vw, 2.24rem) !important;
+    line-height: 1.02 !important;
+    letter-spacing: 0.03em !important;
+    color: #fff2f2 !important;
+    text-shadow:
+      0 2px 0 rgba(0, 0, 0, 0.92),
+      1px 0 0 rgba(190, 30, 50, 0.5),
+      -1px 0 0 rgba(40, 130, 180, 0.42) !important;
+    position: relative !important;
+    overflow: hidden !important;
+  }
+
+  body.index-page .site-header .hero-main-title .hero-title-beginner {
+    background: linear-gradient(150deg, #120f19 0%, #21162f 50%, #11252a 100%) !important;
+  }
+
+  body.index-page .site-header .hero-main-title .hero-title-intermediate {
+    background: linear-gradient(150deg, #1a0f13 0%, #2b121a 50%, #2a1d11 100%) !important;
+  }
+
+  body.index-page .site-header .hero-main-title .hero-title-beginner::before,
+  body.index-page .site-header .hero-main-title .hero-title-intermediate::before {
+    content: "" !important;
+    position: absolute !important;
+    inset: 0 !important;
+    pointer-events: none !important;
+    z-index: 1 !important;
+    background:
+      repeating-linear-gradient(-16deg, rgba(255, 255, 255, 0.08) 0 2px, rgba(255, 255, 255, 0) 2px 10px),
+      linear-gradient(180deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0) 44%) !important;
+    opacity: 0.7 !important;
+  }
+
+  body.index-page .site-header .hero-main-title .hero-title-beginner::after,
+  body.index-page .site-header .hero-main-title .hero-title-intermediate::after {
+    content: "" !important;
+    position: absolute !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: -2px !important;
+    height: 12px !important;
+    background: linear-gradient(180deg, rgba(150, 18, 36, 0) 0%, rgba(150, 18, 36, 0.52) 100%) !important;
+    z-index: 1 !important;
+  }
+}
+
+/* PC ONLY LAST LAST OVERRIDE: guaranteed visual change */
+@media (min-width: 1200px) and (hover: hover) and (pointer: fine) {
+  body.index-page .site-header .hero-main-title > .hero-title-beginner {
+    clip-path: polygon(
+      50% 1%,
+      57% 16%,
+      77% 6%,
+      72% 24%,
+      96% 22%,
+      80% 38%,
+      100% 50%,
+      80% 62%,
+      96% 78%,
+      72% 76%,
+      77% 94%,
+      57% 84%,
+      50% 99%,
+      43% 84%,
+      23% 94%,
+      28% 76%,
+      4% 78%,
+      20% 62%,
+      0% 50%,
+      20% 38%,
+      4% 22%,
+      28% 24%,
+      23% 6%,
+      43% 16%
+    ) !important;
+    border-radius: 0 !important;
+    border: 4px solid #8aff00 !important;
+    background: linear-gradient(135deg, #04151a 0%, #0a3847 50%, #0f6c84 100%) !important;
+    box-shadow: 0 0 0 2px #021f26, 0 14px 24px rgba(0, 0, 0, 0.5) !important;
+    color: #e8fffb !important;
+  }
+
+  body.index-page .site-header .hero-main-title > .hero-title-intermediate {
+    clip-path: polygon(
+      50% 1%,
+      57% 16%,
+      77% 6%,
+      72% 24%,
+      96% 22%,
+      80% 38%,
+      100% 50%,
+      80% 62%,
+      96% 78%,
+      72% 76%,
+      77% 94%,
+      57% 84%,
+      50% 99%,
+      43% 84%,
+      23% 94%,
+      28% 76%,
+      4% 78%,
+      20% 62%,
+      0% 50%,
+      20% 38%,
+      4% 22%,
+      28% 24%,
+      23% 6%,
+      43% 16%
+    ) !important;
+    border-radius: 0 !important;
+    border: 4px solid #ff2a4f !important;
+    background: linear-gradient(135deg, #20060b 0%, #4a1017 50%, #7a1c29 100%) !important;
+    box-shadow: 0 0 0 2px #2b090f, 0 14px 24px rgba(0, 0, 0, 0.5) !important;
+    color: #ffeef2 !important;
+  }
+
+  body.index-page .site-header .hero-main-title > .hero-title-beginner::before,
+  body.index-page .site-header .hero-main-title > .hero-title-beginner::after,
+  body.index-page .site-header .hero-main-title > .hero-title-intermediate::before,
+  body.index-page .site-header .hero-main-title > .hero-title-intermediate::after {
+    content: none !important;
+    background: none !important;
+  }
+}
+
+/* PC only absolute final: redesign hero-main-sub panel */
+@media (min-width: 1200px) and (hover: hover) and (pointer: fine) {
+  #heroMainSub {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: fit-content !important;
+    max-width: min(100%, 960px) !important;
+    margin: 16px auto 0 !important;
+    padding: 12px 26px !important;
+    border: 2px solid rgba(214, 248, 255, 0.9) !important;
+    border-radius: 0 !important;
+    clip-path: polygon(3% 0, 97% 0, 100% 36%, 97% 100%, 3% 100%, 0 62%) !important;
+    background:
+      linear-gradient(125deg, rgba(7, 18, 47, 0.95) 0%, rgba(42, 13, 73, 0.92) 48%, rgba(8, 64, 58, 0.92) 100%) !important;
+    box-shadow:
+      0 0 0 2px rgba(25, 255, 247, 0.4),
+      0 0 28px rgba(25, 255, 247, 0.36),
+      0 0 46px rgba(221, 84, 255, 0.3),
+      0 14px 28px rgba(0, 0, 0, 0.42) !important;
+    color: #f4fdff !important;
+    font-size: clamp(1.24rem, 1.66vw, 1.48rem) !important;
+    font-weight: 800 !important;
+    line-height: 1.14 !important;
+    letter-spacing: 0.02em !important;
+    text-shadow:
+      0 1px 0 rgba(0, 0, 0, 0.78),
+      0 0 16px rgba(170, 255, 248, 0.44) !important;
+    text-align: center !important;
+    white-space: normal !important;
+    position: relative !important;
+    overflow: hidden !important;
+  }
+
+  #heroMainSub::before,
+  #heroMainSub::after {
+    content: none !important;
+    background: none !important;
+  }
+}
+
+/* PC only ABSOLUTE EOF: force large single hero caption */
+@media (min-width: 1200px) and (hover: hover) and (pointer: fine) {
+  body.index-page .site-header p.hero-caption {
+    font-size: clamp(3.4rem, 5.4vw, 4.4rem) !important;
+    line-height: 1.01 !important;
+    letter-spacing: 0.02em !important;
+    white-space: nowrap !important;
+    word-break: keep-all !important;
+    display: inline-block !important;
+    width: max-content !important;
+    max-width: none !important;
+  }
+
+  body.index-page .site-header p.hero-caption::before,
+  body.index-page .site-header p.hero-caption::after {
+    content: none !important;
+    display: none !important;
+  }
+}
+
+/* PC only ABSOLUTE EOF HARD LOCK: center UEFN/Verse action sets */
+@media (min-width: 1200px) and (hover: hover) and (pointer: fine) {
+  body.index-page .site-header .hero .hero-text.hero-spotlight > .hero-actions.hero-actions-paired {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(280px, 1fr)) !important;
+    justify-content: center !important;
+    align-items: start !important;
+    gap: 20px !important;
+    width: min(100%, 820px) !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  body.index-page .site-header .hero .hero-text.hero-spotlight > .hero-actions.hero-actions-paired > .action-block {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    text-align: center !important;
+    width: 100% !important;
+    margin: 0 auto !important;
+  }
+
+  body.index-page .site-header .hero .hero-text.hero-spotlight > .hero-actions.hero-actions-paired > .action-block .cta,
+  body.index-page .site-header .hero .hero-text.hero-spotlight > .hero-actions.hero-actions-paired > .action-block .ghost,
+  body.index-page .site-header .hero .hero-text.hero-spotlight > .hero-actions.hero-actions-paired > .action-block .hero-stats {
+    margin-left: auto !important;
+    margin-right: auto !important;
+    text-align: center !important;
+  }
+}
+
+/* PC only ABSOLUTE EOF HARD LOCK v3: split left/right without overlap */
+@media (min-width: 1200px) and (hover: hover) and (pointer: fine) {
+  body.index-page .site-header .hero .hero-text.hero-spotlight > .hero-actions.hero-actions-paired {
+    display: grid !important;
+    grid-template-columns: minmax(300px, 360px) minmax(300px, 360px) !important;
+    justify-content: center !important;
+    align-items: start !important;
+    gap: 28px !important;
+    width: min(100%, 820px) !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  body.index-page .site-header .hero .hero-text.hero-spotlight > .hero-actions.hero-actions-paired > .action-block:nth-child(1) {
+    align-items: center !important;
+    justify-content: flex-start !important;
+    text-align: center !important;
+    gap: 10px !important;
+    padding-top: 8px !important;
+    padding-bottom: 10px !important;
+  }
+
+  body.index-page .site-header .hero .hero-text.hero-spotlight > .hero-actions.hero-actions-paired > .action-block:nth-child(2) {
+    align-items: center !important;
+    justify-content: flex-start !important;
+    text-align: center !important;
+    gap: 10px !important;
+    padding-top: 8px !important;
+    padding-bottom: 10px !important;
+  }
+
+  body.index-page .site-header .hero .hero-text.hero-spotlight > .hero-actions.hero-actions-paired > .action-block:nth-child(1) .cta,
+  body.index-page .site-header .hero .hero-text.hero-spotlight > .hero-actions.hero-actions-paired > .action-block:nth-child(1) .hero-stats {
+    margin-left: auto !important;
+    margin-right: auto !important;
+    align-self: center !important;
+  }
+
+  body.index-page .site-header .hero .hero-text.hero-spotlight > .hero-actions.hero-actions-paired > .action-block:nth-child(2) .ghost,
+  body.index-page .site-header .hero .hero-text.hero-spotlight > .hero-actions.hero-actions-paired > .action-block:nth-child(2) .hero-stats {
+    margin-left: auto !important;
+    margin-right: auto !important;
+    align-self: center !important;
+  }
+
+  body.index-page .site-header .hero .hero-text.hero-spotlight > .hero-actions.hero-actions-paired > .action-block .hero-stats {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 4px !important;
+    padding-top: 4px !important;
+    padding-bottom: 6px !important;
+  }
+
+  body.index-page .site-header .hero .hero-text.hero-spotlight > .hero-actions.hero-actions-paired > .action-block:nth-child(1) .hero-stats,
+  body.index-page .site-header .hero .hero-text.hero-spotlight > .hero-actions.hero-actions-paired > .action-block:nth-child(1) .hero-stats .stat,
+  body.index-page .site-header .hero .hero-text.hero-spotlight > .hero-actions.hero-actions-paired > .action-block:nth-child(1) .hero-stats .label {
+    text-align: center !important;
+    align-items: center !important;
+  }
+
+  body.index-page .site-header .hero .hero-text.hero-spotlight > .hero-actions.hero-actions-paired > .action-block:nth-child(2) .hero-stats,
+  body.index-page .site-header .hero .hero-text.hero-spotlight > .hero-actions.hero-actions-paired > .action-block:nth-child(2) .hero-stats .stat,
+  body.index-page .site-header .hero .hero-text.hero-spotlight > .hero-actions.hero-actions-paired > .action-block:nth-child(2) .hero-stats .label {
+    text-align: center !important;
+    align-items: center !important;
+  }
+
+  body.index-page .site-header .hero-main-title > #heroMainSub.hero-main-sub {
+    font-size: clamp(1.46rem, 2.05vw, 1.82rem) !important;
+    line-height: 1.12 !important;
+    letter-spacing: 0.015em !important;
+  }
+
+  body.index-page .site-header .hero-main-title > #heroTitleIntermediate.hero-title-intermediate {
+    box-shadow:
+      0 0 0 2px rgba(120, 16, 20, 0.32),
+      0 0 20px rgba(255, 52, 95, 0.48),
+      0 0 42px rgba(255, 92, 58, 0.32),
+      0 14px 24px rgba(0, 0, 0, 0.44) !important;
+    text-shadow:
+      0 1px 0 rgba(0, 0, 0, 0.76),
+      0 0 14px rgba(255, 205, 214, 0.44) !important;
+  }
+}
+
+/* PC only ABSOLUTE EOF CLEAN: natural centered UEFN/Verse blocks */
+@media (min-width: 1200px) and (hover: hover) and (pointer: fine) {
+  body.index-page .site-header .hero .hero-text.hero-spotlight > .hero-actions.hero-actions-paired {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: flex-start !important;
+    gap: 20px !important;
+    width: fit-content !important;
+    max-width: 100% !important;
+    margin: 8px auto 0 !important;
+  }
+
+  body.index-page .site-header .hero .hero-text.hero-spotlight > .hero-actions.hero-actions-paired > .action-block {
+    flex: 0 0 auto !important;
+    min-width: auto !important;
+    max-width: max-content !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    text-align: center !important;
+    gap: 6px !important;
+    padding: 4px 4px 8px !important;
+    margin: 0 !important;
+  }
+
+  body.index-page .site-header .hero .hero-text.hero-spotlight > .hero-actions.hero-actions-paired > .action-block .cta,
+  body.index-page .site-header .hero .hero-text.hero-spotlight > .hero-actions.hero-actions-paired > .action-block .ghost,
+  body.index-page .site-header .hero .hero-text.hero-spotlight > .hero-actions.hero-actions-paired > .action-block .hero-stats,
+  body.index-page .site-header .hero .hero-text.hero-spotlight > .hero-actions.hero-actions-paired > .action-block .hero-stats .stat,
+  body.index-page .site-header .hero .hero-text.hero-spotlight > .hero-actions.hero-actions-paired > .action-block .hero-stats .label {
+    margin-left: auto !important;
+    margin-right: auto !important;
+    text-align: center !important;
+    align-items: center !important;
+    justify-content: center !important;
+    align-self: center !important;
+  }
+}
+
+/* PC only ABSOLUTE EOF: vivid glowing red for intermediate title */
+@media (min-width: 1200px) and (hover: hover) and (pointer: fine) {
+  body.index-page .site-header .hero-main-title > #heroTitleIntermediate.hero-title-intermediate {
+    background:
+      radial-gradient(circle at 18% 22%, rgba(255, 214, 224, 0.45) 0, rgba(255, 214, 224, 0) 34%),
+      radial-gradient(circle at 82% 78%, rgba(255, 168, 112, 0.38) 0, rgba(255, 168, 112, 0) 38%),
+      linear-gradient(138deg, #ff234f 0%, #ff1468 27%, #ff3f96 50%, #ff572b 74%, #ff930f 100%) !important;
+    border-color: rgba(255, 231, 236, 0.97) !important;
+    box-shadow:
+      0 0 0 2px rgba(120, 16, 20, 0.34),
+      0 0 28px rgba(255, 53, 104, 0.58),
+      0 0 54px rgba(255, 98, 40, 0.4),
+      inset 0 1px 0 rgba(255, 255, 255, 0.35),
+      0 14px 24px rgba(0, 0, 0, 0.44) !important;
+    text-shadow:
+      0 1px 0 rgba(0, 0, 0, 0.76),
+      0 0 16px rgba(255, 226, 233, 0.55) !important;
+  }
+
+  body.index-page .site-header .hero-main-title > #heroTitleBeginner.hero-title-beginner,
+  body.index-page .site-header .hero-main-title > #heroTitleIntermediate.hero-title-intermediate,
+  body.index-page .site-header .hero-main-title > #heroMainSub.hero-main-sub {
+    font-family: "Orbitron", "Space Grotesk", sans-serif !important;
+    font-weight: 700 !important;
+    font-style: normal !important;
   }
 }
