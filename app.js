@@ -2,6 +2,8 @@ const buttons = document.querySelectorAll("[data-scroll]");
 const navToggle = document.querySelector(".nav-toggle");
 const navLinks = document.getElementById("navLinks");
 const platformMenu = document.getElementById("platformMenu");
+const MOBILE_HERO_COLOR_MAX_WIDTH = 991;
+let mobileHeroRandomColorApplied = false;
 const NAV_STYLE = "sharp"; // "pill" | "soft" | "sharp"
 const PURCHASE_KEYS = {
   uefn: "purchase_uefn",
@@ -9,6 +11,59 @@ const PURCHASE_KEYS = {
 };
 
 document.body?.classList.add(`nav-style-${NAV_STYLE}`);
+
+const clearMobileHeroTitleRandomColors = () => {
+  const beginnerChip = document.getElementById("heroTitleBeginner");
+  const intermediateChip = document.getElementById("heroTitleIntermediate");
+  const amp = document.querySelector(".hero-main-title > .amp-stack");
+  const beginnerText = document.querySelector("#heroTitleBeginner .hero-title-text");
+  const intermediateText = document.querySelector("#heroTitleIntermediate .hero-title-text");
+  [beginnerChip, intermediateChip, amp].forEach((node) => {
+    if (!(node instanceof HTMLElement)) return;
+    node.style.removeProperty("background");
+    node.style.removeProperty("box-shadow");
+  });
+  [beginnerText, intermediateText, amp].forEach((node) => {
+    if (!(node instanceof HTMLElement)) return;
+    node.style.removeProperty("text-shadow");
+  });
+};
+
+const applyMobileHeroTitleRandomColors = () => {
+  const beginnerChip = document.getElementById("heroTitleBeginner");
+  const intermediateChip = document.getElementById("heroTitleIntermediate");
+  const amp = document.querySelector(".hero-main-title > .amp-stack");
+  const beginnerText = document.querySelector("#heroTitleBeginner .hero-title-text");
+  const intermediateText = document.querySelector("#heroTitleIntermediate .hero-title-text");
+  if (!beginnerChip || !intermediateChip || !beginnerText || !intermediateText || !amp) return;
+
+  const isMobile = window.matchMedia(`(max-width: ${MOBILE_HERO_COLOR_MAX_WIDTH}px)`).matches;
+  if (!isMobile) {
+    clearMobileHeroTitleRandomColors();
+    mobileHeroRandomColorApplied = false;
+    return;
+  }
+  if (mobileHeroRandomColorApplied) return;
+
+  const bgFromHue = (hue) => `linear-gradient(135deg, hsl(${hue} 88% 52%), hsl(${(hue + 28) % 360} 86% 58%))`;
+  const beginnerBg = bgFromHue(Math.floor(Math.random() * 360));
+  const ampBg = bgFromHue(Math.floor(Math.random() * 360));
+  const intermediateBg = bgFromHue(Math.floor(Math.random() * 360));
+
+  beginnerChip.style.setProperty("background", beginnerBg, "important");
+  beginnerChip.style.setProperty("box-shadow", "0 8px 18px rgba(0,0,0,.28)", "important");
+  beginnerText.style.setProperty("text-shadow", "0 1px 0 rgba(0,0,0,.45)", "important");
+
+  amp.style.setProperty("background", ampBg, "important");
+  amp.style.setProperty("box-shadow", "0 6px 14px rgba(0,0,0,.24)", "important");
+  amp.style.setProperty("text-shadow", "0 1px 0 rgba(0,0,0,.45)", "important");
+
+  intermediateChip.style.setProperty("background", intermediateBg, "important");
+  intermediateChip.style.setProperty("box-shadow", "0 8px 18px rgba(0,0,0,.28)", "important");
+  intermediateText.style.setProperty("text-shadow", "0 1px 0 rgba(0,0,0,.45)", "important");
+
+  mobileHeroRandomColorApplied = true;
+};
 
 buttons.forEach((button) => {
   button.addEventListener("click", () => {
@@ -194,7 +249,9 @@ const applyViewportProfile = () => {
 };
 
 applyViewportProfile();
+applyMobileHeroTitleRandomColors();
 window.addEventListener("resize", applyViewportProfile);
+window.addEventListener("resize", applyMobileHeroTitleRandomColors);
 const isPlatformPage = document.body?.classList.contains("platform-page") ?? false;
 
 const injectScrollFixCss = () => {
@@ -842,9 +899,37 @@ const getPosts = () => {
   }
 };
 
+const countPublishedItems = (key) => {
+  try {
+    const raw = localStorage.getItem(key);
+    const items = raw ? JSON.parse(raw) : [];
+    if (!Array.isArray(items)) return 0;
+    return items.filter((item) => (item?.status || "published") === "published").length;
+  } catch (error) {
+    return 0;
+  }
+};
+
+const syncHeroCountsFromStorage = () => {
+  if (uefnCount) {
+    const next = String(
+      Math.max(countPublishedItems(STORAGE_KEY), countPublishedItems(UEFN_KEY))
+    );
+    if (uefnCount.textContent !== next) uefnCount.textContent = next;
+  }
+  if (verseCount) {
+    const next = String(countPublishedItems(VERSE_KEY));
+    if (verseCount.textContent !== next) verseCount.textContent = next;
+  }
+};
+
 const saveToStorage = (key, value) => {
   try {
     localStorage.setItem(key, JSON.stringify(value));
+    if (key === STORAGE_KEY || key === UEFN_KEY || key === VERSE_KEY) {
+      syncHeroCountsFromStorage();
+      window.setTimeout(syncHeroCountsFromStorage, 0);
+    }
     window.dispatchEvent(
       new CustomEvent("codex:storage-updated", {
         detail: { key },
@@ -1761,16 +1846,7 @@ const createTagElement = (tag) => {
 };
 
 const updateHeroCounts = () => {
-  if (uefnCount) {
-    const posts = getPosts();
-    const count = posts.filter((post) => (post.status || "published") === "published").length;
-    uefnCount.textContent = count.toString();
-  }
-  if (verseCount) {
-    const items = getArticles(VERSE_KEY);
-    const count = items.filter((item) => (item.status || "published") === "published").length;
-    verseCount.textContent = count.toString();
-  }
+  syncHeroCountsFromStorage();
 };
 
 const renderNotes = () => {
@@ -4177,6 +4253,22 @@ const initProfileAdmin = () => {
 
 initProfileAdmin();
 initProfilePage();
+const HERO_COUNT_SYNC_KEYS = new Set([STORAGE_KEY, UEFN_KEY, VERSE_KEY]);
+let heroCountHeartbeatTimer = null;
+const refreshHeroCountsRealtime = () => {
+  updateHeroCounts();
+};
+const startHeroCountHeartbeat = () => {
+  if (!uefnCount && !verseCount) return;
+  if (heroCountHeartbeatTimer) return;
+  heroCountHeartbeatTimer = window.setInterval(refreshHeroCountsRealtime, 700);
+  window.addEventListener("focus", refreshHeroCountsRealtime);
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) {
+      refreshHeroCountsRealtime();
+    }
+  });
+};
 renderArticles("fortnite");
 renderUefnCompact();
 renderVerseCompact();
@@ -4185,7 +4277,8 @@ renderVerseNotes();
 renderUefnNewAdminList();
 renderUefnNewIndex();
 renderUefnPaidAdminList();
-updateHeroCounts();
+refreshHeroCountsRealtime();
+startHeroCountHeartbeat();
 thumbDrops.forEach(setupThumbDrop);
 handlePaidGate();
 applyRandomSaveColor(postListSave);
@@ -4216,8 +4309,8 @@ window.addEventListener("storage", (event) => {
   if (event.key === SHORTS_ARCHIVE_KEY) {
     renderShortArchiveIndex();
   }
-  if (event.key === STORAGE_KEY || event.key === UEFN_KEY || event.key === VERSE_KEY) {
-    updateHeroCounts();
+  if (event.key && HERO_COUNT_SYNC_KEYS.has(event.key)) {
+    refreshHeroCountsRealtime();
   }
   if (event.key === PROFILE_KEY) {
     const data = getProfileData() || { sns: [] };
@@ -4232,8 +4325,8 @@ window.addEventListener("codex:profile-updated", () => {
 
 window.addEventListener("codex:storage-updated", (event) => {
   const key = event?.detail?.key;
-  if (key === STORAGE_KEY || key === UEFN_KEY || key === VERSE_KEY) {
-    updateHeroCounts();
+  if (key && HERO_COUNT_SYNC_KEYS.has(key)) {
+    refreshHeroCountsRealtime();
   }
 });
 
