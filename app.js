@@ -586,14 +586,24 @@ const postEditEditor = document.getElementById("postEditEditor");
 const postCreateSlot = document.getElementById("postCreateSlot");
 const postEditSlot = document.getElementById("postEditSlot");
 const paidPostEditor = document.getElementById("paidPostEditor");
+const paidPostEditorUefnSlot = document.getElementById("paidPostEditorUefnSlot");
+const paidPostEditorVerseSlot = document.getElementById("paidPostEditorVerseSlot");
 const postEditorFormWrapper = document.getElementById("postEditorFormWrapper");
 const postForm = document.getElementById("postForm");
 const postId = document.getElementById("postId");
 const postListTitle = document.getElementById("postListTitle");
 const postListTitle2 = document.getElementById("postListTitle2");
-const postListVideo = document.getElementById("postListVideo");
-const postListPurchaseLabel = document.getElementById("postListPurchaseLabel");
-const postListPrice = document.getElementById("postListPrice");
+let postListVideo =
+  document.getElementById("postListVideoV4") ||
+  document.getElementById("postListVideoV3") ||
+  document.getElementById("postListVideoV2") ||
+  document.getElementById("postListVideo");
+const postListPurchaseLabel = document.getElementById("postListPurchaseLabelV4");
+const postListPrice =
+  document.getElementById("postListPriceV2") ||
+  document.getElementById("postListPrice");
+const postListPriceInc = document.getElementById("postListPriceInc");
+const postListPriceDec = document.getElementById("postListPriceDec");
 const postListVideoHeading = document.getElementById("postListVideoHeading");
 const postListTitle2Size = document.getElementById("postListTitle2Size");
 const postListSubheading = document.getElementById("postListSubheading");
@@ -625,21 +635,18 @@ const cancelEdit = document.getElementById("cancelEdit");
 const paidPostForm = document.getElementById("paidPostForm");
 const paidPostId = document.getElementById("paidPostId");
 const paidDetailTitle = document.getElementById("paidDetailTitle");
-const paidDetailBody = document.getElementById("paidDetailBody");
-const paidDetailImage1 = document.getElementById("paidDetailImage1");
-const paidDetailImage2 = document.getElementById("paidDetailImage2");
-const paidDetailImage3 = document.getElementById("paidDetailImage3");
-const paidDetailImage4 = document.getElementById("paidDetailImage4");
-const paidDetailLink1 = document.getElementById("paidDetailLink1");
-const paidDetailLink2 = document.getElementById("paidDetailLink2");
-const paidDetailLink3 = document.getElementById("paidDetailLink3");
-const paidDetailLink4 = document.getElementById("paidDetailLink4");
-const paidSubheading = document.getElementById("paidSubheading");
-const paidBullets = document.getElementById("paidBullets");
+const paidDetailVideo = document.getElementById("paidDetailVideo");
+const paidRecommendedPlace = document.getElementById("paidRecommendedPlace");
+const paidGalleryItems = document.getElementById("paidGalleryItems");
+const paidGalleryAdd = document.getElementById("paidGalleryAdd");
+const paidSaveStateView = document.getElementById("paidSaveStateView");
 const paidDetailSave = document.getElementById("paidDetailSave");
+const paidDetailPreview = document.getElementById("paidDetailPreview");
 const paidDetailCancel = document.getElementById("paidDetailCancel");
 const paidDetailClose = document.getElementById("paidDetailClose");
 const paidDetailStatus = document.getElementById("paidDetailStatus");
+const paidPreviewWrap = document.getElementById("paidPreviewWrap");
+const paidPreviewFrame = document.getElementById("paidPreviewFrame");
 const paidEditorBadge = document.getElementById("paidEditorBadge");
 const shortsFeatured = document.getElementById("shortsFeatured");
 const newShortButton = document.getElementById("newShortButton");
@@ -729,6 +736,9 @@ const verseCompactPager = document.getElementById("verseCompactPager");
 const verseNotesList = document.getElementById("verseNotesList");
 const verseNotesEmpty = document.getElementById("verseNotesEmpty");
 const verseNotesPager = document.getElementById("verseNotesPager");
+const versePaidList = document.getElementById("versePaidList");
+const versePaidEmpty = document.getElementById("versePaidEmpty");
+const versePaidPager = document.getElementById("versePaidPager");
 const uefnCount = document.getElementById("uefnCount");
 const verseCount = document.getElementById("verseCount");
 const newVersePostButton = document.getElementById("newVersePostButton");
@@ -744,6 +754,9 @@ const versePostImage1 = document.getElementById("versePostImage1");
 const versePostImage2 = document.getElementById("versePostImage2");
 const versePostDemoVideo = document.getElementById("versePostDemoVideo");
 const versePostPrice = document.getElementById("versePostPrice");
+const versePostPriceInc = document.getElementById("versePostPriceInc");
+const versePostPriceDec = document.getElementById("versePostPriceDec");
+const versePostPurchaseLabel = document.getElementById("versePostPurchaseLabel");
 const versePostStatus = document.getElementById("versePostStatus");
 const versePostSummary = document.getElementById("versePostSummary");
 const cancelVersePostEdit = document.getElementById("cancelVersePostEdit");
@@ -755,6 +768,8 @@ const ARTICLE_PAGE_SIZE = 6;
 const NOTES_PAGE_SIZE = 4;
 const UEFN_COMPACT_PAGE_SIZE = 4;
 const ARCHIVE_PAGE_SIZE = 4;
+const UEFN_TITLE_MAX_CHARS = 24;
+const UEFN_CONTENT_MAX_CHARS = 88;
 const articlePageState = {
   uefn: 1,
   verse: 1,
@@ -769,6 +784,7 @@ const articlePageState = {
   uefnNewIndex: 1,
   uefnNewIndexSort: "new",
   uefnPaidAdmin: 1,
+  versePaidAdmin: 1,
 };
 
 const isAdmin = () => sessionStorage.getItem(ADMIN_KEY) === "true";
@@ -789,7 +805,6 @@ const editorFieldsReady = () =>
   postForm &&
   postId &&
   postListTitle &&
-  postListVideo &&
   postListPrice &&
   postListPurchaseLabel &&
   postListVideoHeading &&
@@ -799,15 +814,271 @@ const paidFieldsReady = () =>
   paidPostForm &&
   paidPostId &&
   paidDetailTitle &&
-  paidDetailBody &&
+  paidDetailVideo &&
+  paidRecommendedPlace &&
+  paidGalleryItems &&
+  paidGalleryAdd &&
   paidDetailSave &&
   paidDetailCancel &&
   paidDetailClose;
+
+const PAID_GALLERY_MAX = 22;
+let paidGalleryInputCounter = 0;
+
+const sanitizePaidGallery = (gallery) => {
+  if (!Array.isArray(gallery)) return [];
+  return gallery
+    .map((entry) => {
+      if (!entry) return null;
+      if (typeof entry === "string") {
+        const image = entry.trim();
+        return image ? { image, caption: "" } : null;
+      }
+      const image = String(entry.image || "").trim();
+      const caption = String(entry.caption || "").trim();
+      if (!image && !caption) return null;
+      return { image, caption };
+    })
+    .filter(Boolean)
+    .slice(0, PAID_GALLERY_MAX);
+};
+
+const createPaidGalleryRow = (entry = {}, index = 0) => {
+  paidGalleryInputCounter += 1;
+  const imageInputId = `paidGalleryImage_${paidGalleryInputCounter}`;
+  const row = document.createElement("div");
+  row.className = "paid-gallery-row";
+  row.dataset.index = String(index + 1);
+  row.dataset.inputId = imageInputId;
+  row.innerHTML = `
+    <label class="field wide-field">
+      <span>画像${index + 1}</span>
+      <input id="${imageInputId}" class="wide-input heading-left paid-gallery-image" type="text" maxlength="4000" />
+    </label>
+    <img id="${imageInputId}Preview" class="thumb-preview paid-gallery-preview" alt="画像プレビュー" />
+    <div class="thumb-drop paid-gallery-drop" data-input="${imageInputId}" data-accept="image/">ここに画像をドラッグ&ドロップ（クリック挿入可）</div>
+    <button class="ghost small-ghost field-clear paid-gallery-clear" type="button" data-clear="${imageInputId}">画像をクリア</button>
+    <label class="field wide-field">
+      <span>説明文</span>
+      <textarea class="heading-left paid-gallery-caption paid-recommended-copy" rows="4" maxlength="400" style="text-align:left !important; text-align-last:left !important; text-indent:0 !important; direction:ltr !important; unicode-bidi:plaintext !important; padding-left:14px !important;"></textarea>
+    </label>
+    <button class="ghost paid-gallery-remove" type="button">このセットを削除</button>
+  `;
+  const imageInput = row.querySelector(".paid-gallery-image");
+  if (imageInput) imageInput.value = entry.image || "";
+  return row;
+};
+
+const initPaidGalleryRowMedia = (row) => {
+  if (!(row instanceof HTMLElement)) return;
+  const drop = row.querySelector(".paid-gallery-drop");
+  if (drop instanceof HTMLElement && !drop.dataset.bound) {
+    setupThumbDrop(drop);
+    drop.dataset.bound = "true";
+  }
+  const caption = row.querySelector(".paid-gallery-caption");
+  if (caption instanceof HTMLTextAreaElement && !caption.dataset.leftBound) {
+    bindPaidTextareaLeftStart(caption);
+    caption.dataset.leftBound = "true";
+  }
+};
+
+const updatePaidGalleryButtonState = () => {
+  if (!paidGalleryAdd || !paidGalleryItems) return;
+  const count = paidGalleryItems.querySelectorAll(".paid-gallery-row").length;
+  paidGalleryAdd.disabled = count >= PAID_GALLERY_MAX;
+  paidGalleryAdd.textContent =
+    count >= PAID_GALLERY_MAX ? "最大22セットです" : "画像+解説を追加";
+};
+
+const renderPaidGalleryRows = (gallery = []) => {
+  if (!paidGalleryItems) return;
+  const safeGallery = Array.isArray(gallery)
+    ? gallery
+        .slice(0, PAID_GALLERY_MAX)
+        .map((entry) => {
+          if (typeof entry === "string") {
+            return { image: entry, caption: "" };
+          }
+          return {
+            image: String(entry?.image || ""),
+            caption: String(entry?.caption || ""),
+          };
+        })
+    : [];
+  paidGalleryItems.innerHTML = "";
+  const rows = safeGallery.length > 0 ? safeGallery : [{ image: "", caption: "" }];
+  rows.forEach((entry, index) => {
+    const row = createPaidGalleryRow(entry, index);
+    paidGalleryItems.appendChild(row);
+    initPaidGalleryRowMedia(row);
+  });
+  renumberPaidGalleryRows();
+  updatePaidGalleryButtonState();
+};
+
+const collectPaidGalleryRows = () => {
+  if (!paidGalleryItems) return [];
+  return sanitizePaidGallery(
+    [...paidGalleryItems.querySelectorAll(".paid-gallery-row")].map((row) => ({
+      image: row.querySelector(".paid-gallery-image")?.value || "",
+      caption: row.querySelector(".paid-gallery-caption")?.value || "",
+    }))
+  );
+};
+
+const collectPaidGalleryRowsRaw = () => {
+  if (!paidGalleryItems) return [];
+  return [...paidGalleryItems.querySelectorAll(".paid-gallery-row")].map((row) => ({
+    image: (row.querySelector(".paid-gallery-image")?.value || "").trim(),
+    caption: (row.querySelector(".paid-gallery-caption")?.value || "").trim(),
+  }));
+};
+
+const renumberPaidGalleryRows = () => {
+  if (!paidGalleryItems) return;
+  const rows = [...paidGalleryItems.querySelectorAll(".paid-gallery-row")];
+  rows.forEach((row, index) => {
+    row.dataset.index = String(index + 1);
+    const labels = row.querySelectorAll("label > span");
+    if (labels[0]) labels[0].textContent = `画像${index + 1}`;
+  });
+};
 
 const setInputValue = (input, value) => {
   if (!input) return;
   input.value = value || "";
   input.dispatchEvent(new Event("input", { bubbles: true }));
+};
+
+const enforcePaidTextareaLeftStart = (el) => {
+  if (!(el instanceof HTMLTextAreaElement)) return;
+  el.setAttribute("dir", "ltr");
+  el.style.setProperty("text-align", "left", "important");
+  el.style.setProperty("text-align-last", "left", "important");
+  el.style.setProperty("text-indent", "0", "important");
+  el.style.setProperty("direction", "ltr", "important");
+  el.style.setProperty("unicode-bidi", "plaintext", "important");
+  el.style.setProperty("padding-left", "14px", "important");
+};
+
+const bindPaidTextareaLeftStart = (el) => {
+  if (!(el instanceof HTMLTextAreaElement)) return;
+  const apply = () => enforcePaidTextareaLeftStart(el);
+  [
+    "focus",
+    "input",
+    "click",
+    "keyup",
+    "compositionstart",
+    "compositionupdate",
+    "compositionend",
+  ].forEach((eventName) => {
+    el.addEventListener(eventName, apply);
+  });
+  apply();
+};
+
+const enforcePaidInputLeftStart = (el) => {
+  if (!(el instanceof HTMLInputElement)) return;
+  const type = (el.type || "").toLowerCase();
+  if (type === "hidden" || type === "file") return;
+  el.setAttribute("dir", "ltr");
+  el.style.setProperty("text-align", "left", "important");
+  el.style.setProperty("text-align-last", "left", "important");
+  el.style.setProperty("text-indent", "0", "important");
+  el.style.setProperty("direction", "ltr", "important");
+  el.style.setProperty("unicode-bidi", "plaintext", "important");
+  el.style.setProperty("padding-left", "14px", "important");
+};
+
+const enforcePaidEditorLeftStartAll = () => {
+  if (!paidPostEditor) return;
+  paidPostEditor
+    .querySelectorAll('input:not([type="hidden"]):not([type="file"]), textarea')
+    .forEach((el) => {
+      if (el instanceof HTMLTextAreaElement) {
+        enforcePaidTextareaLeftStart(el);
+      } else if (el instanceof HTMLInputElement) {
+        enforcePaidInputLeftStart(el);
+      }
+    });
+};
+
+const bindPaidEditorLeftStartGuards = () => {
+  if (!paidPostEditor || paidPostEditor.dataset.leftGuardBound === "true") return;
+  const apply = () => enforcePaidEditorLeftStartAll();
+  [
+    "focus",
+    "input",
+    "click",
+    "keyup",
+    "compositionstart",
+    "compositionupdate",
+    "compositionend",
+  ].forEach((eventName) => {
+    paidPostEditor.addEventListener(eventName, apply, true);
+  });
+  const observer = new MutationObserver(() => apply());
+  observer.observe(paidPostEditor, { childList: true, subtree: true });
+  paidPostEditor.dataset.leftGuardBound = "true";
+  apply();
+};
+
+const attachMaxLengthGuard = (input, maxChars, label) => {
+  if (!input || !Number.isFinite(maxChars) || maxChars <= 0) return;
+  input.setAttribute("maxlength", String(maxChars));
+  let alertLock = false;
+  const notify = () => {
+    if (alertLock) return;
+    alertLock = true;
+    alert(`${label}は${maxChars}文字まで入力できます。`);
+    setTimeout(() => {
+      alertLock = false;
+    }, 250);
+  };
+
+  input.addEventListener("beforeinput", (event) => {
+    if (!(event instanceof InputEvent)) return;
+    const type = event.inputType || "";
+    if (type.startsWith("delete") || type.startsWith("history")) return;
+    const current = input.value || "";
+    const start = input.selectionStart ?? current.length;
+    const end = input.selectionEnd ?? current.length;
+    const insertText = event.data ?? "";
+    const nextLength = current.length - (end - start) + insertText.length;
+    if (nextLength > maxChars) {
+      event.preventDefault();
+      notify();
+    }
+  });
+};
+
+const mountPaidEditorBySource = (source = "uefn") => {
+  if (!paidPostEditor) return;
+  const target =
+    source === "verse"
+      ? paidPostEditorVerseSlot || paidPostEditorUefnSlot
+      : paidPostEditorUefnSlot || paidPostEditorVerseSlot;
+  if (!target) return;
+  if (paidPostEditor.parentElement !== target) {
+    target.appendChild(paidPostEditor);
+  }
+};
+
+const ensurePaidEditorSlotSpace = (source = "uefn") => {
+  const activeSlot =
+    source === "verse" ? paidPostEditorVerseSlot || paidPostEditorUefnSlot : paidPostEditorUefnSlot || paidPostEditorVerseSlot;
+  const inactiveSlot =
+    source === "verse" ? paidPostEditorUefnSlot : paidPostEditorVerseSlot;
+  if (inactiveSlot) {
+    inactiveSlot.classList.remove("is-open");
+    inactiveSlot.style.removeProperty("min-height");
+  }
+  if (!activeSlot || !paidPostEditor) return;
+  const safeHeight = Math.max(paidPostEditor.scrollHeight + 28, 640);
+  activeSlot.classList.add("is-open");
+  activeSlot.style.setProperty("min-height", `${safeHeight}px`);
 };
 
 
@@ -821,9 +1092,116 @@ const bindPriceField = (input) => {
   update();
 };
 
+const bindPriceStepperFor = (input, incButton, decButton) => {
+  if (!input) return;
+  const stepAttr = Number(input.getAttribute("step"));
+  const minAttr = Number(input.getAttribute("min"));
+  const step = Number.isFinite(stepAttr) && stepAttr > 0 ? stepAttr : 1;
+  const min = Number.isFinite(minAttr) ? minAttr : 0;
+  const adjust = (dir) => {
+    const current = Number(input.value || 0);
+    const safeCurrent = Number.isFinite(current) ? current : 0;
+    let next = safeCurrent + step * dir;
+    if (Number.isFinite(min)) next = Math.max(min, next);
+    input.value = String(next);
+    input.dispatchEvent(new Event("input", { bubbles: true }));
+  };
+  incButton?.addEventListener("click", () => adjust(1));
+  decButton?.addEventListener("click", () => adjust(-1));
+};
+
+const enforceTechContentLeftStart = () => {
+  if (!postListTitle2) return;
+  postListTitle2.style.setProperty("margin-left", "auto", "important");
+  postListTitle2.style.setProperty("margin-right", "auto", "important");
+  postListTitle2.style.setProperty("display", "block", "important");
+  postListTitle2.style.setProperty("text-align", "left", "important");
+  postListTitle2.style.setProperty("text-align-last", "left", "important");
+  postListTitle2.style.setProperty("text-indent", "0", "important");
+  postListTitle2.style.setProperty("direction", "ltr", "important");
+};
+
+const enforceListHeaderInputsLeftStart = () => {
+  if (postListPrice) {
+    postListPrice.style.setProperty("margin-left", "auto", "important");
+    postListPrice.style.setProperty("margin-right", "auto", "important");
+    postListPrice.style.setProperty("display", "block", "important");
+    postListPrice.style.setProperty("text-align", "center", "important");
+    postListPrice.style.setProperty("text-align-last", "center", "important");
+    postListPrice.style.setProperty("text-indent", "0", "important");
+    postListPrice.style.setProperty("direction", "ltr", "important");
+  }
+  if (postListPurchaseLabel) {
+    postListPurchaseLabel.style.setProperty("margin-left", "auto", "important");
+    postListPurchaseLabel.style.setProperty("margin-right", "auto", "important");
+    postListPurchaseLabel.style.setProperty("display", "block", "important");
+    postListPurchaseLabel.style.setProperty("text-align", "left", "important");
+    postListPurchaseLabel.style.setProperty("text-align-last", "left", "important");
+    postListPurchaseLabel.style.setProperty("text-indent", "0", "important");
+    postListPurchaseLabel.style.setProperty("direction", "ltr", "important");
+  }
+};
+
+const enforceVerseHeaderInputsStyle = () => {
+  if (versePostPrice) {
+    versePostPrice.style.setProperty("margin-left", "auto", "important");
+    versePostPrice.style.setProperty("margin-right", "auto", "important");
+    versePostPrice.style.setProperty("display", "block", "important");
+    versePostPrice.style.setProperty("text-align", "center", "important");
+    versePostPrice.style.setProperty("text-align-last", "center", "important");
+    versePostPrice.style.setProperty("text-indent", "0", "important");
+    versePostPrice.style.setProperty("direction", "ltr", "important");
+  }
+  if (versePostPurchaseLabel) {
+    versePostPurchaseLabel.style.setProperty("margin-left", "auto", "important");
+    versePostPurchaseLabel.style.setProperty("margin-right", "auto", "important");
+    versePostPurchaseLabel.style.setProperty("display", "block", "important");
+    versePostPurchaseLabel.style.setProperty("text-align", "left", "important");
+    versePostPurchaseLabel.style.setProperty("text-align-last", "left", "important");
+    versePostPurchaseLabel.style.setProperty("text-indent", "0", "important");
+    versePostPurchaseLabel.style.setProperty("direction", "ltr", "important");
+  }
+  if (versePostSummary) {
+    versePostSummary.style.setProperty("margin-left", "auto", "important");
+    versePostSummary.style.setProperty("margin-right", "auto", "important");
+    versePostSummary.style.setProperty("display", "block", "important");
+    versePostSummary.style.setProperty("text-align", "left", "important");
+    versePostSummary.style.setProperty("text-align-last", "left", "important");
+    versePostSummary.style.setProperty("text-indent", "0", "important");
+    versePostSummary.style.setProperty("direction", "ltr", "important");
+  }
+};
+
+attachMaxLengthGuard(postListTitle, UEFN_TITLE_MAX_CHARS, "タイトル");
+attachMaxLengthGuard(postListTitle2, UEFN_CONTENT_MAX_CHARS, "技術内容");
+attachMaxLengthGuard(versePostTitle, UEFN_TITLE_MAX_CHARS, "タイトル");
+attachMaxLengthGuard(versePostSummary, UEFN_CONTENT_MAX_CHARS, "技術内容");
+enforceTechContentLeftStart();
+enforceListHeaderInputsLeftStart();
+enforceVerseHeaderInputsStyle();
+bindPaidTextareaLeftStart(paidRecommendedPlace);
+bindPaidEditorLeftStartGuards();
+[
+  "focus",
+  "input",
+  "click",
+  "keyup",
+  "compositionstart",
+  "compositionupdate",
+  "compositionend",
+].forEach((eventName) => {
+  postListTitle2?.addEventListener(eventName, enforceTechContentLeftStart);
+  postListPrice?.addEventListener(eventName, enforceListHeaderInputsLeftStart);
+  postListPurchaseLabel?.addEventListener(eventName, enforceListHeaderInputsLeftStart);
+  versePostPrice?.addEventListener(eventName, enforceVerseHeaderInputsStyle);
+  versePostPurchaseLabel?.addEventListener(eventName, enforceVerseHeaderInputsStyle);
+  versePostSummary?.addEventListener(eventName, enforceVerseHeaderInputsStyle);
+});
+
 const fillListFields = (post) => {
   setInputValue(postListTitle, post?.listTitle || post?.title || "");
   setInputValue(postListTitle2, post?.listTitle2 || "");
+  enforceTechContentLeftStart();
   setInputValue(postListSubheading, post?.listSubheading || "");
   setInputValue(
     postListBullets,
@@ -832,6 +1210,7 @@ const fillListFields = (post) => {
   setInputValue(postListVideo, post?.listVideo || "");
   setInputValue(postListPrice, post?.listPrice || "");
   setInputValue(postListPurchaseLabel, post?.listPurchaseLabel || "");
+  enforceListHeaderInputsLeftStart();
   setInputValue(postListVideoHeading, post?.listVideoHeading || "");
   setInputValue(postListTitle2Size, post?.listTitle2Size || "");
   setInputValue(postListImage1, post?.listImages?.[0] || post?.images?.[0] || "");
@@ -856,21 +1235,41 @@ const fillDetailFields = (post) => {
 };
 
 const fillPaidFields = (post) => {
-  setInputValue(paidDetailTitle, post?.detailTitle || post?.title || "");
-  setInputValue(paidDetailBody, post?.detailBody || post?.body || "");
-  setInputValue(paidSubheading, post?.listSubheading || "");
+  setInputValue(paidDetailTitle, post?.paidTitle || post?.detailTitle || post?.title || "");
+  setInputValue(paidDetailVideo, post?.paidVideo || post?.detailVideo || post?.listVideo || "");
   setInputValue(
-    paidBullets,
-    Array.isArray(post?.listBullets) ? post.listBullets.join("\n") : ""
+    paidRecommendedPlace,
+    post?.paidRecommendedPlace || post?.listSubheading || post?.detailBody || post?.body || ""
   );
-  setInputValue(paidDetailImage1, post?.detailImages?.[0] || post?.images?.[0] || "");
-  setInputValue(paidDetailImage2, post?.detailImages?.[1] || post?.images?.[1] || "");
-  setInputValue(paidDetailImage3, post?.detailImages?.[2] || post?.images?.[2] || "");
-  setInputValue(paidDetailImage4, post?.detailImages?.[3] || post?.images?.[3] || "");
-  setInputValue(paidDetailLink1, post?.detailLinks?.[0] || post?.links?.[0] || "");
-  setInputValue(paidDetailLink2, post?.detailLinks?.[1] || post?.links?.[1] || "");
-  setInputValue(paidDetailLink3, post?.detailLinks?.[2] || post?.links?.[2] || "");
-  setInputValue(paidDetailLink4, post?.detailLinks?.[3] || post?.links?.[3] || "");
+  enforcePaidTextareaLeftStart(paidRecommendedPlace);
+  const fallbackGallery = Array.isArray(post?.detailImages)
+    ? post.detailImages.map((image) => ({ image, caption: "" }))
+    : Array.isArray(post?.images)
+    ? post.images.map((image) => ({ image, caption: "" }))
+    : [];
+  renderPaidGalleryRows(post?.paidGallery || fallbackGallery);
+  enforcePaidEditorLeftStartAll();
+  if (paidSaveStateView) {
+    paidSaveStateView.value = post?.paidReady ? "作成済み" : "未保存";
+  }
+  if (paidDetailStatus) {
+    paidDetailStatus.textContent = "";
+    paidDetailStatus.classList.remove("is-visible");
+  }
+};
+
+const resetPaidFields = () => {
+  setInputValue(paidDetailTitle, "");
+  setInputValue(paidDetailVideo, "");
+  setInputValue(paidRecommendedPlace, "");
+  enforcePaidTextareaLeftStart(paidRecommendedPlace);
+  renderPaidGalleryRows([{ image: "", caption: "" }]);
+  enforcePaidEditorLeftStartAll();
+  if (paidSaveStateView) paidSaveStateView.value = "未保存";
+  if (paidDetailStatus) {
+    paidDetailStatus.textContent = "";
+    paidDetailStatus.classList.remove("is-visible");
+  }
 };
 
 const shortFieldsReady = () =>
@@ -1044,18 +1443,113 @@ const getUefnNewItems = () =>
     .filter((post) => post.createdViaNew === true)
     .sort((a, b) => new Date(b.updatedAt) - new Date(a.updatedAt));
 
-const hasPaidContent = (post) =>
-  Boolean(post?.detailTitle || post?.detailBody) ||
-  (Array.isArray(post?.detailImages) && post.detailImages.length > 0) ||
-  (Array.isArray(post?.detailLinks) && post.detailLinks.length > 0) ||
-  Boolean(post?.listSubheading) ||
-  (Array.isArray(post?.listBullets) && post.listBullets.length > 0);
+const hasPaidContent = (post) => post?.paidReady === true;
+
+const getUefnPaidItems = () =>
+  getPosts()
+    .filter((post) => hasPaidContent(post))
+    .sort((a, b) => new Date(b.updatedAt) - new Date(a.updatedAt));
 
 const getUefnNewNumberById = (id) => {
   if (!id) return 0;
   const items = getUefnNewItems();
   const index = items.findIndex((item) => item.id === id);
   return index >= 0 ? index + 1 : 0;
+};
+
+const getVerseItems = () =>
+  getArticles(VERSE_KEY).sort((a, b) => new Date(b.updatedAt) - new Date(a.updatedAt));
+
+const getVersePaidItems = () =>
+  getArticles(VERSE_KEY)
+    .filter((item) => hasPaidContent(item))
+    .sort((a, b) => new Date(b.updatedAt) - new Date(a.updatedAt));
+
+const getVerseNumberById = (id) => {
+  if (!id) return 0;
+  const items = getVerseItems();
+  const index = items.findIndex((item) => item.id === id);
+  return index >= 0 ? index + 1 : 0;
+};
+
+const clearPaidContentFields = (post) => ({
+  ...post,
+  paidTitle: "",
+  paidVideo: "",
+  paidRecommendedPlace: "",
+  paidGallery: [],
+  detailTitle: "",
+  detailBody: "",
+  detailImages: [],
+  detailLinks: [],
+  listSubheading: "",
+  listBullets: [],
+  paidReady: false,
+  updatedAt: new Date().toISOString(),
+});
+
+const rerenderUefnAdminViews = () => {
+  renderNotes();
+  renderUefnNewAdminList();
+  renderUefnNewIndex();
+  renderUefnCompact();
+  renderUefnPaidAdminList();
+};
+
+const rerenderVerseAdminViews = () => {
+  renderVerseNotes();
+  renderVersePaidAdminList();
+  renderArticles("verse");
+  renderVerseCompact();
+};
+
+const deleteUefnPostById = (id) => {
+  const updated = getPosts().filter((item) => item.id !== id);
+  if (!savePosts(updated)) return false;
+  if (paidPostId?.value === id) {
+    paidPostId.value = "";
+    closePaidEditor();
+  }
+  rerenderUefnAdminViews();
+  return true;
+};
+
+const confirmCriticalUefnDelete = (post) => {
+  const label = (post?.listTitle || post?.title || "この記事").trim();
+  const warned = confirm(
+    `重要: 「${label}」を削除すると、番号・記事本体・紐づく有料記事データがすべて消えます。削除しますか？`
+  );
+  if (!warned) return false;
+  const keyword = "削除";
+  const input = prompt(
+    `本当に削除する場合は「${keyword}」と入力してください。\n※この操作は元に戻せません。`
+  );
+  return (input || "").trim() === keyword;
+};
+
+const updateUefnPaidContentById = (id, clearOnly = false) => {
+  const posts = getPosts();
+  const index = posts.findIndex((item) => item.id === id);
+  if (index < 0) return false;
+  posts[index] = clearOnly ? clearPaidContentFields(posts[index]) : posts[index];
+  if (!savePosts(posts)) return false;
+  rerenderUefnAdminViews();
+  return true;
+};
+
+const updateVersePaidContentById = (id, clearOnly = false) => {
+  const items = getArticles(VERSE_KEY);
+  const index = items.findIndex((item) => item.id === id);
+  if (index < 0) return false;
+  items[index] = clearOnly ? clearPaidContentFields(items[index]) : items[index];
+  if (!saveArticles(VERSE_KEY, items)) return false;
+  rerenderVerseAdminViews();
+  return true;
+};
+
+const paidEditorState = {
+  source: "uefn",
+  id: "",
 };
 
 const setAdminUI = () => {
@@ -1103,6 +1597,7 @@ const moveEditorForm = (targetSlot) => {
 const openCreateEditor = () => {
   if (!isAdmin() || !editorFieldsReady()) return;
   adminLoginSection?.classList.remove("is-hidden");
+  mountPaidEditorBySource("uefn");
   resetEditor();
   moveEditorForm(postCreateSlot);
   postEditEditor?.classList.add("is-hidden");
@@ -1114,6 +1609,7 @@ const openCreateEditor = () => {
 const openEditEditor = (post) => {
   if (!isAdmin() || !editorFieldsReady()) return;
   adminLoginSection?.classList.remove("is-hidden");
+  mountPaidEditorBySource("uefn");
   if (post) {
     postId.value = post.id;
     fillListFields(post);
@@ -1129,23 +1625,55 @@ const openEditEditor = (post) => {
   postEditEditor?.scrollIntoView({ behavior: "smooth", block: "start" });
 };
 
-const openPaidEditor = (post) => {
+const openPaidEditor = (post, source = "uefn", options = {}) => {
   if (!isAdmin() || !paidFieldsReady() || !post) return;
+  const reset = options?.reset === true;
   adminLoginSection?.classList.remove("is-hidden");
+  paidEditorState.source = source === "verse" ? "verse" : "uefn";
+  paidEditorState.id = post.id || "";
+  mountPaidEditorBySource(paidEditorState.source);
   paidPostId.value = post.id;
-  const number = getUefnNewNumberById(post.id);
+  const number =
+    paidEditorState.source === "verse"
+      ? getVerseNumberById(post.id)
+      : getUefnNewNumberById(post.id);
   if (paidEditorBadge) {
     paidEditorBadge.textContent = formatIndexBadge(number) || "①";
   }
-  fillPaidFields(post);
+  if (reset) {
+    resetPaidFields();
+  } else {
+    fillPaidFields(post);
+  }
+  enforcePaidEditorLeftStartAll();
   postCreateEditor?.classList.add("is-hidden");
   postEditEditor?.classList.add("is-hidden");
-  paidPostEditor?.classList.remove("is-hidden");
+  if (paidPostEditor) {
+    paidPostEditor.classList.remove("is-hidden");
+    paidPostEditor.style.setProperty("display", "block", "important");
+  }
+  ensurePaidEditorSlotSpace(paidEditorState.source);
   paidPostEditor?.scrollIntoView({ behavior: "smooth", block: "start" });
 };
 
 const closePaidEditor = () => {
-  paidPostEditor?.classList.add("is-hidden");
+  paidEditorState.source = "uefn";
+  paidEditorState.id = "";
+  if (paidDetailStatus) {
+    paidDetailStatus.textContent = "";
+    paidDetailStatus.classList.remove("is-visible");
+  }
+  if (paidSaveStateView) paidSaveStateView.value = "未保存";
+  if (paidPreviewFrame) paidPreviewFrame.removeAttribute("src");
+  paidPreviewWrap?.classList.add("is-hidden");
+  if (paidPostEditor) {
+    paidPostEditor.classList.add("is-hidden");
+    paidPostEditor.style.removeProperty("display");
+  }
+  paidPostEditorUefnSlot?.classList.remove("is-open");
+  paidPostEditorVerseSlot?.classList.remove("is-open");
+  paidPostEditorUefnSlot?.style.removeProperty("min-height");
+  paidPostEditorVerseSlot?.style.removeProperty("min-height");
 };
 
 const closeEditor = () => {
@@ -1242,6 +1770,14 @@ const hasPurchased = (type, id) => {
   return localStorage.getItem(key) === "true";
 };
 
+const resolvePurchaseTarget = (type, id, target) => {
+  if (target) return target;
+  if (type && id) {
+    return `article.html?type=${encodeURIComponent(type)}&id=${encodeURIComponent(id)}`;
+  }
+  return "index.html";
+};
+
 const ensurePurchaseModal = () => {
   if (purchaseModal) return purchaseModal;
   const modal = document.createElement("div");
@@ -1254,7 +1790,7 @@ const ensurePurchaseModal = () => {
     <div class="modal-card purchase-modal-card">
       <p class="modal-kicker">PURCHASE CHECK</p>
       <h3 id="purchaseModalTitle">内容を確認して次へ進みますか？</h3>
-      <p class="modal-copy">このあと決済ページへ移動します。タイトルと価格を確認してから進んでください。</p>
+      <p class="modal-copy">購入後、この有料記事ページを開きます。タイトルと価格を確認してから進んでください。</p>
       <p id="purchasePrice" class="modal-price is-hidden"></p>
       <div class="modal-actions">
         <button id="purchaseConfirm" class="cta" type="button">購入する</button>
@@ -1271,11 +1807,10 @@ const ensurePurchaseModal = () => {
     const type = purchaseModal?.dataset.type || "";
     const target = purchaseModal?.dataset.target || "";
     const id = purchaseModal?.dataset.id || "";
-    const price = purchaseModal?.dataset.price || "";
-    const title = purchaseModal?.dataset.title || "";
+    const nextTarget = resolvePurchaseTarget(type, id, target);
+    if (type && id) setPurchased(type, id);
     closePurchaseModal();
-    const mockUrl = buildMockStripeUrl(type, id, target, price, title);
-    location.href = mockUrl;
+    location.href = nextTarget;
   });
   purchaseCancel?.addEventListener("click", () => closePurchaseModal());
   purchaseModal?.addEventListener("click", (event) => {
@@ -1613,14 +2148,9 @@ const verseFieldsReady = () =>
   versePostForm &&
   versePostId &&
   versePostTitle &&
-  versePostLink1 &&
-  versePostLink2 &&
-  versePostLink3 &&
-  versePostLink4 &&
-  versePostImage1 &&
-  versePostImage2 &&
   versePostDemoVideo &&
   versePostPrice &&
+  versePostPurchaseLabel &&
   versePostStatus &&
   versePostSummary;
 
@@ -1628,16 +2158,12 @@ const resetVerseEditor = () => {
   if (!verseFieldsReady()) return;
   versePostId.value = "";
   versePostTitle.value = "";
-  versePostLink1.value = "";
-  versePostLink2.value = "";
-  versePostLink3.value = "";
-  versePostLink4.value = "";
-  versePostImage1.value = "";
-  versePostImage2.value = "";
   versePostDemoVideo.value = "";
   versePostPrice.value = "";
+  versePostPurchaseLabel.value = "";
   versePostStatus.value = "published";
   versePostSummary.value = "";
+  enforceVerseHeaderInputsStyle();
 };
 
 const openVerseEditor = (item) => {
@@ -1645,20 +2171,16 @@ const openVerseEditor = (item) => {
   adminLoginSection?.classList.remove("is-hidden");
   if (item) {
     versePostId.value = item.id;
-    versePostTitle.value = item.title;
-    versePostLink1.value = item.links?.[0] || "";
-    versePostLink2.value = item.links?.[1] || "";
-    versePostLink3.value = item.links?.[2] || "";
-    versePostLink4.value = item.links?.[3] || "";
-    versePostImage1.value = item.images?.[0] || "";
-    versePostImage2.value = item.images?.[1] || "";
+    versePostTitle.value = item.listTitle || item.title || "";
     versePostDemoVideo.value = item.listVideo || "";
     versePostPrice.value = item.listPrice || "";
+    versePostPurchaseLabel.value = item.listPurchaseLabel || "";
     versePostStatus.value = item.status || "published";
-    versePostSummary.value = item.summary || "";
+    versePostSummary.value = item.listTitle2 || item.summary || "";
   } else {
     resetVerseEditor();
   }
+  enforceVerseHeaderInputsStyle();
   versePostEditor.classList.remove("is-hidden");
   versePostEditor.scrollIntoView({ behavior: "smooth", block: "start" });
 };
@@ -1699,9 +2221,27 @@ const resizeImageFile = (file, maxSize = 1200, quality = 0.85) =>
 const setupThumbDrop = (drop) => {
   const inputId = drop.dataset.input;
   if (!inputId) return;
-  const targetInput = document.getElementById(inputId);
+  let targetInput = document.getElementById(inputId);
+  if (!targetInput) {
+    targetInput = document.createElement("input");
+    targetInput.type = "hidden";
+    targetInput.id = inputId;
+    if (postForm) {
+      postForm.appendChild(targetInput);
+    } else {
+      drop.parentElement?.appendChild(targetInput);
+    }
+    if (
+      inputId === "postListVideoV4" ||
+      inputId === "postListVideoV3" ||
+      inputId === "postListVideoV2" ||
+      inputId === "postListVideo"
+    ) {
+      postListVideo = targetInput;
+    }
+  }
   const preview = document.getElementById(`${inputId}Preview`);
-  if (!targetInput || !preview) return;
+  if (!preview) return;
   const acceptType = drop.dataset.accept || "image/";
 
   const fileInput = document.createElement("input");
@@ -2132,49 +2672,29 @@ const renderUefnNewAdminList = () => {
     const paidActions = document.createElement("div");
     paidActions.className = "note-actions note-actions-stack";
 
-    const paidCreate = document.createElement("button");
-    paidCreate.className = "ghost";
-    paidCreate.type = "button";
-    paidCreate.dataset.action = "paid-create";
-    paidCreate.dataset.id = post.id;
-    paidCreate.textContent = "このページの有料記事を作る";
-    if (!admin) {
-      paidCreate.disabled = true;
-      paidCreate.classList.add("is-disabled");
+    if (!hasPaidContent(post)) {
+      const paidManage = document.createElement("button");
+      paidManage.className = "ghost";
+      paidManage.type = "button";
+      paidManage.dataset.action = "paid-create";
+      paidManage.dataset.id = post.id;
+      paidManage.textContent = "有料記事を作成";
+      if (!admin) {
+        paidManage.disabled = true;
+        paidManage.classList.add("is-disabled");
+      }
+      paidActions.appendChild(paidManage);
     }
-    paidActions.appendChild(paidCreate);
 
-    const paidEdit = document.createElement("button");
-    paidEdit.className = "ghost";
-    paidEdit.type = "button";
-    paidEdit.dataset.action = "paid-edit";
-    paidEdit.dataset.id = post.id;
-    paidEdit.textContent = "このページの有料記事を編集";
-    if (!admin) {
-      paidEdit.disabled = true;
-      paidEdit.classList.add("is-disabled");
+    if (paidActions.childElementCount > 0) {
+      card.appendChild(paidActions);
     }
-    paidActions.appendChild(paidEdit);
-
-    const paidDelete = document.createElement("button");
-    paidDelete.className = "ghost";
-    paidDelete.type = "button";
-    paidDelete.dataset.action = "paid-delete";
-    paidDelete.dataset.id = post.id;
-    paidDelete.textContent = "このページの有料記事を削除";
-    if (!admin) {
-      paidDelete.disabled = true;
-      paidDelete.classList.add("is-disabled");
-    }
-    paidActions.appendChild(paidDelete);
-
-    card.appendChild(paidActions);
     uefnNewList.appendChild(card);
   });
 
   uefnNewEmpty.classList.toggle("is-hidden", items.length > 0);
   uefnNewPager.innerHTML = "";
-  if (totalPages > 1) {
+  if (totalPages > 1 || items.length > 0) {
     for (let i = 1; i <= totalPages; i += 1) {
       const btn = document.createElement("button");
       btn.type = "button";
@@ -2190,7 +2710,7 @@ const renderUefnNewAdminList = () => {
 const renderUefnPaidAdminList = () => {
   if (!uefnPaidList || !uefnPaidEmpty || !uefnPaidPager) return;
   const admin = isAdmin();
-  const items = getUefnNewItems().filter((post) => hasPaidContent(post));
+  const items = getUefnPaidItems();
   const totalPages = Math.max(1, Math.ceil(items.length / NOTES_PAGE_SIZE));
   if (articlePageState.uefnPaidAdmin > totalPages) {
     articlePageState.uefnPaidAdmin = totalPages;
@@ -2228,7 +2748,7 @@ const renderUefnPaidAdminList = () => {
     edit.type = "button";
     edit.dataset.action = "paid-edit";
     edit.dataset.id = post.id;
-    edit.textContent = "このページの有料記事を編集";
+    edit.textContent = "有料記事を開く";
     if (!admin) {
       edit.disabled = true;
       edit.classList.add("is-disabled");
@@ -2253,7 +2773,7 @@ const renderUefnPaidAdminList = () => {
 
   uefnPaidEmpty.classList.toggle("is-hidden", items.length > 0);
   uefnPaidPager.innerHTML = "";
-  if (totalPages > 1) {
+  if (totalPages > 1 || items.length > 0) {
     for (let i = 1; i <= totalPages; i += 1) {
       const btn = document.createElement("button");
       btn.type = "button";
@@ -2266,8 +2786,110 @@ const renderUefnPaidAdminList = () => {
   }
 };
 
+const renderVersePaidAdminList = () => {
+  if (!versePaidList || !versePaidEmpty || !versePaidPager) return;
+  const admin = isAdmin();
+  const items = getVersePaidItems();
+  const totalPages = Math.max(1, Math.ceil(items.length / NOTES_PAGE_SIZE));
+  if (articlePageState.versePaidAdmin > totalPages) {
+    articlePageState.versePaidAdmin = totalPages;
+  }
+  const page = articlePageState.versePaidAdmin || 1;
+  const start = (page - 1) * NOTES_PAGE_SIZE;
+  const pageItems = items.slice(start, start + NOTES_PAGE_SIZE);
+  versePaidList.innerHTML = "";
+  pageItems.forEach((item, index) => {
+    const card = document.createElement("article");
+    card.className = "card note-card";
+
+    const badge = document.createElement("div");
+    badge.className = "note-index-badge";
+    badge.textContent = formatIndexBadge(start + index + 1);
+    card.appendChild(badge);
+
+    const title = document.createElement("h3");
+    title.textContent = item.listTitle || item.title || "";
+    card.appendChild(title);
+
+    const date = document.createElement("span");
+    date.className = "note-date admin-only-date";
+    date.textContent = `更新: ${formatDate(item.updatedAt)}`;
+    card.appendChild(date);
+
+    const actions = document.createElement("div");
+    actions.className = "note-actions";
+
+    const edit = document.createElement("button");
+    edit.className = "ghost";
+    edit.type = "button";
+    edit.dataset.action = "verse-paid-edit";
+    edit.dataset.id = item.id;
+    edit.textContent = "有料記事を開く";
+    if (!admin) {
+      edit.disabled = true;
+      edit.classList.add("is-disabled");
+    }
+    actions.appendChild(edit);
+
+    const remove = document.createElement("button");
+    remove.className = "ghost";
+    remove.type = "button";
+    remove.dataset.action = "verse-paid-delete";
+    remove.dataset.id = item.id;
+    remove.textContent = "このページの有料記事を削除";
+    if (!admin) {
+      remove.disabled = true;
+      remove.classList.add("is-disabled");
+    }
+    actions.appendChild(remove);
+
+    card.appendChild(actions);
+    versePaidList.appendChild(card);
+  });
+
+  versePaidEmpty.classList.toggle("is-hidden", items.length > 0);
+  versePaidPager.innerHTML = "";
+  if (totalPages > 1 || items.length > 0) {
+    for (let i = 1; i <= totalPages; i += 1) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.dataset.section = "versePaidAdmin";
+      btn.dataset.page = i.toString();
+      btn.textContent = i;
+      if (i === page) btn.classList.add("is-active");
+      versePaidPager.appendChild(btn);
+    }
+  }
+};
+
 const buildArticleLink = (type, id) =>
   `article.html?type=${encodeURIComponent(type)}&id=${encodeURIComponent(id)}`;
+
+const createCompactMissing = (text, className = "") => {
+  const el = document.createElement("p");
+  el.className = `note compact-missing ${className}`.trim();
+  el.textContent = text;
+  return el;
+};
+
+const getCompactPriceMeta = (rawPrice) => {
+  const numeric = Number(rawPrice);
+  if (Number.isFinite(numeric) && numeric >= 0) {
+    const normalized = Math.trunc(numeric);
+    const digits = String(normalized).length;
+    return {
+      text: `¥${normalized.toLocaleString("ja-JP")}`,
+      isWide: digits >= 5,
+    };
+  }
+  const raw = String(rawPrice || "").trim();
+  const digits = raw.replace(/\D/g, "").length;
+  return {
+    text: raw ? `¥${raw}` : "¥0",
+    isWide: digits >= 5,
+  };
+};
+
 
 const getYouTubeId = (url) => {
   try {
@@ -2839,7 +3461,7 @@ const renderArticles = (sectionKey) => {
 
 const renderUefnCompact = () => {
   if (!uefnCompactList || !uefnCompactPager || !uefnCompactEmpty) return;
-  const items = getPosts().filter((item) => item.status === "published");
+  const items = getUefnNewItems().filter((item) => item.status === "published");
   const totalPages = Math.max(1, Math.ceil(items.length / UEFN_COMPACT_PAGE_SIZE));
   if (articlePageState.uefnCompact > totalPages) {
     articlePageState.uefnCompact = totalPages;
@@ -2855,15 +3477,11 @@ const renderUefnCompact = () => {
     const link = document.createElement("a");
     link.className = "card compact-card";
     link.href = buildArticleLink("uefn", item.id);
-    if (item.listVideoHeading) {
-      const heading = document.createElement("div");
-      heading.className = "note-video-heading arrow-heading";
-      heading.textContent = item.listVideoHeading;
-      if (item.listVideoHeadingSize) {
-        heading.style.fontSize = `${item.listVideoHeadingSize}px`;
-      }
-      link.appendChild(heading);
-    }
+
+    const title = document.createElement("h3");
+    title.textContent = item.listTitle || item.title || "";
+    link.appendChild(title);
+
     if (item.listVideo) {
       const video = document.createElement("video");
       video.className = "compact-video";
@@ -2871,6 +3489,33 @@ const renderUefnCompact = () => {
       video.controls = true;
       video.playsInline = true;
       link.appendChild(video);
+    } else {
+      link.appendChild(
+        createCompactMissing("動画はありません。", "compact-missing-video compact-missing--video")
+      );
+    }
+
+    if (item.listTitle2) {
+      const content = document.createElement("p");
+      content.className = "note";
+      content.textContent = item.listTitle2;
+      link.appendChild(content);
+    } else {
+      link.appendChild(
+        createCompactMissing("内容はありません。", "compact-missing--summary")
+      );
+    }
+
+    if (item.listPrice) {
+      const price = document.createElement("div");
+      const meta = getCompactPriceMeta(item.listPrice);
+      price.className = `compact-price${meta.isWide ? " compact-price--wide" : ""}`;
+      price.textContent = meta.text;
+      link.appendChild(price);
+    } else {
+      link.appendChild(
+        createCompactMissing("料金はありません。", "compact-missing--price")
+      );
     }
 
 
@@ -2936,35 +3581,7 @@ const renderUefnNewIndex = () => {
     const title = document.createElement("h3");
     title.textContent = item.listTitle || item.title || "";
     card.appendChild(title);
-    if (item.updatedAt) {
-      const date = document.createElement("div");
-      date.className = "note-date index-date";
-      date.textContent = `最新更新日: ${formatDate(item.updatedAt)}`;
-      card.appendChild(date);
-    }
-    if (item.listTitle2) {
-      const sub = document.createElement("div");
-      sub.className = "note-title-sub";
-      sub.textContent = item.listTitle2;
-      if (item.listTitle2Size) {
-        sub.style.fontSize = `${item.listTitle2Size}px`;
-      }
-      card.appendChild(sub);
-    }
 
-    if (item.listVideo) {
-      const arrow = document.createElement("div");
-      arrow.className = "index-arrow";
-      arrow.textContent = "⟱";
-      card.appendChild(arrow);
-    }
-    if (item.listVideoHeading) {
-      const heading = document.createElement("div");
-      heading.className = "note-video-heading";
-      heading.textContent = item.listVideoHeading;
-      heading.classList.add("arrow-heading");
-      card.appendChild(heading);
-    }
     if (item.listVideo) {
       const video = document.createElement("video");
       video.className = "compact-video";
@@ -2972,7 +3589,35 @@ const renderUefnNewIndex = () => {
       video.controls = true;
       video.playsInline = true;
       card.appendChild(video);
+    } else {
+      card.appendChild(
+        createCompactMissing("動画はありません。", "compact-missing-video compact-missing--video")
+      );
     }
+
+    if (item.listTitle2) {
+      const content = document.createElement("p");
+      content.className = "note";
+      content.textContent = item.listTitle2;
+      card.appendChild(content);
+    } else {
+      card.appendChild(
+        createCompactMissing("内容はありません。", "compact-missing--summary")
+      );
+    }
+
+    if (item.listPrice) {
+      const price = document.createElement("div");
+      const meta = getCompactPriceMeta(item.listPrice);
+      price.className = `compact-price${meta.isWide ? " compact-price--wide" : ""}`;
+      price.textContent = meta.text;
+      card.appendChild(price);
+    } else {
+      card.appendChild(
+        createCompactMissing("料金はありません。", "compact-missing--price")
+      );
+    }
+
     const buy = document.createElement("button");
     buy.className = "cta demo-purchase";
     buy.type = "button";
@@ -2982,8 +3627,15 @@ const renderUefnNewIndex = () => {
     const hue = Math.floor(Math.random() * 360);
     buy.style.background = `linear-gradient(135deg, hsl(${hue}, 90%, 55%), hsl(${(hue + 60) % 360}, 90%, 60%))`;
     buy.style.boxShadow = `0 16px 32px hsla(${hue}, 90%, 55%, 0.35)`;
-    buy.textContent = "内容を確認";
+    buy.textContent = item.listPurchaseLabel || "購入する";
     card.appendChild(buy);
+
+    if (item.updatedAt) {
+      const date = document.createElement("div");
+      date.className = "note-date index-date";
+      date.textContent = `最新更新日: ${formatDate(item.updatedAt)}`;
+      card.appendChild(date);
+    }
     uefnNewIndexList.appendChild(card);
   });
   uefnNewIndexEmpty.classList.toggle("is-hidden", items.length > 0);
@@ -3027,14 +3679,47 @@ const renderVerseCompact = () => {
   visible.forEach((item) => {
     const link = document.createElement("div");
     link.className = "card compact-card";
+
+    const title = document.createElement("h3");
+    title.textContent = item.listTitle || item.title || "";
+    link.appendChild(title);
+
     if (item.listVideo) {
       const video = document.createElement("video");
       video.className = "compact-video";
-      video.src = item.listVideo;
+      applyVideoSource(video, item.listVideo);
       video.controls = true;
       video.playsInline = true;
       link.appendChild(video);
+    } else {
+      link.appendChild(
+        createCompactMissing("動画はありません。", "compact-missing-video compact-missing--video")
+      );
     }
+
+    if (item.listTitle2) {
+      const summary = document.createElement("p");
+      summary.className = "note";
+      summary.textContent = item.listTitle2;
+      link.appendChild(summary);
+    } else {
+      link.appendChild(
+        createCompactMissing("内容はありません。", "compact-missing--summary")
+      );
+    }
+
+    if (item.listPrice) {
+      const price = document.createElement("div");
+      const meta = getCompactPriceMeta(item.listPrice);
+      price.className = `compact-price${meta.isWide ? " compact-price--wide" : ""}`;
+      price.textContent = meta.text;
+      link.appendChild(price);
+    } else {
+      link.appendChild(
+        createCompactMissing("料金はありません。", "compact-missing--price")
+      );
+    }
+
     const buy = document.createElement("button");
     buy.className = "cta demo-purchase";
     buy.type = "button";
@@ -3044,8 +3729,16 @@ const renderVerseCompact = () => {
     const hue = Math.floor(Math.random() * 360);
     buy.style.background = `linear-gradient(135deg, hsl(${hue}, 90%, 55%), hsl(${(hue + 60) % 360}, 90%, 60%))`;
     buy.style.boxShadow = `0 16px 32px hsla(${hue}, 90%, 55%, 0.35)`;
-    buy.textContent = "内容を確認";
+    buy.textContent = item.listPurchaseLabel || "購入する";
     link.appendChild(buy);
+
+    if (item.updatedAt) {
+      const date = document.createElement("div");
+      date.className = "note-date index-date";
+      date.textContent = `最新更新日: ${formatDate(item.updatedAt)}`;
+      link.appendChild(date);
+    }
+
     if (isAdmin()) {
       const remove = document.createElement("button");
       remove.className = "ghost compact-delete";
@@ -3076,38 +3769,59 @@ const renderVerseCompact = () => {
 const renderVerseNotes = () => {
   updateHeroCounts();
   if (!verseNotesList || !verseNotesPager || !verseNotesEmpty) return;
-  const items = getArticles(VERSE_KEY);
-  const sorted = [...items].sort(
-    (a, b) => new Date(b.updatedAt) - new Date(a.updatedAt)
-  );
-  const totalPages = Math.max(1, Math.ceil(sorted.length / NOTES_PAGE_SIZE));
+  const admin = isAdmin();
+  const items = getVerseItems();
+  const totalPages = Math.max(1, Math.ceil(items.length / NOTES_PAGE_SIZE));
   if (articlePageState.verseNotes > totalPages) {
     articlePageState.verseNotes = totalPages;
   }
   const page = articlePageState.verseNotes || 1;
   const start = (page - 1) * NOTES_PAGE_SIZE;
-  const pageItems = sorted.slice(start, start + NOTES_PAGE_SIZE);
+  const pageItems = items.slice(start, start + NOTES_PAGE_SIZE);
 
   verseNotesList.innerHTML = "";
   pageItems.forEach((item) => {
     const card = document.createElement("article");
     card.className = "card note-card";
 
+    const badge = document.createElement("div");
+    badge.className = "note-index-badge";
+    badge.textContent = formatIndexBadge(getVerseNumberById(item.id));
+    card.appendChild(badge);
+
     const title = document.createElement("h3");
-    title.textContent = item.title;
+    title.textContent = item.listTitle || item.title || "";
     card.appendChild(title);
 
-    const body = document.createElement("p");
-    body.className = "note-body";
-    body.textContent = item.summary;
-    card.appendChild(body);
+    if (item.listTitle2) {
+      const sub = document.createElement("div");
+      sub.className = "note-title-sub";
+      sub.textContent = item.listTitle2;
+      card.appendChild(sub);
+    }
 
-    const meta = document.createElement("div");
-    meta.className = "note-meta";
+    if (item.listVideo) {
+      const video = document.createElement("video");
+      video.className = "note-video";
+      applyVideoSource(video, item.listVideo);
+      video.controls = true;
+      video.playsInline = true;
+      card.appendChild(video);
+    }
+
     const date = document.createElement("span");
+    date.className = "note-date admin-only-date";
     date.textContent = `更新: ${formatDate(item.updatedAt)}`;
-    meta.appendChild(date);
-    card.appendChild(meta);
+    const hue = Math.floor(Math.random() * 360);
+    date.style.color = `hsl(${hue}, 85%, 70%)`;
+    date.style.textShadow = `0 0 10px hsla(${hue}, 85%, 70%, 0.6)`;
+    card.appendChild(date);
+
+    const paidReady = hasPaidContent(item);
+    const paidStatus = document.createElement("div");
+    paidStatus.className = "note-paid-status";
+    paidStatus.textContent = paidReady ? "有料ページ: 作成済み" : "有料ページ: 未作成";
+    card.appendChild(paidStatus);
 
     const actions = document.createElement("div");
     actions.className = "note-actions";
@@ -3117,22 +3831,59 @@ const renderVerseNotes = () => {
     edit.dataset.action = "verse-edit";
     edit.dataset.id = item.id;
     edit.textContent = "編集";
+    if (!admin) {
+      edit.disabled = true;
+      edit.classList.add("is-disabled");
+    }
     actions.appendChild(edit);
+
     const remove = document.createElement("button");
     remove.className = "ghost";
     remove.type = "button";
     remove.dataset.action = "verse-delete";
     remove.dataset.id = item.id;
     remove.textContent = "削除";
+    if (!admin) {
+      remove.disabled = true;
+      remove.classList.add("is-disabled");
+    }
     actions.appendChild(remove);
     card.appendChild(actions);
+
+    if (!hasPaidContent(item)) {
+      const paidActions = document.createElement("div");
+      paidActions.className = "note-actions note-actions-stack";
+
+      const paidCreate = document.createElement("button");
+      paidCreate.className = "ghost";
+      paidCreate.type = "button";
+      paidCreate.dataset.action = "verse-paid-create";
+      paidCreate.dataset.id = item.id;
+      paidCreate.textContent = "有料記事を作成";
+      paidCreate.disabled = false;
+      paidCreate.classList.remove("is-disabled");
+      paidCreate.addEventListener("click", (event) => {
+        event.preventDefault();
+        event.stopPropagation();
+        if (!isAdmin()) {
+          alert("編集・削除するには管理者ログインが必要です。");
+          adminLoginSection?.classList.remove("is-hidden");
+          adminLoginSection?.scrollIntoView({ behavior: "smooth", block: "start" });
+          return;
+        }
+        openPaidEditor(item, "verse", { reset: true });
+      });
+      paidActions.appendChild(paidCreate);
+
+      card.appendChild(paidActions);
+    }
 
     verseNotesList.appendChild(card);
   });
 
-  verseNotesEmpty.classList.toggle("is-hidden", pageItems.length > 0);
+  verseNotesEmpty.classList.toggle("is-hidden", items.length > 0);
   verseNotesPager.innerHTML = "";
-  if (totalPages > 1) {
+  if (totalPages > 1 || items.length > 0) {
     for (let i = 1; i <= totalPages; i += 1) {
       const btn = document.createElement("button");
       btn.type = "button";
@@ -3154,6 +3905,9 @@ adminLogout?.addEventListener("click", () => {
   setAdminUI();
   renderNotes();
   renderUefnNewAdminList();
+  renderUefnPaidAdminList();
+  renderVerseNotes();
+  renderVersePaidAdminList();
 });
 
 adminLoginForm?.addEventListener("submit", (event) => {
@@ -3165,6 +3919,9 @@ adminLoginForm?.addEventListener("submit", (event) => {
     setAdminUI();
     renderNotes();
     renderUefnNewAdminList();
+    renderUefnPaidAdminList();
+    renderVerseNotes();
+    renderVersePaidAdminList();
   } else {
     alert("パスワードが違います。");
   }
@@ -3195,11 +3952,10 @@ purchaseConfirm?.addEventListener("click", () => {
   const type = purchaseModal?.dataset.type || "";
   const target = purchaseModal?.dataset.target || "";
   const id = purchaseModal?.dataset.id || "";
-  const price = purchaseModal?.dataset.price || "";
-  const title = purchaseModal?.dataset.title || "";
+  const nextTarget = resolvePurchaseTarget(type, id, target);
+  if (type && id) setPurchased(type, id);
   closePurchaseModal();
-  const mockUrl = buildMockStripeUrl(type, id, target, price, title);
-  location.href = mockUrl;
+  location.href = nextTarget;
 });
 
 purchaseCancel?.addEventListener("click", () => closePurchaseModal());
@@ -3236,6 +3992,7 @@ postListSave?.addEventListener("click", () => {
   if (!saved) return;
   renderNotes();
   renderUefnNewAdminList();
+  renderUefnPaidAdminList();
   renderUefnNewIndex();
   renderUefnCompact();
   showSaveToast("保存しました");
@@ -3257,7 +4014,7 @@ postDetailSave?.addEventListener("click", () => {
     .split("\n")
     .map((line) => line.trim())
     .filter(Boolean);
-  const listVideo = postListVideo.value.trim();
+  const listVideo = postListVideo?.value.trim() || "";
   const listPrice = postListPrice.value.trim();
   const listPurchaseLabel = postListPurchaseLabel.value.trim();
   const listVideoHeading = postListVideoHeading.value.trim();
@@ -3307,59 +4064,115 @@ postDetailCancel?.addEventListener("click", () => {
 
 paidDetailSave?.addEventListener("click", () => {
   if (!isAdmin() || !paidFieldsReady()) return;
-  const id = paidPostId.value;
+  const id = paidEditorState.id || paidPostId.value;
   if (!id) return;
-  const posts = getPosts();
-  const index = posts.findIndex((item) => item.id === id);
+  const source = paidEditorState.source === "verse" ? "verse" : "uefn";
+  const items = source === "verse" ? getArticles(VERSE_KEY) : getPosts();
+  const index = items.findIndex((item) => item.id === id);
   if (index < 0) return;
   const detailTitle = paidDetailTitle.value.trim();
-  const detailBody = paidDetailBody.value.trim();
-  const listSubheading = paidSubheading.value.trim();
-  const listBullets = paidBullets.value
-    .split("\n")
-    .map((line) => line.trim())
-    .filter(Boolean);
-  const detailImages = [
-    paidDetailImage1.value,
-    paidDetailImage2.value,
-    paidDetailImage3.value,
-    paidDetailImage4.value,
-  ]
-    .map((url) => url.trim())
-    .filter(Boolean);
-  const detailLinks = [
-    paidDetailLink1.value,
-    paidDetailLink2.value,
-    paidDetailLink3.value,
-    paidDetailLink4.value,
-  ]
-    .map((link) => link.trim())
-    .filter(Boolean);
+  const paidVideo = paidDetailVideo.value.trim();
+  const paidRecommended = paidRecommendedPlace.value.trim();
+  const paidGallery = collectPaidGalleryRows();
+  const detailImages = paidGallery.map((entry) => entry.image).filter(Boolean);
+  const detailLinks = paidVideo ? [paidVideo] : [];
+  const detailBody = paidRecommended;
   const now = new Date().toISOString();
-  const base = posts[index];
+  const base = items[index];
   const next = {
     ...base,
+    paidTitle: detailTitle,
+    paidVideo,
+    paidRecommendedPlace: paidRecommended,
+    paidGallery,
     detailTitle,
     detailBody,
     detailImages,
     detailLinks,
-    listSubheading,
-    listBullets,
+    listSubheading: paidRecommended,
+    listBullets: paidGallery
+      .map((entry, idx) => (entry.caption ? `画像${idx + 1}: ${entry.caption}` : ""))
+      .filter(Boolean),
+    paidReady: true,
     updatedAt: now,
   };
-  posts[index] = next;
-  if (!savePosts(posts)) return;
-  renderNotes();
-  renderUefnNewAdminList();
-  renderUefnNewIndex();
-  renderUefnCompact();
-  renderUefnPaidAdminList();
+  items[index] = next;
+  if (source === "verse") {
+    if (!saveArticles(VERSE_KEY, items)) return;
+    rerenderVerseAdminViews();
+  } else {
+    if (!savePosts(items)) return;
+    rerenderUefnAdminViews();
+  }
+  const previewType = source === "verse" ? "verse" : "uefn";
+  if (paidPreviewFrame) {
+    paidPreviewFrame.src = `${buildArticleLink(previewType, id)}&preview=${Date.now()}`;
+    paidPreviewWrap?.classList.remove("is-hidden");
+  }
+  if (paidSaveStateView) paidSaveStateView.value = "作成済み";
+  flashSaveStatus(paidDetailStatus, "有料記事を保存しました");
   showSaveToast("保存しました");
-  closePaidEditor();
+});
+
+paidDetailPreview?.addEventListener("click", () => {
+  const id = paidEditorState.id || paidPostId?.value || "";
+  if (!id) return;
+  const previewType = paidEditorState.source === "verse" ? "verse" : "uefn";
+  if (!paidPreviewFrame) return;
+  paidPreviewFrame.src = `${buildArticleLink(previewType, id)}&preview=${Date.now()}`;
+  paidPreviewWrap?.classList.remove("is-hidden");
+  paidPreviewWrap?.scrollIntoView({ behavior: "smooth", block: "start" });
 });
 
 paidDetailCancel?.addEventListener("click", () => closePaidEditor());
 paidDetailClose?.addEventListener("click", () => closePaidEditor());
+
+paidGalleryAdd?.addEventListener("click", () => {
+  if (!paidGalleryItems) return;
+  const rowCount = paidGalleryItems.querySelectorAll(".paid-gallery-row").length;
+  if (rowCount >= PAID_GALLERY_MAX) return;
+  paidGalleryItems.appendChild(createPaidGalleryRow({ image: "", caption: "" }, rowCount));
+  initPaidGalleryRowMedia(paidGalleryItems.lastElementChild);
+  renumberPaidGalleryRows();
+  updatePaidGalleryButtonState();
+  paidGalleryItems.lastElementChild
+    ?.querySelector(".paid-gallery-image")
+    ?.focus({ preventScroll: true });
+});
+
+paidGalleryItems?.addEventListener("click", (event) => {
+  const target = event.target;
+  if (!(target instanceof HTMLElement)) return;
+  if (!target.classList.contains("paid-gallery-remove")) return;
+  const row = target.closest(".paid-gallery-row");
+  if (!row || !paidGalleryItems) return;
+  row.remove();
+  if (paidGalleryItems.querySelectorAll(".paid-gallery-row").length === 0) {
+    renderPaidGalleryRows([{ image: "", caption: "" }]);
+    return;
+  }
+  const remaining = collectPaidGalleryRowsRaw();
+  renderPaidGalleryRows(remaining);
+  renumberPaidGalleryRows();
+});
+
+paidGalleryItems?.addEventListener("click", (event) => {
+  const target = event.target;
+  if (!(target instanceof HTMLElement)) return;
+  if (!target.classList.contains("paid-gallery-clear")) return;
+  const inputId = target.dataset.clear;
+  if (!inputId) return;
+  const input = document.getElementById(inputId);
+  const preview = document.getElementById(`${inputId}Preview`);
+  if (input) {
+    input.value = "";
+    input.dispatchEvent(new Event("input", { bubbles: true }));
+  }
+  if (preview instanceof HTMLImageElement) {
+    preview.removeAttribute("src");
+    preview.classList.remove("is-visible");
+  }
+});
 
 cancelShortEdit?.addEventListener("click", () => closeShortEditor());
 
@@ -3574,15 +4387,18 @@ versePostForm?.addEventListener("submit", (event) => {
   event.preventDefault();
   if (!isAdmin() || !verseFieldsReady()) return;
 
-  const title = versePostTitle.value.trim();
-  const summary = versePostSummary.value.trim();
-  if (!title || !summary) return;
-
   const now = new Date().toISOString();
   const items = getArticles(VERSE_KEY);
   const existingIndex = items.findIndex(
     (item) => item.id === versePostId.value
   );
+  const current = existingIndex >= 0 ? items[existingIndex] : null;
+  const title = versePostTitle.value.trim();
+  const summary = versePostSummary.value.trim();
+  const listVideo = versePostDemoVideo.value.trim();
+  const listPrice = versePostPrice.value.trim();
+  const listPurchaseLabel = versePostPurchaseLabel.value.trim();
+  if (!title) return;
 
   const next = {
     id:
@@ -3591,14 +4407,13 @@ versePostForm?.addEventListener("submit", (event) => {
         : `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`,
     title,
     summary,
-    links: [versePostLink1.value, versePostLink2.value, versePostLink3.value, versePostLink4.value]
-      .map((link) => link.trim())
-      .filter(Boolean),
-    images: [versePostImage1.value, versePostImage2.value]
-      .map((url) => url.trim())
-      .filter(Boolean),
-    listVideo: versePostDemoVideo.value.trim(),
-    listPrice: versePostPrice.value.trim(),
+    listTitle: title,
+    listTitle2: summary,
+    links: current?.links || [],
+    images: current?.images || [],
+    listVideo,
+    listPrice,
+    listPurchaseLabel,
     tags: "",
     status: versePostStatus.value,
     createdAt: existingIndex >= 0 ? items[existingIndex].createdAt : now,
@@ -3648,14 +4463,8 @@ notesList?.addEventListener("click", (event) => {
   }
 
   if (action === "delete") {
-    if (!confirm("このノートを削除しますか？")) return;
-    const updated = posts.filter((item) => item.id !== id);
-    savePosts(updated);
-    renderNotes();
-    renderUefnNewAdminList();
-    renderUefnNewIndex();
-    renderUefnCompact();
-    renderUefnPaidAdminList();
+    if (!confirmCriticalUefnDelete(post)) return;
+    deleteUefnPostById(id);
   }
 });
 
@@ -3672,13 +4481,10 @@ uefnCompactList?.addEventListener("click", (event) => {
   if (action !== "delete") return;
   event.preventDefault();
   event.stopPropagation();
-  if (!confirm("このノートを削除しますか？")) return;
-  const posts = getPosts().filter((item) => item.id !== id);
-  savePosts(posts);
-  renderNotes();
-  renderUefnNewAdminList();
-  renderUefnNewIndex();
-  renderUefnCompact();
+  const post = getPosts().find((item) => item.id === id);
+  if (!post) return;
+  if (!confirmCriticalUefnDelete(post)) return;
+  deleteUefnPostById(id);
 });
 
 uefnNewList?.addEventListener("click", (event) => {
@@ -3705,41 +4511,22 @@ uefnNewList?.addEventListener("click", (event) => {
   }
 
   if (action === "delete") {
-    if (!confirm("このノートを削除しますか？")) return;
-    const updated = posts.filter((item) => item.id !== id);
-    savePosts(updated);
-    renderNotes();
-    renderUefnNewAdminList();
-    renderUefnNewIndex();
-    renderUefnCompact();
+    if (!confirmCriticalUefnDelete(post)) return;
+    deleteUefnPostById(id);
   }
 
-  if (action === "paid-create" || action === "paid-edit") {
+  if (action === "paid-create") {
+    if (hasPaidContent(post)) {
+      openPaidEditor(post, "uefn");
+    } else {
+      openPaidEditor(post, "uefn", { reset: true });
+    }
+  }
+
+  if (action === "paid-edit") {
     openPaidEditor(post);
   }
 
-  if (action === "paid-delete") {
-    if (!confirm("有料ページの内容だけ削除しますか？")) return;
-    const next = posts.map((item) => {
-      if (item.id !== id) return item;
-      return {
-        ...item,
-        detailTitle: "",
-        detailBody: "",
-        detailImages: [],
-        detailLinks: [],
-        listSubheading: "",
-        listBullets: [],
-        updatedAt: new Date().toISOString(),
-      };
-    });
-    savePosts(next);
-    renderNotes();
-    renderUefnNewAdminList();
-    renderUefnNewIndex();
-    renderUefnCompact();
-    renderUefnPaidAdminList();
-  }
 });
 
 uefnPaidList?.addEventListener("click", (event) => {
@@ -3767,35 +4554,25 @@ uefnPaidList?.addEventListener("click", (event) => {
 
   if (action === "paid-delete") {
     if (!confirm("有料ページの内容だけ削除しますか？")) return;
-    const next = posts.map((item) => {
-      if (item.id !== id) return item;
-      return {
-        ...item,
-        detailTitle: "",
-        detailBody: "",
-        detailImages: [],
-        detailLinks: [],
-        listSubheading: "",
-        listBullets: [],
-        updatedAt: new Date().toISOString(),
-      };
-    });
-    savePosts(next);
-    renderNotes();
-    renderUefnNewAdminList();
-    renderUefnNewIndex();
-    renderUefnCompact();
-    renderUefnPaidAdminList();
+    updateUefnPaidContentById(id, true);
   }
 });
 
 verseNotesList?.addEventListener("click", (event) => {
   const target = event.target;
   if (!(target instanceof HTMLElement)) return;
-  const action = target.dataset.action;
-  const id = target.dataset.id;
+  const button = target.closest("button[data-action]");
+  if (!(button instanceof HTMLButtonElement)) return;
+  if (!verseNotesList.contains(button)) return;
+  const action = button.dataset.action;
+  const id = button.dataset.id;
   if (!action || !id) return;
-  if (!isAdmin()) return;
+  if (!isAdmin()) {
+    alert("編集・削除するには管理者ログインが必要です。");
+    adminLoginSection?.classList.remove("is-hidden");
+    adminLoginSection?.scrollIntoView({ behavior: "smooth", block: "start" });
+    return;
+  }
   const items = getArticles(VERSE_KEY);
   const item = items.find((entry) => entry.id === id);
   if (!item) return;
@@ -3804,13 +4581,85 @@ verseNotesList?.addEventListener("click", (event) => {
     openVerseEditor(item);
   }
 
+  if (action === "verse-paid-create") {
+    if (hasPaidContent(item)) {
+      openPaidEditor(item, "verse");
+    } else {
+      openPaidEditor(item, "verse", { reset: true });
+    }
+  }
+
   if (action === "verse-delete") {
     if (!confirm("この記事を削除しますか？")) return;
     const updated = items.filter((entry) => entry.id !== id);
     saveArticles(VERSE_KEY, updated);
     renderVerseNotes();
+    renderVersePaidAdminList();
     renderArticles("verse");
     renderVerseCompact();
+  }
+});
+
+versePaidList?.addEventListener("click", (event) => {
+  const target = event.target;
+  if (!(target instanceof HTMLElement)) return;
+  const button = target.closest("button[data-action]");
+  if (!(button instanceof HTMLButtonElement)) return;
+  if (!versePaidList.contains(button)) return;
+  const action = button.dataset.action;
+  const id = button.dataset.id;
+  if (!action || !id) return;
+  if (!isAdmin()) return;
+  const item = getArticles(VERSE_KEY).find((entry) => entry.id === id);
+  if (!item) return;
+
+  if (action === "verse-paid-edit") {
+    openPaidEditor(item, "verse");
+  }
+
+  if (action === "verse-paid-delete") {
+    if (!confirm("有料ページの内容だけ削除しますか？")) return;
+    updateVersePaidContentById(id, true);
+  }
+});
+
+// Fallback: ensure paid-create buttons always open editor even when list wrappers/styles change.
+document.addEventListener("click", (event) => {
+  const target = event.target;
+  if (!(target instanceof HTMLElement)) return;
+  const button = target.closest("button[data-action='paid-create'], button[data-action='verse-paid-create']");
+  if (!(button instanceof HTMLButtonElement)) return;
+  if (button.disabled) return;
+  const action = button.dataset.action || "";
+  const id = button.dataset.id || "";
+  if (!id) return;
+  if (!isAdmin()) {
+    alert("編集・削除するには管理者ログインが必要です。");
+    adminLoginSection?.classList.remove("is-hidden");
+    adminLoginSection?.scrollIntoView({ behavior: "smooth", block: "start" });
+    return;
+  }
+  if (action === "paid-create") {
+    event.preventDefault();
+    event.stopPropagation();
+    const post = getPosts().find((entry) => entry.id === id);
+    if (!post) return;
+    if (hasPaidContent(post)) {
+      openPaidEditor(post, "uefn");
+    } else {
+      openPaidEditor(post, "uefn", { reset: true });
+    }
+  }
+  if (action === "verse-paid-create") {
+    event.preventDefault();
+    event.stopPropagation();
+    const item = getArticles(VERSE_KEY).find((entry) => entry.id === id);
+    if (!item) return;
+    if (hasPaidContent(item)) {
+      openPaidEditor(item, "verse");
+    } else {
+      openPaidEditor(item, "verse", { reset: true });
+    }
   }
 });
 
@@ -3889,6 +4738,8 @@ const handlePagerClick = (event) => {
     renderUefnNewIndex();
   } else if (section === "uefnPaidAdmin") {
     renderUefnPaidAdminList();
+  } else if (section === "versePaidAdmin") {
+    renderVersePaidAdminList();
   } else {
     renderArticles(section);
   }
@@ -3906,6 +4757,7 @@ shortsArchiveAdminPager?.addEventListener("click", handlePagerClick);
 uefnNewPager?.addEventListener("click", handlePagerClick);
 uefnNewIndexPager?.addEventListener("click", handlePagerClick);
 uefnPaidPager?.addEventListener("click", handlePagerClick);
+versePaidPager?.addEventListener("click", handlePagerClick);
 
 uefnSortNew?.addEventListener("click", () => {
   articlePageState.uefnNewIndexSort = "new";
@@ -4274,6 +5126,7 @@ renderUefnCompact();
 renderVerseCompact();
 updateUefnSortButtons();
 renderVerseNotes();
+renderVersePaidAdminList();
 renderUefnNewAdminList();
 renderUefnNewIndex();
 renderUefnPaidAdminList();
@@ -4284,6 +5137,9 @@ handlePaidGate();
 applyRandomSaveColor(postListSave);
 applyRandomSaveColor(postDetailSave);
 bindPriceField(postListPrice);
+bindPriceField(versePostPrice);
+bindPriceStepperFor(postListPrice, postListPriceInc, postListPriceDec);
+bindPriceStepperFor(versePostPrice, versePostPriceInc, versePostPriceDec);
 thumbClearButtons.forEach((button) => {
   button.addEventListener("click", () => {
     const inputId = button.dataset.clear;

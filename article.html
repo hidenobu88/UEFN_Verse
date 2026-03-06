@@ -10,41 +10,7 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body class="article-page">
-  <header class="site-header section-frame">
-    <nav class="nav">
-      <div class="logo">
-        <img class="logo-image" src="Downloads/TORANOBU_Icon_X.jpg" alt="UEFN & Verse Studio ロゴ" />
-        <span class="logo-text">TORANOBU_GAME</span>
-      </div>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="navLinks">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
-      <div id="navLinks" class="nav-links">
-        <a href="index.html">ホーム（TOP）</a>
-        <a href="profile.html">プロフィール</a>
-        <a href="temp-3.html">お知らせ</a>
-        <a href="basic-info.html">基本情報</a>
-        <a href="temp-5.html">最新情報</a>
-      </div>
-      <details class="platform-accordion" open>
-        <summary class="cta">フォートナイト対応機種</summary>
-        <div class="platform-list">
-          <a href="platform-ps5.html">PS5</a>
-          <a href="platform-ps4.html">PS4</a>
-          <a href="platform-xbox-one.html">Xbox One</a>
-          <a href="platform-android.html">Android</a>
-          <a href="platform-ios.html">iOS</a>
-          <a href="platform-pc.html">PC</a>
-          <a href="platform-switch.html">Nintendo Switch</a>
-</div>
-      </details>
-    </nav>
-  </header>
-
   <header class="article-header">
-    <button class="back-link" type="button" onclick="history.back()">← 戻る</button>
     <h1 id="articleTitle">有料ページ</h1>
     <p id="articleMeta" class="note"></p>
   </header>
@@ -54,9 +20,6 @@
       <div id="articleBody" class="article-body"></div>
       <div id="articleMedia" class="article-media"></div>
       <div id="articleLinks" class="article-links"></div>
-      <div class="article-footer-back">
-        <button class="back-link" type="button" onclick="history.back()">← 戻る</button>
-      </div>
     </section>
   </main>
 
@@ -153,6 +116,18 @@
       img.src = value;
     };
 
+    const applyVideoSource = async (video, value) => {
+      if (!value) return;
+      if (value.startsWith("idb:video:")) {
+        const key = getIdbKey(value);
+        const blob = await loadMediaBlob(key);
+        if (!blob) return;
+        video.src = URL.createObjectURL(blob);
+        return;
+      }
+      video.src = value;
+    };
+
     const getItems = (key) => {
       try {
         const raw = localStorage.getItem(key);
@@ -168,8 +143,23 @@
     const items = key ? getItems(key) : [];
     const item = items.find((entry) => entry.id === id);
     const listTitle = item ? safeText(item.listTitle || item.title) : "";
-    const detailTitle = item ? safeText(item.detailTitle || item.title || item.listTitle) : "";
-    const detailBody = item ? safeText(item.detailBody || item.body || item.summary) : "";
+    const detailTitle = item
+      ? safeText(item.paidTitle || item.detailTitle || item.title || item.listTitle)
+      : "";
+    const detailBody = item
+      ? safeText(item.paidRecommendedPlace || item.detailBody || item.body || item.summary)
+      : "";
+    const detailVideo = item ? safeText(item.paidVideo || item.detailVideo || "") : "";
+    const paidGallery = item
+      ? Array.isArray(item.paidGallery)
+        ? item.paidGallery
+            .map((entry) => ({
+              image: safeText(entry?.image || ""),
+              caption: safeText(entry?.caption || ""),
+            }))
+            .filter((entry) => entry.image || entry.caption)
+        : []
+      : [];
     const detailImages = item
       ? Array.isArray(item.detailImages)
         ? item.detailImages
@@ -306,29 +296,87 @@
           bodyEl.appendChild(mediaWrap);
         }
       } else {
-        if (detailBody) {
-          bodyEl.textContent = detailBody;
-        } else {
-          bodyEl.textContent = "";
-        }
-        const images = detailImages.filter(Boolean).slice(0, 4);
-        if (images.length > 0) {
-          if (images.length === 1) {
-            mediaEl.classList.add("single");
-          } else if (images.length === 2) {
-            mediaEl.classList.add("double");
+        bodyEl.innerHTML = "";
+        mediaEl.innerHTML = "";
+        linksEl.innerHTML = "";
+
+        if (detailVideo) {
+          const isDirectVideo =
+            detailVideo.startsWith("idb:video:") ||
+            /\.(mp4|webm|mov|m4v|avi)(\?|$)/i.test(detailVideo);
+          const videoBlock = document.createElement("section");
+          videoBlock.className = "article-paid-video-block";
+          if (isDirectVideo) {
+            const video = document.createElement("video");
+            video.controls = true;
+            video.playsInline = true;
+            applyVideoSource(video, detailVideo);
+            videoBlock.appendChild(video);
           } else {
-            mediaEl.classList.add("quad");
+            const videoLink = document.createElement("a");
+            videoLink.className = "cta ghost article-link";
+            videoLink.href = detailVideo;
+            videoLink.target = "_blank";
+            videoLink.rel = "noopener";
+            videoLink.textContent = "動画を見る";
+            videoBlock.appendChild(videoLink);
           }
-          images.forEach((url) => {
-            const img = document.createElement("img");
-            img.alt = detailTitle || listTitle;
-            applyImageSource(img, url);
-            mediaEl.appendChild(img);
+          bodyEl.appendChild(videoBlock);
+        }
+
+        if (detailBody) {
+          const descriptionBlock = document.createElement("section");
+          descriptionBlock.className = "article-paid-description";
+          const descriptionText = document.createElement("p");
+          descriptionText.textContent = detailBody;
+          descriptionBlock.appendChild(descriptionText);
+          bodyEl.appendChild(descriptionBlock);
+        }
+
+        const galleryItems = paidGallery.length
+          ? paidGallery
+              .filter((entry) => entry.image || entry.caption)
+              .slice(0, 22)
+              .map((entry, index) => ({
+                image: entry.image || "",
+                text: entry.caption || "",
+              }))
+          : detailImages.filter(Boolean).slice(0, 22).map((image, index) => ({
+              image,
+              text: index === 0 ? detailBody : "",
+            }));
+
+        if (galleryItems.length > 0) {
+          const paidList = document.createElement("div");
+          paidList.className = "article-paid-list";
+          galleryItems.forEach((entry, index) => {
+            const itemWrap = document.createElement("section");
+            itemWrap.className = "article-paid-item";
+            if (entry.image) {
+              const img = document.createElement("img");
+              img.alt = detailTitle || listTitle;
+              applyImageSource(img, entry.image);
+              itemWrap.appendChild(img);
+            }
+            const text = document.createElement("p");
+            text.className = "article-paid-text";
+            text.textContent = entry.text || "";
+            itemWrap.appendChild(text);
+            paidList.appendChild(itemWrap);
+            if (index < galleryItems.length - 1) {
+              const divider = document.createElement("hr");
+              divider.className = "article-paid-divider";
+              paidList.appendChild(divider);
+            }
           });
+          mediaEl.appendChild(paidList);
         }
       }
-      const links = detailLinks.filter(Boolean);
+      const links = detailLinks.filter((url) => {
+        if (!url) return false;
+        if (type !== "game" && detailVideo && url === detailVideo) return false;
+        return true;
+      });
       if (links.length > 0) {
         links.slice(0, 3).forEach((url, index) => {
           const a = document.createElement("a");

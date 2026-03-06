@@ -383,11 +383,11 @@
       <h2 class="center-title">UEFN記事（有料ページ用）</h2>
       <div class="notes-toolbar notes-toolbar-center">
         <div class="notes-actions">
-          <button id="newPostButton" class="cta rainbow-cta is-hidden big-cta" type="button">記事を作る</button>
+          <button id="newPostButton" class="cta rainbow-cta is-hidden big-cta" type="button">有料記事を作成</button>
         </div>
       </div>
       <div class="section-divider"></div>
-      <div class="saved-articles-badge">保存されている記事一覧</div>
+      <div class="saved-articles-badge">保存されているUEFN記事一覧</div>
       <div class="admin-notes-area">
         <div id="uefnNewList" class="grid notes-grid"></div>
         <p id="uefnNewEmpty" class="note notes-empty">有料ページはまだありません。</p>
@@ -404,10 +404,10 @@
               </linearGradient>
             </defs>
             <rect x="12" y="12" width="336" height="216" rx="20" fill="rgba(11,15,29,0.85)" stroke="url(#adminGridGlow)" stroke-width="2" />
-            <circle cx="86" cy="86" r="36" fill="none" stroke="#ffb84d" stroke-width="4" />
+            <circle cx="86" cy="86" r="36" fill="none" stroke="#5dc9ff" stroke-width="4" />
             <circle cx="250" cy="88" r="50" fill="none" stroke="#2cf3ff" stroke-width="4" />
             <path d="M60 170h240" stroke="#7b6cff" stroke-width="3" stroke-linecap="round" />
-            <path d="M120 190h180" stroke="#ffb84d" stroke-width="3" stroke-linecap="round" />
+            <path d="M120 190h180" stroke="#5dc9ff" stroke-width="3" stroke-linecap="round" />
             <rect x="78" y="110" width="70" height="44" rx="12" fill="url(#adminGridGlow)" opacity="0.35" />
           </svg>
         </div>
@@ -419,14 +419,14 @@
                 <stop offset="100%" stop-color="#0b0f1d" />
               </linearGradient>
             </defs>
-            <rect x="10" y="10" width="340" height="220" rx="20" fill="url(#adminGridCity)" stroke="#ff6fd8" stroke-width="2" />
+            <rect x="10" y="10" width="340" height="220" rx="20" fill="url(#adminGridCity)" stroke="#6fb2ff" stroke-width="2" />
             <rect x="36" y="120" width="46" height="70" fill="#2cf3ff" opacity="0.35" />
             <rect x="90" y="90" width="56" height="100" fill="#7b6cff" opacity="0.4" />
-            <rect x="156" y="70" width="52" height="120" fill="#ffb84d" opacity="0.35" />
+            <rect x="156" y="70" width="52" height="120" fill="#5dc9ff" opacity="0.35" />
             <rect x="216" y="110" width="38" height="80" fill="#2cf3ff" opacity="0.35" />
             <rect x="260" y="96" width="60" height="94" fill="#7b6cff" opacity="0.35" />
             <path d="M30 200h300" stroke="#ffffff" stroke-opacity="0.35" stroke-width="3" stroke-linecap="round" />
-            <circle cx="300" cy="54" r="16" fill="#ff6fd8" opacity="0.6" />
+            <circle cx="300" cy="54" r="16" fill="#6fb2ff" opacity="0.6" />
           </svg>
         </div>
         <div class="hero-art">
@@ -441,10 +441,10 @@
             <rect x="10" y="10" width="340" height="220" rx="22" fill="url(#adminGridStar)" stroke="#2f8bff" stroke-width="2" />
             <circle cx="70" cy="70" r="8" fill="#fff4d6" opacity="0.9" />
             <circle cx="118" cy="50" r="3" fill="#ffffff" opacity="0.8" />
-            <circle cx="200" cy="60" r="5" fill="#ffd166" opacity="0.8" />
+            <circle cx="200" cy="60" r="5" fill="#78e0ff" opacity="0.8" />
             <circle cx="280" cy="90" r="7" fill="#7df9ff" opacity="0.9" />
             <circle cx="240" cy="160" r="4" fill="#ffffff" opacity="0.7" />
-            <circle cx="96" cy="150" r="6" fill="#ff9ef3" opacity="0.85" />
+            <circle cx="96" cy="150" r="6" fill="#8cc0ff" opacity="0.85" />
             <circle cx="170" cy="120" r="14" fill="#ffe7a6" opacity="0.6" />
             <circle cx="250" cy="130" r="10" fill="#7b6cff" opacity="0.5" />
             <path d="M40 200h280" stroke="#ffffff" stroke-opacity="0.2" stroke-width="2" stroke-linecap="round" />
@@ -461,15 +461,15 @@
             </defs>
             <rect x="10" y="10" width="340" height="220" rx="22" fill="url(#adminGridStar2)" stroke="#7b6cff" stroke-width="2" />
             <circle cx="60" cy="70" r="6" fill="#ffffff" opacity="0.9" />
-            <circle cx="140" cy="52" r="4" fill="#ffd166" opacity="0.85" />
+            <circle cx="140" cy="52" r="4" fill="#78e0ff" opacity="0.85" />
             <circle cx="220" cy="86" r="7" fill="#7df9ff" opacity="0.85" />
-            <circle cx="300" cy="120" r="9" fill="#ff9ef3" opacity="0.75" />
+            <circle cx="300" cy="120" r="9" fill="#8cc0ff" opacity="0.75" />
             <circle cx="90" cy="160" r="8" fill="#ffe7a6" opacity="0.7" />
             <path d="M40 200h280" stroke="#ffffff" stroke-opacity="0.2" stroke-width="2" stroke-linecap="round" />
           </svg>
         </div>
       </div>
-      <div class="saved-articles-badge is-reverse">保存されている有料記事一覧</div>
+      <div class="saved-articles-badge is-reverse">保存されている有料UEFN記事一覧</div>
       <div class="admin-notes-area">
         <div id="uefnPaidList" class="grid notes-grid"></div>
         <p id="uefnPaidEmpty" class="note notes-empty">有料記事はまだありません。</p>
@@ -477,6 +477,7 @@
       </div>
     </section>
 
+    <div id="paidPostEditorUefnSlot" class="paid-editor-slot">
     <div id="paidPostEditor" class="card editor is-hidden">
       <h3 class="editor-title editor-title-large">
         有料記事の編集
@@ -487,59 +488,52 @@
         <div class="editor-section is-centered">
           <div class="admin-block admin-block-center">
             <label class="field wide-field">
-              <span>有料ページのタイトル</span>
-              <input id="paidDetailTitle" class="wide-input" type="text" maxlength="120" placeholder="例: 有料ページのタイトル" />
+              <span>タイトル</span>
+              <input id="paidDetailTitle" class="wide-input heading-left" type="text" maxlength="120" />
             </label>
           </div>
           <div class="admin-block admin-block-center">
             <label class="field wide-field">
-              <span>小見出し</span>
-              <input id="paidSubheading" class="wide-input heading-left" type="text" maxlength="120" placeholder="例: このページで学べること" />
+              <span>動画</span>
+              <input id="paidDetailVideo" class="wide-input heading-left" type="url" maxlength="2000" />
             </label>
-            <label class="field wide-field">
-              <span>箇条書き（1行=1項目）</span>
-              <textarea id="paidBullets" rows="5" maxlength="800" placeholder="例: 1つ目のポイント"></textarea>
-            </label>
+            <div class="thumb-drop" data-input="paidDetailVideo" data-accept="video/">ここに動画をドラッグ&ドロップ（クリック挿入可）</div>
+            <button class="ghost small-ghost field-clear" type="button" data-clear="paidDetailVideo">動画をクリア</button>
+            <video id="paidDetailVideoPreview" class="thumb-preview video-preview" controls></video>
           </div>
           <div class="admin-block admin-block-center">
             <label class="field wide-field">
-              <span>本文</span>
-              <textarea id="paidDetailBody" rows="7" maxlength="4000" placeholder="有料ページの本文を入力"></textarea>
+              <span>説明文</span>
+              <textarea id="paidRecommendedPlace" class="heading-left" rows="4" maxlength="400" style="text-align:left !important; text-align-last:left !important; text-indent:0 !important; direction:ltr !important; unicode-bidi:plaintext !important; padding-left:14px !important;"></textarea>
             </label>
           </div>
-          <div class="field-group">
-            <label class="field wide-field">
-              <span>リンク 1</span>
-              <input id="paidDetailLink1" type="url" placeholder="https://example.com" />
-            </label>
-            <label class="field wide-field">
-              <span>リンク 2</span>
-              <input id="paidDetailLink2" type="url" placeholder="https://example.com" />
-            </label>
-            <label class="field wide-field">
-              <span>リンク 3</span>
-              <input id="paidDetailLink3" type="url" placeholder="https://example.com" />
-            </label>
-            <label class="field wide-field">
-              <span>リンク 4</span>
-              <input id="paidDetailLink4" type="url" placeholder="https://example.com" />
-            </label>
+          <div class="admin-block admin-block-center">
+            <div class="field wide-field">
+              <span>画像と 画像の解説（最大22セット）</span>
+              <div id="paidGalleryItems" class="paid-gallery-items"></div>
+              <button id="paidGalleryAdd" class="ghost" type="button">画像+解説を追加</button>
+            </div>
           </div>
           <div class="editor-actions editor-actions-center editor-actions-spacious editor-actions-stack">
             <div class="editor-actions editor-actions-center editor-actions-inline">
               <button id="paidDetailSave" class="cta" type="button">有料記事を保存</button>
+              <button id="paidDetailPreview" class="ghost" type="button">プレビュー</button>
               <button id="paidDetailCancel" class="ghost" type="button">キャンセル</button>
             </div>
           </div>
           <div id="paidDetailStatus" class="save-status" aria-live="polite"></div>
+          <div id="paidPreviewWrap" class="paid-preview-wrap is-hidden">
+            <iframe id="paidPreviewFrame" title="有料記事プレビュー" loading="lazy"></iframe>
+          </div>
         </div>
         <div class="editor-actions editor-actions-center">
           <button id="paidDetailClose" class="ghost" type="button">閉じる</button>
         </div>
       </form>
     </div>
+    </div>
 <div id="postCreateEditor" class="card editor is-hidden">
-        <h3 class="editor-title">有料ページ作成</h3>
+        <h3 class="editor-title">UEFN記事の新規作成</h3>
         <div id="postCreateSlot"></div>
       </div>
 <div id="postEditEditor" class="card editor is-hidden">
@@ -553,43 +547,42 @@
             <div class="editor-section-title"></div>
             <div class="admin-block">
               <label class="field wide-field field-center">
-                <span>タイトル</span>
-                <input id="postListTitle" class="wide-input" type="text" maxlength="80" placeholder="例: 学習ログのまとめ" required />
+                <span>タイトル（24文字まで）</span>
+                <input id="postListTitle" class="wide-input" type="text" maxlength="24" placeholder="例: 学習ログのまとめ" required />
               </label>
             </div>
             <div class="admin-block admin-block-center">
-              <label class="field wide-field">
-                <span>タイトル（2）</span>
-                <input id="postListTitle2" class="wide-input heading-left" type="text" maxlength="80" placeholder="例: サブタイトル" />
-              </label>
-              <label class="field">
-                <span>タイトル（2）サイズ（1〜100px）</span>
-                <input id="postListTitle2Size" type="number" min="1" max="100" step="1" placeholder="例: 16" />
+              <div class="thumb-drop" data-input="postListVideoV4" data-accept="video/">ここに動画をドラッグ&ドロップ（動画）</div>
+              <button class="ghost small-ghost field-clear video-clear-near-drop" type="button" data-clear="postListVideoV4">クリア</button>
+              <video id="postListVideoV4Preview" class="thumb-preview video-preview" controls></video>
+            </div>
+            <div class="admin-block tech-content-block">
+              <label class="field wide-field tech-content-field">
+                <span>技術内容（88文字まで）</span>
+                <textarea id="postListTitle2" class="wide-input tech-content-input" rows="4" maxlength="88" placeholder="例: 学習内容の要約" style="text-align:left !important; text-align-last:left !important; text-indent:0 !important; direction:ltr !important; unicode-bidi:plaintext !important; padding-left:11px !important;"></textarea>
               </label>
             </div>
             <div class="admin-block admin-block-center">
-              <label class="field wide-field">
-                <span>見出し</span>
-                <input id="postListVideoHeading" class="wide-input heading-left" type="text" maxlength="80" placeholder="例: Demo Video" />
-              </label>
-            </div>
-            <div class="admin-block admin-block-center">
-              <label class="field wide-field">
-                <span>カード動画URL</span>
-                <button class="ghost small-ghost field-clear" type="button" data-clear="postListVideo">クリア</button>
-                <input id="postListVideo" type="text" inputmode="url" placeholder="動画を挿入するとURLが表示されます" readonly />
-              </label>
-              <div class="thumb-drop" data-input="postListVideo" data-accept="video/">ここに動画をドラッグ&ドロップ（動画）</div>
-              <video id="postListVideoPreview" class="thumb-preview video-preview" controls></video>
-              <label class="field price-field">
+              <label class="field price-field list-left-field">
                 <span>料金</span>
-                <input id="postListPrice" class="price-input" type="number" min="0" step="100" placeholder="例: 900" />
-              </label>
-              <label class="field wide-field">
-                <span>ボタンの文字</span>
-                <input id="postListPurchaseLabel" type="text" maxlength="40" placeholder="例: 購入する" value="購入する" />
+                <div class="price-input-wrap">
+                  <span class="yen-inline">￥</span>
+                  <input id="postListPriceV2" class="price-input list-left-input" type="text" inputmode="numeric" min="0" step="100" placeholder="" style="direction:ltr !important; unicode-bidi:plaintext !important; text-align:center !important; text-align-last:center !important; text-indent:0 !important; padding-left:0 !important; padding-right:0 !important;" />
+                  <div class="price-stepper" aria-label="料金の上下調整">
+                    <button id="postListPriceInc" type="button" class="price-step-btn" aria-label="料金を増やす">▲</button>
+                    <button id="postListPriceDec" type="button" class="price-step-btn" aria-label="料金を減らす">▼</button>
+                  </div>
+                </div>
               </label>
             </div>
+            <div class="admin-block">
+              <label class="field wide-field field-center">
+                <span>ボタンの文字</span>
+                <input id="postListPurchaseLabelV4" class="wide-input" type="text" maxlength="40" placeholder="例: 購入する" />
+              </label>
+            </div>
+            <input id="postListTitle2Size" type="hidden" value="" />
+            <input id="postListVideoHeading" type="hidden" value="" />
           <div class="editor-actions editor-actions-center editor-actions-spacious editor-actions-stack">
             <div class="editor-actions editor-actions-center editor-actions-inline">
               <button id="postListSave" class="cta" type="button">保存</button>
@@ -603,63 +596,78 @@
           </div>
         </form>
       </div>
+    <section class="card admin-editor-divider">
+      <p class="editor-divider">編集エリアの区切り</p>
+      <img src="Image/Space_Sky.jpg" alt="編集エリアの区切り画像" />
+      <p class="editor-divider editor-divider-bottom">編集エリアの区切り</p>
+    </section>
+
+    <section class="card">
+      <h2 class="center-title">Verse記事（有料ページ用）</h2>
+      <div class="notes-toolbar notes-toolbar-center">
+        <div class="notes-actions">
+          <button id="newVersePostButton" class="cta rainbow-cta is-hidden big-cta" type="button">有料記事を作成</button>
+        </div>
+      </div>
+      <div class="saved-articles-badge is-verse">保存されているVerse記事一覧</div>
+      <div class="notes-toolbar notes-toolbar-center">
+        <div id="verseNotesPager" class="pager"></div>
+      </div>
+      <div id="verseNotesList" class="grid notes-grid"></div>
+      <p id="verseNotesEmpty" class="note notes-empty">Verse記事はまだありません。</p>
+    </section>
+    <section class="card">
+      <div class="saved-articles-badge is-reverse is-verse-paid">保存されている有料Verse記事一覧</div>
+      <div id="versePaidArea" class="admin-notes-area">
+        <div id="versePaidList" class="grid notes-grid"></div>
+        <p id="versePaidEmpty" class="note notes-empty" style="background: transparent !important; background-image: none !important; border: none !important; box-shadow: none !important; padding: 0 !important; text-align: center !important;">有料Verse記事はまだありません。</p>
+        <div id="versePaidPager" class="pager"></div>
+      </div>
+      <div id="paidPostEditorVerseSlot" class="paid-editor-slot"></div>
+    </section>
+
 <div id="versePostEditor" class="card editor is-hidden">
+        <h3 class="editor-title">Verse記事の新規作成 / 編集</h3>
         <form id="versePostForm">
           <input id="versePostId" type="hidden" />
-          <div class="field-group">
-            <label class="field wide-field">
-              <span>タイトル</span>
-              <input id="versePostTitle" class="wide-input" type="text" maxlength="80" placeholder="例: Verseの基本構文" required />
-            </label>
-            <label class="field wide-field">
-              <span>デモ動画URL</span>
-              <input id="versePostDemoVideo" type="text" inputmode="url" placeholder="動画URLを入力" />
-            </label>
-            <label class="field">
-              <span>料金（円）</span>
-              <input id="versePostPrice" type="number" min="0" step="1" placeholder="例: 980" />
-            </label>
-            <div class="image-grid">
-              <div class="image-field">
-                <label class="field">
-                  <span>記事画像URL（左側）</span>
-                  <input id="versePostImage1" type="text" inputmode="url" placeholder="画像URLを入力" />
-                </label>
-                <div class="thumb-drop" data-input="versePostImage1" data-accept="image/">ここに画像をドラッグ&ドロップ（画像1）</div>
-                <img id="versePostImage1Preview" class="thumb-preview" alt="記事画像1プレビュー" />
-              </div>
-              <div class="image-field">
-                <label class="field">
-                  <span>記事画像URL（右側）</span>
-                  <input id="versePostImage2" type="text" inputmode="url" placeholder="画像URLを入力" />
-                </label>
-                <div class="thumb-drop" data-input="versePostImage2" data-accept="image/">ここに画像をドラッグ&ドロップ（画像2）</div>
-                <img id="versePostImage2Preview" class="thumb-preview" alt="記事画像2プレビュー" />
-              </div>
+          <div class="editor-section is-centered">
+            <div class="admin-block">
+              <label class="field wide-field field-center">
+                <span>タイトル（24文字まで）</span>
+                <input id="versePostTitle" class="wide-input" type="text" maxlength="24" placeholder="例: 学習ログのまとめ" required />
+              </label>
             </div>
-            <div class="link-grid">
-              <label class="field">
-                <span>仮の決済ページのリンクを貼る場所 1</span>
-                <input id="versePostLink1" type="url" placeholder="https://example.com/stripe" />
+            <div class="admin-block admin-block-center">
+              <div class="thumb-drop" data-input="versePostDemoVideo" data-accept="video/">ここに動画をドラッグ&ドロップ（動画）</div>
+              <button class="ghost small-ghost field-clear video-clear-near-drop" type="button" data-clear="versePostDemoVideo">クリア</button>
+              <video id="versePostDemoVideoPreview" class="thumb-preview video-preview" controls></video>
+            </div>
+            <div class="admin-block tech-content-block">
+              <label class="field wide-field tech-content-field">
+                <span>技術内容（88文字まで）</span>
+                <textarea id="versePostSummary" class="wide-input tech-content-input" rows="4" maxlength="88" placeholder="" style="text-align:left !important; text-align-last:left !important; text-indent:0 !important; direction:ltr !important; unicode-bidi:plaintext !important; padding-left:11px !important;"></textarea>
               </label>
-              <label class="field">
-                <span>仮の決済ページのリンクを貼る場所 2</span>
-                <input id="versePostLink2" type="url" placeholder="https://example.com/square" />
+            </div>
+            <div class="admin-block admin-block-center">
+              <label class="field price-field list-left-field">
+                <span>料金</span>
+                <div class="price-input-wrap">
+                  <span class="yen-inline">￥</span>
+                  <input id="versePostPrice" class="price-input list-left-input" type="text" inputmode="numeric" min="0" step="100" placeholder="" style="direction:ltr !important; unicode-bidi:plaintext !important; text-align:center !important; text-align-last:center !important; text-indent:0 !important; padding-left:0 !important; padding-right:0 !important;" />
+                  <div class="price-stepper" aria-label="料金の上下調整">
+                    <button id="versePostPriceInc" type="button" class="price-step-btn" aria-label="料金を増やす">▲</button>
+                    <button id="versePostPriceDec" type="button" class="price-step-btn" aria-label="料金を減らす">▼</button>
+                  </div>
+                </div>
               </label>
-              <label class="field">
-                <span>仮の決済ページのリンクを貼る場所 3</span>
-                <input id="versePostLink3" type="url" placeholder="https://example.com/checkout" />
-              </label>
-              <label class="field">
-                <span>仮の決済ページのリンクを貼る場所 4</span>
-                <input id="versePostLink4" type="url" placeholder="https://example.com/checkout" />
+            </div>
+            <div class="admin-block">
+              <label class="field wide-field field-center">
+                <span>ボタンの文字</span>
+                <input id="versePostPurchaseLabel" class="wide-input" type="text" maxlength="40" placeholder="例: 購入する" />
               </label>
             </div>
           </div>
-          <label class="field">
-            <span>概要</span>
-            <textarea id="versePostSummary" rows="5" maxlength="400" placeholder="記事の概要を入力" required></textarea>
-          </label>
           <div class="status-center">
             <label class="field">
               <span>状態</span>
@@ -675,25 +683,6 @@
           </div>
         </form>
       </div>
-
-
-    
-
-    <!-- 最新作ショート動画 タイトル/説明 セクション削除 -->
-
-    <section class="card">
-      <h2 class="center-title">Verse一覧</h2>
-      <div class="notes-toolbar notes-toolbar-center">
-        <div class="notes-actions">
-          <button id="newVersePostButton" class="cta is-hidden big-cta" type="button">新規作成</button>
-        </div>
-      </div>
-      <div class="notes-toolbar notes-toolbar-center">
-        <div id="verseNotesPager" class="pager"></div>
-      </div>
-      <div id="verseNotesList" class="grid notes-grid"></div>
-      <p id="verseNotesEmpty" class="note notes-empty">Verse記事はまだありません。</p>
-    </section>
   </main>
 
   <script src="app.js"></script>
