@@ -12,6 +12,10 @@ const PURCHASE_KEYS = {
 
 document.body?.classList.add(`nav-style-${NAV_STYLE}`);
 
+// NOTE: the hero titles now use a permanent two-tone rainbow defined in
+// styles.css (search "HERO TITLE RAINBOW"). This used to randomize a flat
+// two-color gradient per page load on mobile; kept as a no-op so any stale
+// inline styles from earlier sessions get cleared instead of overriding CSS.
 const clearMobileHeroTitleRandomColors = () => {
   const beginnerChip = document.getElementById("heroTitleBeginner");
   const intermediateChip = document.getElementById("heroTitleIntermediate");
@@ -30,39 +34,7 @@ const clearMobileHeroTitleRandomColors = () => {
 };
 
 const applyMobileHeroTitleRandomColors = () => {
-  const beginnerChip = document.getElementById("heroTitleBeginner");
-  const intermediateChip = document.getElementById("heroTitleIntermediate");
-  const amp = document.querySelector(".hero-main-title > .amp-stack");
-  const beginnerText = document.querySelector("#heroTitleBeginner .hero-title-text");
-  const intermediateText = document.querySelector("#heroTitleIntermediate .hero-title-text");
-  if (!beginnerChip || !intermediateChip || !beginnerText || !intermediateText || !amp) return;
-
-  const isMobile = window.matchMedia(`(max-width: ${MOBILE_HERO_COLOR_MAX_WIDTH}px)`).matches;
-  if (!isMobile) {
-    clearMobileHeroTitleRandomColors();
-    mobileHeroRandomColorApplied = false;
-    return;
-  }
-  if (mobileHeroRandomColorApplied) return;
-
-  const bgFromHue = (hue) => `linear-gradient(135deg, hsl(${hue} 88% 52%), hsl(${(hue + 28) % 360} 86% 58%))`;
-  const beginnerBg = bgFromHue(Math.floor(Math.random() * 360));
-  const ampBg = bgFromHue(Math.floor(Math.random() * 360));
-  const intermediateBg = bgFromHue(Math.floor(Math.random() * 360));
-
-  beginnerChip.style.setProperty("background", beginnerBg, "important");
-  beginnerChip.style.setProperty("box-shadow", "0 8px 18px rgba(0,0,0,.28)", "important");
-  beginnerText.style.setProperty("text-shadow", "0 1px 0 rgba(0,0,0,.45)", "important");
-
-  amp.style.setProperty("background", ampBg, "important");
-  amp.style.setProperty("box-shadow", "0 6px 14px rgba(0,0,0,.24)", "important");
-  amp.style.setProperty("text-shadow", "0 1px 0 rgba(0,0,0,.45)", "important");
-
-  intermediateChip.style.setProperty("background", intermediateBg, "important");
-  intermediateChip.style.setProperty("box-shadow", "0 8px 18px rgba(0,0,0,.28)", "important");
-  intermediateText.style.setProperty("text-shadow", "0 1px 0 rgba(0,0,0,.45)", "important");
-
-  mobileHeroRandomColorApplied = true;
+  clearMobileHeroTitleRandomColors();
 };
 
 buttons.forEach((button) => {
